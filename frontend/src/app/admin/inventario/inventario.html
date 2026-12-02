@@ -4,15 +4,21 @@
      ETAPA 3.17.6
 ===================================================== -->
 
-<div class="min-h-screen bg-crema">
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <!-- Fondo con líneas de tablón y acentos cálidos heredado de la vista cliente -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
   <!-- ENCABEZADO -->
   <!-- CONTENIDO -->
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-4 shadow-sm sm:p-6">
+  <main class="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:rounded-3xl sm:p-6">
       <div>
-        <h2 class="font-brand text-2xl font-bold text-nogal sm:text-3xl">Inventario</h2>
+        <h2 class="font-brand text-2xl font-black tracking-tight text-nogal sm:text-3xl">Inventario</h2>
 
-        <p class="mt-2 text-gray-600">
+        <p class="mt-2 text-sm text-[#4B2E1F]/75">
           Existencias calculadas a partir de entradas, consumos y otros movimientos registrados.
         </p>
       </div>
@@ -20,9 +26,12 @@
       <button
         type="button"
         (click)="cargarInventario(); cargarMovimientos()"
-        class="rounded-lg bg-terracota px-5 py-3 font-semibold text-white hover:bg-nogal"
+        class="group inline-flex items-center gap-2 rounded-xl bg-terracota px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-nogal hover:shadow-md active:scale-95"
       >
-        Actualizar datos
+        <svg class="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Actualizar datos</span>
       </button>
     </div>
 
@@ -30,7 +39,7 @@
     @if (errorInventario()) {
       <div
         role="alert"
-        class="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        class="mb-5 rounded-2xl border border-red-300 bg-red-50/95 p-4 text-sm font-semibold text-red-700 shadow-xs transition-all duration-300"
       >
         {{ errorInventario() }}
       </div>
@@ -39,7 +48,7 @@
     @if (errorUnidades()) {
       <div
         role="status"
-        class="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800"
+        class="mb-5 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 text-sm font-semibold text-amber-800 shadow-xs transition-all duration-300"
       >
         {{ errorUnidades() }}
       </div>
@@ -50,28 +59,31 @@
     ================================================ -->
 
     <section class="mb-8 grid gap-4 md:grid-cols-3">
-      <div class="rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6">
-        <p class="text-sm text-gray-600">Materias primas registradas</p>
+      <div class="group rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-nogal/40 hover:bg-white hover:shadow-xl sm:p-6">
+        <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">Materias primas registradas</p>
 
-        <p class="mt-3 text-3xl font-bold text-nogal">
+        <p class="mt-3 text-3xl font-black text-nogal transition-transform duration-300 group-hover:translate-x-0.5">
           {{ totalMateriales() }}
         </p>
+        <div class="mt-4 h-1 w-12 rounded-full bg-nogal/30 transition-all duration-300 group-hover:w-full group-hover:bg-nogal"></div>
       </div>
 
-      <div class="rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6">
-        <p class="text-sm text-gray-600">Por debajo del stock mínimo</p>
+      <div class="group rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-terracota/50 hover:bg-white hover:shadow-xl sm:p-6">
+        <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">Por debajo del stock mínimo</p>
 
-        <p class="mt-3 text-3xl font-bold text-terracota">
+        <p class="mt-3 text-3xl font-black text-terracota transition-transform duration-300 group-hover:translate-x-0.5">
           {{ totalAlertas() }}
         </p>
+        <div class="mt-4 h-1 w-12 rounded-full bg-terracota/40 transition-all duration-300 group-hover:w-full group-hover:bg-terracota"></div>
       </div>
 
-      <div class="rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6">
-        <p class="text-sm text-gray-600">Sin existencias o con saldo negativo</p>
+      <div class="group rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-nogal/40 hover:bg-white hover:shadow-xl sm:p-6">
+        <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">Sin existencias o con saldo negativo</p>
 
-        <p class="mt-3 text-3xl font-bold text-nogal">
+        <p class="mt-3 text-3xl font-black text-nogal transition-transform duration-300 group-hover:translate-x-0.5">
           {{ sinExistencia() }}
         </p>
+        <div class="mt-4 h-1 w-12 rounded-full bg-nogal/30 transition-all duration-300 group-hover:w-full group-hover:bg-nogal"></div>
       </div>
     </section>
 
@@ -79,10 +91,10 @@
          2. BÚSQUEDA Y FILTROS
     ================================================ -->
 
-    <section aria-label="Filtros de existencias" class="mb-6 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-5">
+    <section aria-label="Filtros de existencias" class="mb-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:p-5">
       <div class="grid gap-4 md:grid-cols-3">
         <div class="md:col-span-2">
-          <label for="buscarInventario" class="mb-2 block text-sm font-medium text-nogal">
+          <label for="buscarInventario" class="mb-2 block text-sm font-bold text-nogal">
             Buscar materia prima
           </label>
 
@@ -92,12 +104,12 @@
             [ngModel]="busqueda()"
             (ngModelChange)="busqueda.set($event)"
             placeholder="Buscar por SKU o nombre"
-            class="w-full rounded-lg border border-gray-300 p-3 text-sm"
+            class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           />
         </div>
 
         <div>
-          <label for="filtroInventario" class="mb-2 block text-sm font-medium text-nogal">
+          <label for="filtroInventario" class="mb-2 block text-sm font-bold text-nogal">
             Mostrar
           </label>
 
@@ -105,7 +117,7 @@
             id="filtroInventario"
             [ngModel]="filtroStock()"
             (ngModelChange)="filtroStock.set($event)"
-            class="w-full rounded-lg border border-gray-300 p-3 text-sm"
+            class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           >
             <option value="TODOS">Todos</option>
             <option value="BAJO_MINIMO">Bajo mínimo</option>
@@ -120,19 +132,22 @@
          3. EXISTENCIAS DE MATERIALES
     ================================================ -->
 
-    <section class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-5">
-        <h3 id="titulo-existencias" class="text-lg font-bold text-nogal">Existencias por material</h3>
+    <section class="min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#4B2E1F]/10 bg-[#FFF9F2] p-4 sm:rounded-t-3xl sm:p-5">
+        <h3 id="titulo-existencias" class="text-lg font-extrabold text-nogal">Existencias por material</h3>
 
-        <p class="text-sm text-gray-600">
+        <p class="rounded-full bg-[#F9E9D5] px-3 py-1 text-xs font-bold text-[#4B2E1F]/80">
           Mostrando {{ inventarioFiltrado().length }} de {{ inventario().length }}
         </p>
       </div>
 
       @if (cargandoInventario()) {
-        <div class="p-10 text-center text-gray-600">Cargando existencias…</div>
+        <div class="flex items-center justify-center gap-3 p-10 text-sm font-semibold text-[#4B2E1F]/75">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-terracota"></span>
+          <span>Cargando existencias…</span>
+        </div>
       } @else if (inventarioFiltrado().length === 0) {
-        <div class="p-10 text-center text-gray-600">
+        <div class="p-10 text-center text-sm font-medium text-[#4B2E1F]/75">
           No hay materiales que coincidan con los filtros.
         </div>
       } @else {
@@ -140,67 +155,67 @@
           role="region"
           aria-labelledby="titulo-existencias"
           tabindex="0"
-          class="inventario-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F]"
+          class="inventario-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F] sm:rounded-b-3xl"
         >
           <table class="inventario-tabla w-full border-separate border-spacing-0 text-left text-sm">
-            <thead class="text-xs uppercase tracking-wide text-nogal">
+            <thead class="bg-[#F9E9D5] text-xs uppercase tracking-wide text-nogal">
               <tr>
-                <th scope="col" class="inventario-material sticky top-0 px-3 py-3 sm:px-5">Material</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Unidad</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Existencia</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Mínimo</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Alerta</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Acción</th>
+                <th scope="col" class="inventario-material sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Material</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Unidad</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Existencia</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Mínimo</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Alerta</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Acción</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-[#4B2E1F]/10 bg-white/90">
               @for (material of inventarioFiltrado(); track material.id_material) {
-                <tr class="hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
+                <tr class="transition-colors duration-200 hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
                   <th scope="row" class="inventario-material px-3 py-4 font-normal sm:px-5">
-                    <p class="font-semibold text-nogal">
+                    <p class="font-bold text-nogal">
                       {{ material.nombre }}
                     </p>
 
-                    <p class="mt-1 text-xs text-gray-500">
+                    <p class="mt-1 text-xs text-[#4B2E1F]/65">
                       {{ material.sku }}
                     </p>
 
                     @if (!material.activo) {
-                      <span class="text-xs text-gray-500"> Material inactivo </span>
+                      <span class="mt-1 inline-block rounded-full bg-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-700"> Material inactivo </span>
                     }
                   </th>
 
-                  <td class="px-5 py-4 text-gray-700">
+                  <td class="px-5 py-4 font-medium text-[#4B2E1F]/80">
                     {{ nombreUnidad(material.id_unidad) }}
                   </td>
 
-                  <td class="px-5 py-4 font-bold text-nogal">
+                  <td class="px-5 py-4 font-black text-nogal">
                     @let existencia = cantidadTexto(material.existencia, material.id_unidad);
                     {{ existencia.texto }}
                     @if (existencia.aviso) {
-                      <p class="mt-1 max-w-44 text-xs font-normal text-gray-700">{{ existencia.aviso }}</p>
+                      <p class="mt-1 max-w-44 text-xs font-normal text-[#4B2E1F]/75">{{ existencia.aviso }}</p>
                     }
                   </td>
 
-                  <td class="px-5 py-4 text-gray-700">
+                  <td class="px-5 py-4 font-medium text-[#4B2E1F]/80">
                     @let minimo = cantidadTexto(material.stock_minimo, material.id_unidad);
                     {{ minimo.texto }}
                     @if (minimo.aviso) {
-                      <p class="mt-1 max-w-44 text-xs font-normal text-gray-700">{{ minimo.aviso }}</p>
+                      <p class="mt-1 max-w-44 text-xs font-normal text-[#4B2E1F]/75">{{ minimo.aviso }}</p>
                     }
                   </td>
 
                   <td class="px-5 py-4">
                     @if (material.bajo_minimo) {
                       <span
-                        class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800"
+                        class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"
                       >
                         Bajo mínimo
                       </span>
                     } @else {
                       <span
-                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800"
                       >
                         Sin alerta
                       </span>
@@ -211,7 +226,7 @@
                     <button
                       type="button"
                       (click)="seleccionarMaterial(material.id_material)"
-                      class="rounded-lg border border-terracota px-3 py-2 text-xs font-semibold text-terracota hover:bg-crema"
+                      class="rounded-xl border border-terracota bg-white px-3 py-2 text-xs font-bold text-terracota transition-all duration-200 hover:-translate-y-0.5 hover:bg-terracota hover:text-white"
                     >
                       Ver movimientos
                     </button>
@@ -228,12 +243,12 @@
          4. HISTORIAL DE MOVIMIENTOS
     ================================================ -->
 
-    <section id="historial-movimientos" class="mt-8 scroll-mt-6 min-w-0 rounded-2xl border border-[#E8D6BF] bg-white shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-5">
+    <section id="historial-movimientos" class="mt-8 scroll-mt-6 min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#4B2E1F]/10 bg-[#FFF9F2] p-4 sm:rounded-t-3xl sm:p-5">
         <div>
-          <h3 id="titulo-movimientos" class="text-lg font-bold text-nogal">Historial de movimientos</h3>
+          <h3 id="titulo-movimientos" class="text-lg font-extrabold text-nogal">Historial de movimientos</h3>
 
-          <p class="mt-1 text-xs text-gray-500">
+          <p class="mt-1 text-xs text-[#4B2E1F]/65">
             Se muestran hasta 100 movimientos recientes del filtro seleccionado.
           </p>
         </div>
@@ -241,14 +256,14 @@
         <button
           type="button"
           (click)="mostrarTodosMovimientos()"
-          class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-nogal hover:bg-gray-50"
+          class="rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-2 text-sm font-bold text-nogal transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F9E9D5]"
         >
           Mostrar todos
         </button>
       </div>
 
       @if (materialSeleccionado() !== null) {
-        <div class="border-b border-gray-100 bg-[#FFF9F2] px-5 py-3 text-sm text-nogal">
+        <div class="border-b border-[#4B2E1F]/10 bg-[#FFF9F2] px-5 py-3 text-sm text-nogal">
           Filtrando por material:
           <strong>ID {{ materialSeleccionado() }}</strong>
         </div>
@@ -257,16 +272,19 @@
       @if (errorMovimientos()) {
         <div
           role="alert"
-          class="m-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          class="m-5 rounded-2xl border border-red-300 bg-red-50/95 p-4 text-sm font-semibold text-red-700"
         >
           {{ errorMovimientos() }}
         </div>
       }
 
       @if (cargandoMovimientos()) {
-        <div class="p-10 text-center text-gray-600">Consultando movimientos...</div>
+        <div class="flex items-center justify-center gap-3 p-10 text-sm font-semibold text-[#4B2E1F]/75">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-terracota"></span>
+          <span>Consultando movimientos...</span>
+        </div>
       } @else if (movimientos().length === 0) {
-        <div class="p-10 text-center text-gray-600">
+        <div class="p-10 text-center text-sm font-medium text-[#4B2E1F]/75">
           No existen movimientos registrados para el filtro seleccionado.
         </div>
       } @else {
@@ -274,60 +292,60 @@
           role="region"
           aria-labelledby="titulo-movimientos"
           tabindex="0"
-          class="inventario-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F]"
+          class="inventario-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F] sm:rounded-b-3xl"
         >
           <table class="inventario-tabla w-full border-separate border-spacing-0 text-left text-sm">
-            <thead class="text-xs uppercase tracking-wide text-nogal">
+            <thead class="bg-[#F9E9D5] text-xs uppercase tracking-wide text-nogal">
               <tr>
-                <th scope="col" class="inventario-material sticky top-0 px-3 py-3 sm:px-5">Material</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Movimiento</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Fecha</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Tipo</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Cantidad</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Referencia</th>
+                <th scope="col" class="inventario-material sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Material</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Movimiento</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Fecha</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Tipo</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Cantidad</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Referencia</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-[#4B2E1F]/10 bg-white/90">
               @for (movimiento of movimientos(); track movimiento.id_movimiento) {
-                <tr class="hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
+                <tr class="transition-colors duration-200 hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
                   <th scope="row" class="inventario-material px-3 py-4 font-normal sm:px-5">
-                    <p class="font-semibold text-nogal">
+                    <p class="font-bold text-nogal">
                       {{ movimiento.nombre_material }}
                     </p>
 
-                    <p class="mt-1 text-xs text-gray-500">
+                    <p class="mt-1 text-xs text-[#4B2E1F]/65">
                       {{ movimiento.sku_material }}
                     </p>
                   </th>
 
-                  <td class="px-5 py-4 font-semibold text-nogal">
+                  <td class="px-5 py-4 font-bold text-nogal">
                     #{{ movimiento.id_movimiento }}
                   </td>
 
-                  <td class="px-5 py-4 text-gray-600">
+                  <td class="px-5 py-4 text-[#4B2E1F]/75">
                     {{ movimiento.fecha }}
                   </td>
 
-                  <td class="px-5 py-4 text-gray-700">
+                  <td class="px-5 py-4 font-medium text-[#4B2E1F]/85">
                     {{ movimiento.tipo }}
                   </td>
 
                   <td class="px-5 py-4">
                     @let cantidad = cantidadTexto(movimiento.cantidad_firmada, unidadesPorMaterial().get(movimiento.id_material), true);
                     <span
-                      class="font-bold"
+                      class="font-black"
                       [class.text-green-700]="+movimiento.cantidad_firmada > 0"
                       [class.text-red-700]="+movimiento.cantidad_firmada < 0"
                     >
                       {{ cantidad.texto }}
                     </span>
                     @if (cantidad.aviso) {
-                      <p class="mt-1 max-w-44 text-xs text-gray-700">{{ cantidad.aviso }}</p>
+                      <p class="mt-1 max-w-44 text-xs text-[#4B2E1F]/75">{{ cantidad.aviso }}</p>
                     }
                   </td>
 
-                  <td class="px-5 py-4 text-xs text-gray-600">
+                  <td class="px-5 py-4 text-xs text-[#4B2E1F]/75">
                     @if (movimiento.id_detalle_compra !== null) {
                       Compra, detalle: #{{ movimiento.id_detalle_compra }}
                     } @else if (movimiento.id_orden_produccion !== null) {

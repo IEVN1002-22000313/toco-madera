@@ -4,7 +4,13 @@
      ETAPA 3.16
 ==================================================== -->
 
-<div class="min-h-screen bg-crema">
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <!-- Fondo con líneas de tablón y acentos cálidos heredado de la vista cliente -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
   <!-- =================================================
        1. ENCABEZADO ADMINISTRATIVO
   ================================================= -->
@@ -13,13 +19,13 @@
        2. CONTENIDO PRINCIPAL
   ================================================= -->
 
-  <main class="materiales-main mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+  <main class="materiales-main relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
     <!-- TÍTULO Y REGISTRO -->
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-4 shadow-sm sm:p-6">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:rounded-3xl sm:p-6">
       <div>
-        <h2 class="font-brand text-2xl font-bold text-nogal sm:text-3xl">Materias primas</h2>
+        <h2 class="font-brand text-2xl font-black tracking-tight text-nogal sm:text-3xl">Materias primas</h2>
 
-        <p class="mt-2 text-gray-600">
+        <p class="mt-2 text-sm text-[#4B2E1F]/75">
           Registra y administra los materiales utilizados para fabricar nuestros productos de
           madera.
         </p>
@@ -30,7 +36,7 @@
         type="button"
         (click)="nuevoMaterial()"
         [disabled]="cargando() || guardando()"
-        class="rounded-lg bg-terracota px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-nogal disabled:cursor-not-allowed disabled:opacity-50"
+        class="rounded-xl bg-terracota px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-nogal hover:shadow-md active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
       >
         + Nuevo material
       </button>
@@ -44,7 +50,7 @@
     @if (mensaje()) {
       <div
         role="status"
-        class="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+        class="mb-6 rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-4 text-sm font-semibold text-[#4B2E1F] shadow-xs transition-all duration-300"
       >
         {{ mensaje() }}
       </div>
@@ -54,7 +60,7 @@
     @if (error()) {
       <div
         role="alert"
-        class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+        class="mb-6 rounded-2xl border border-red-300 bg-red-50/95 p-4 text-sm font-semibold text-red-700 shadow-xs transition-all duration-300"
       >
         {{ error() }}
       </div>
@@ -64,21 +70,22 @@
     @if (cargandoUnidades()) {
       <div
         role="status"
-        class="mb-6 rounded-lg border border-[#E8D6BF] bg-white p-4 text-sm text-nogal"
+        class="mb-6 flex items-center gap-3 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 text-sm font-semibold text-nogal shadow-xs"
       >
-        Consultando unidades de medida...
+        <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-terracota"></span>
+        <span>Consultando unidades de medida...</span>
       </div>
     } @else if (errorUnidades()) {
       <!-- ERROR DE UNIDADES -->
-      <div role="alert" class="mb-6 rounded-lg border border-orange-200 bg-orange-50 p-4">
-        <p class="text-sm font-medium text-nogal">
+      <div role="alert" class="mb-6 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 shadow-xs">
+        <p class="text-sm font-semibold text-nogal">
           {{ errorUnidades() }}
         </p>
 
         <button
           type="button"
           (click)="cargarUnidades()"
-          class="mt-3 rounded-lg bg-terracota px-4 py-2 text-sm font-semibold text-white hover:bg-nogal"
+          class="mt-3 rounded-xl bg-terracota px-4 py-2 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal"
         >
           Reintentar unidades
         </button>
@@ -89,11 +96,11 @@
          4. FILTROS
     ================================================= -->
 
-    <section aria-label="Filtros de materias primas" class="mb-6 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-5">
+    <section aria-label="Filtros de materias primas" class="mb-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:p-5">
       <div class="grid gap-4 md:grid-cols-3">
         <!-- BÚSQUEDA -->
         <div class="md:col-span-2">
-          <label for="buscarMaterial" class="mb-2 block text-sm font-medium text-nogal">
+          <label for="buscarMaterial" class="mb-2 block text-sm font-bold text-nogal">
             Buscar materia prima
           </label>
 
@@ -103,13 +110,13 @@
             [ngModel]="busqueda()"
             (ngModelChange)="busqueda.set($event)"
             placeholder="Buscar por SKU, nombre o descripción"
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-terracota"
+            class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           />
         </div>
 
         <!-- FILTRO POR ESTADO -->
         <div>
-          <label for="estadoMaterial" class="mb-2 block text-sm font-medium text-nogal">
+          <label for="estadoMaterial" class="mb-2 block text-sm font-bold text-nogal">
             Estado
           </label>
 
@@ -117,7 +124,7 @@
             id="estadoMaterial"
             [ngModel]="filtroEstado()"
             (ngModelChange)="filtroEstado.set($event)"
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-terracota"
+            class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           >
             <option value="TODOS">Todos</option>
             <option value="ACTIVOS">Activos</option>
@@ -131,23 +138,24 @@
          5. TABLA DE MATERIALES
     ================================================= -->
 
-    <section class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-5">
-        <h3 id="tituloTablaMateriales" class="text-lg font-bold text-nogal">Materiales registrados</h3>
+    <section class="min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#4B2E1F]/10 bg-[#FFF9F2] p-4 sm:rounded-t-3xl sm:p-5">
+        <h3 id="tituloTablaMateriales" class="text-lg font-extrabold text-nogal">Materiales registrados</h3>
 
-        <p class="text-sm text-gray-600">
+        <p class="rounded-full bg-[#F9E9D5] px-3 py-1 text-xs font-bold text-[#4B2E1F]/80">
           Mostrando {{ materialesFiltrados().length }} de {{ materiales().length }}
         </p>
       </div>
 
       <!-- CARGANDO -->
       @if (cargando()) {
-        <div role="status" class="p-10 text-center text-gray-600">
-          Cargando materias primas…
+        <div role="status" class="flex items-center justify-center gap-3 p-10 text-sm font-semibold text-[#4B2E1F]/75">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-terracota"></span>
+          <span>Cargando materias primas…</span>
         </div>
       } @else if (materialesFiltrados().length === 0) {
         <!-- SIN RESULTADOS -->
-        <div class="p-10 text-center text-gray-600">
+        <div class="p-10 text-center text-sm font-medium text-[#4B2E1F]/75">
           No hay materiales que coincidan con los filtros.
         </div>
       } @else {
@@ -156,52 +164,52 @@
           role="region"
           aria-labelledby="tituloTablaMateriales"
           tabindex="0"
-          class="materiales-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F]"
+          class="materiales-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F] sm:rounded-b-3xl"
         >
-          <table class="materiales-tabla w-full border-separate border-spacing-0 text-left text-sm text-gray-600">
-            <thead class="bg-[#F9E9D5] text-xs uppercase text-nogal">
+          <table class="materiales-tabla w-full border-separate border-spacing-0 text-left text-sm text-[#4B2E1F]/75">
+            <thead class="bg-[#F9E9D5] text-xs uppercase tracking-wide text-nogal">
               <tr>
-                <th scope="col" class="materiales-identificador sticky top-0 px-3 py-3 sm:px-5">Material</th>
+                <th scope="col" class="materiales-identificador sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Material</th>
 
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Unidad</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Unidad</th>
 
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Stock mínimo</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Stock mínimo</th>
 
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Estado</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Estado</th>
 
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Acciones</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Acciones</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-[#4B2E1F]/10 bg-white/90">
               @for (material of materialesFiltrados(); track material.id_material) {
-                <tr class="hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
+                <tr class="transition-colors duration-200 hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
                   <!-- NOMBRE, SKU Y DESCRIPCIÓN -->
                   <th scope="row" class="materiales-identificador px-3 py-4 font-normal sm:px-5">
-                    <p class="font-semibold text-nogal">
+                    <p class="font-bold text-nogal">
                       {{ material.nombre }}
                     </p>
 
-                    <p class="mt-1 text-xs text-gray-500">SKU: {{ material.sku }}</p>
+                    <p class="mt-1 text-xs text-[#4B2E1F]/65">SKU: {{ material.sku }}</p>
 
                     @if (material.descripcion) {
-                      <p class="mt-1 max-w-xs text-xs text-gray-500">
+                      <p class="mt-1 max-w-xs text-xs text-[#4B2E1F]/65">
                         {{ material.descripcion }}
                       </p>
                     }
                   </th>
 
                   <!-- UNIDAD DE MEDIDA -->
-                  <td class="px-5 py-4">
+                  <td class="px-5 py-4 font-medium text-[#4B2E1F]/80">
                     {{ nombreUnidad(material.id_unidad) }}
                   </td>
 
                   <!-- STOCK MÍNIMO -->
-                  <td class="px-5 py-4 font-semibold text-nogal">
+                  <td class="px-5 py-4 font-bold text-nogal">
                     @let cantidad = cantidadTexto(material.stock_minimo, material.id_unidad);
                     {{ cantidad.texto }}
                     @if (cantidad.aviso) {
-                      <p class="mt-1 max-w-44 text-xs font-normal text-gray-700">{{ cantidad.aviso }}</p>
+                      <p class="mt-1 max-w-44 text-xs font-normal text-[#4B2E1F]/75">{{ cantidad.aviso }}</p>
                     }
                   </td>
 
@@ -209,13 +217,13 @@
                   <td class="px-5 py-4">
                     @if (material.activo) {
                       <span
-                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800"
                       >
                         Activo
                       </span>
                     } @else {
                       <span
-                        class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700"
+                        class="rounded-full bg-gray-200 px-3 py-1 text-xs font-bold text-gray-700"
                       >
                         Inactivo
                       </span>
@@ -229,7 +237,7 @@
                         type="button"
                         (click)="editarMaterial(material)"
                         [disabled]="guardando()"
-                        class="rounded-lg border border-terracota px-3 py-2 text-xs font-semibold text-terracota hover:bg-crema disabled:opacity-50"
+                        class="rounded-xl border border-terracota bg-white px-3 py-2 text-xs font-bold text-terracota transition-all duration-200 hover:-translate-y-0.5 hover:bg-terracota hover:text-white disabled:opacity-50"
                       >
                         Editar
                       </button>
@@ -238,7 +246,7 @@
                         type="button"
                         (click)="solicitarCambioEstado(material)"
                         [disabled]="guardando()"
-                        class="rounded-lg px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"
+                        class="rounded-xl px-3 py-2 text-xs font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50"
                         [class.bg-gray-600]="material.activo"
                         [class.bg-salvia]="!material.activo"
                       >
@@ -261,11 +269,11 @@
     @if (mostrarFormulario()) {
       <section
         id="formulario-material"
-        class="mt-8 scroll-mt-6 rounded-2xl border border-[#E8D6BF] bg-white shadow-sm"
+        class="mt-8 scroll-mt-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 shadow-lg backdrop-blur-xs transition-all duration-300 sm:rounded-3xl"
         aria-labelledby="tituloFormularioMaterial"
       >
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-6">
-          <h3 id="tituloFormularioMaterial" class="text-xl font-bold text-nogal">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#4B2E1F]/10 bg-[#FFF9F2] p-4 sm:rounded-t-3xl sm:p-6">
+          <h3 id="tituloFormularioMaterial" class="text-xl font-extrabold text-nogal">
             {{ editandoId() === null ? 'Registrar nueva materia prima' : 'Editar materia prima' }}
           </h3>
 
@@ -273,18 +281,18 @@
             type="button"
             (click)="cerrarFormulario()"
             [disabled]="guardando()"
-            class="text-sm font-semibold text-gray-600 hover:text-nogal"
+            class="rounded-xl px-3 py-1.5 text-sm font-bold text-[#4B2E1F]/75 transition-colors hover:bg-[#F9E9D5] hover:text-nogal"
           >
             Cerrar formulario
           </button>
         </div>
 
         @if (editandoId() !== null) {
-          <div class="materiales-contexto sticky z-30 border-b border-[#E8D6BF] bg-[#FFF9F2] px-4 py-2 text-sm text-nogal shadow-sm sm:px-6">
+          <div class="materiales-contexto sticky z-30 border-b border-[#4B2E1F]/15 bg-[#FFF9F2] px-4 py-2.5 text-sm text-nogal shadow-xs sm:px-6">
             <p class="truncate">
               Editando <strong>{{ formulario.nombre || 'Material #' + editandoId() }}</strong>
             </p>
-            <p class="truncate text-xs">SKU: {{ formulario.sku || 'Sin SKU' }}</p>
+            <p class="truncate text-xs text-[#4B2E1F]/70">SKU: {{ formulario.sku || 'Sin SKU' }}</p>
           </div>
         }
 
@@ -292,7 +300,7 @@
         @if (errorFormulario() && errorFormulario() !== 'El SKU ya está registrado.') {
           <div
             role="alert"
-            class="mx-4 mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:mx-6"
+            class="mx-4 mt-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-semibold text-red-700 sm:mx-6"
           >
             {{ errorFormulario() }}
           </div>
@@ -306,7 +314,7 @@
         >
           <!-- SKU -->
           <div>
-            <label for="skuMaterial" class="mb-2 block text-sm font-medium text-nogal">
+            <label for="skuMaterial" class="mb-2 block text-sm font-bold text-nogal">
               SKU del material *
             </label>
 
@@ -323,7 +331,7 @@
               maxlength="40"
               pattern="[a-zA-Z0-9_-]+"
               placeholder="Ej. MADERA_NOGAL"
-              class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm focus:border-terracota"
+              class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
             />
             @if ((skuControl.invalid && skuControl.touched) || errorFormulario() === 'El SKU ya está registrado.') {
               <p id="error-sku" role="alert" class="mt-2 text-sm text-red-700">
@@ -331,12 +339,12 @@
               </p>
             }
 
-            <p class="mt-2 text-xs text-gray-500">Usa un SKU diferente para cada material.</p>
+            <p class="mt-2 text-xs text-[#4B2E1F]/65">Usa un SKU diferente para cada material.</p>
           </div>
 
           <!-- NOMBRE -->
           <div>
-            <label for="nombreMaterial" class="mb-2 block text-sm font-medium text-nogal">
+            <label for="nombreMaterial" class="mb-2 block text-sm font-bold text-nogal">
               Nombre del material *
             </label>
 
@@ -349,13 +357,13 @@
               minlength="2"
               maxlength="150"
               placeholder="Ej. Madera de nogal"
-              class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm focus:border-terracota"
+              class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
             />
           </div>
 
           <!-- UNIDAD DE MEDIDA -->
           <div>
-            <label for="unidadMaterial" class="mb-2 block text-sm font-medium text-nogal">
+            <label for="unidadMaterial" class="mb-2 block text-sm font-bold text-nogal">
               Unidad de medida *
             </label>
 
@@ -365,7 +373,7 @@
               [(ngModel)]="formulario.id_unidad"
               required
               [disabled]="cargandoUnidades()"
-              class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm focus:border-terracota disabled:opacity-50"
+              class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25 disabled:opacity-50"
             >
               <option [ngValue]="0">Selecciona una unidad</option>
 
@@ -379,7 +387,7 @@
 
           <!-- STOCK MÍNIMO -->
           <div>
-            <label for="stockMinimo" class="mb-2 block text-sm font-medium text-nogal">
+            <label for="stockMinimo" class="mb-2 block text-sm font-bold text-nogal">
               Stock mínimo *
             </label>
 
@@ -392,17 +400,17 @@
               required
               pattern="[0-9]{1,10}(\.[0-9]{1,4})?"
               placeholder="0.0000"
-              class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm focus:border-terracota"
+              class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
             />
 
-            <p class="mt-2 text-xs text-gray-500">
+            <p class="mt-2 text-xs text-[#4B2E1F]/65">
               Umbral de reabastecimiento. No es el inventario actual.
             </p>
           </div>
 
           <!-- DESCRIPCIÓN -->
           <div class="md:col-span-2">
-            <label for="descripcionMaterial" class="mb-2 block text-sm font-medium text-nogal">
+            <label for="descripcionMaterial" class="mb-2 block text-sm font-bold text-nogal">
               Descripción
             </label>
 
@@ -413,18 +421,18 @@
               [(ngModel)]="formulario.descripcion"
               maxlength="250"
               placeholder="Describe las características del material"
-              class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm focus:border-terracota"
+              class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
             ></textarea>
 
-            <p class="mt-2 text-xs text-gray-500">Máximo 250 caracteres.</p>
+            <p class="mt-2 text-xs text-[#4B2E1F]/65">Máximo 250 caracteres.</p>
           </div>
 
           <!-- INFORMACIÓN DE INVENTARIO -->
           <div class="md:col-span-2">
-            <div class="rounded-lg border border-[#E8D6BF] bg-[#FFF9F2] p-4">
-              <p class="text-sm font-semibold text-nogal">Información de inventario</p>
+            <div class="rounded-2xl border border-[#4B2E1F]/15 bg-[#FFF9F2] p-4">
+              <p class="text-sm font-extrabold text-nogal">Información de inventario</p>
 
-              <p class="mt-2 text-sm text-gray-600">
+              <p class="mt-1.5 text-sm text-[#4B2E1F]/75">
                 Este formulario administra los datos de la materia prima y su stock mínimo. Las
                 existencias reales se gestionarán mediante compras y movimientos de almacén.
               </p>
@@ -437,7 +445,7 @@
               type="button"
               (click)="cerrarFormulario()"
               [disabled]="guardando()"
-              class="rounded-lg border border-gray-300 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-100"
+              class="rounded-xl border border-[#4B2E1F]/20 bg-white px-5 py-3 text-sm font-bold text-nogal transition-colors hover:bg-[#F9E9D5]"
             >
               Cancelar
             </button>
@@ -450,7 +458,7 @@
                 unidades().length === 0 ||
                 formulario.id_unidad === 0
               "
-              class="rounded-lg bg-terracota px-6 py-3 font-semibold text-white hover:bg-nogal disabled:cursor-not-allowed disabled:opacity-50"
+              class="rounded-xl bg-terracota px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-nogal disabled:cursor-not-allowed disabled:opacity-50"
             >
               {{
                 guardando()
@@ -470,19 +478,19 @@
     ================================================= -->
 
     @if (materialPendiente(); as material) {
-      <div class="fixed inset-0 z-50 grid place-items-center overflow-auto bg-black/50 p-4">
+      <div class="fixed inset-0 z-50 grid place-items-center overflow-auto bg-[#23140c]/60 p-4 backdrop-blur-xs">
         <section
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="tituloConfirmacionMaterial"
           aria-describedby="textoConfirmacionMaterial"
-          class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+          class="w-full max-w-md rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3] p-6 shadow-2xl transition-all duration-300"
         >
-          <h3 id="tituloConfirmacionMaterial" class="text-xl font-bold text-nogal">
+          <h3 id="tituloConfirmacionMaterial" class="text-xl font-black text-nogal">
             Confirmar cambio de estado
           </h3>
 
-          <p id="textoConfirmacionMaterial" class="mt-4 text-sm text-gray-700">
+          <p id="textoConfirmacionMaterial" class="mt-4 text-sm text-[#4B2E1F]/85">
             ¿Deseas
             {{ material.activo ? 'desactivar' : 'activar' }}
             el material
@@ -490,7 +498,7 @@
             <strong>{{ material.nombre }}</strong>?
           </p>
 
-          <p class="mt-2 text-xs text-gray-500">
+          <p class="mt-2 text-xs text-[#4B2E1F]/65">
             El historial del material se conservará.
           </p>
 
@@ -499,7 +507,7 @@
               type="button"
               (click)="cancelarCambioEstado()"
               [disabled]="guardando()"
-              class="rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gray-700"
+              class="rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-2 text-sm font-bold text-nogal transition-colors hover:bg-[#F9E9D5]"
             >
               Cancelar
             </button>
@@ -508,7 +516,7 @@
               type="button"
               (click)="confirmarCambioEstado()"
               [disabled]="guardando()"
-              class="rounded-lg bg-terracota px-4 py-2 font-semibold text-white hover:bg-nogal disabled:opacity-50"
+              class="rounded-xl bg-terracota px-4 py-2 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal disabled:opacity-50"
             >
               {{ guardando() ? 'Procesando...' : 'Confirmar' }}
             </button>

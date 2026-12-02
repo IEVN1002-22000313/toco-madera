@@ -16,6 +16,66 @@
 
   --font-brand: 'Poppins', sans-serif;
   --font-body: 'Inter', sans-serif;
+
+  --animate-texto-fluido: texto-fluido 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-letra-fluida: letra-fluida 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-badge-fluido: badge-fluido 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes texto-fluido {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes letra-fluida {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes badge-fluido {
+    0% {
+      opacity: 0.35;
+      transform: scale(0.88);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* Revelado suave al hacer scroll en navegadores compatibles */
+.tm-scroll-texto {
+  view-timeline-name: --tm-texto-linea;
+  view-timeline-axis: block;
+}
+
+@supports (animation-timeline: view()) {
+  .tm-scroll-texto {
+    animation: texto-fluido linear both;
+    animation-timeline: --tm-texto-linea;
+    animation-range: entry 5% cover 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-scroll-texto,
+  .animate-texto-fluido,
+  .animate-letra-fluida,
+  .animate-badge-fluido {
+    animation: none !important;
+  }
 }
 
 /* Estilos generales */

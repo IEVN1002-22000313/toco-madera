@@ -3,24 +3,37 @@
      Archivo: frontend/src/app/admin/dashboard/dashboard.html
 ==================================================== -->
 
-<div class="min-h-screen bg-crema">
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <!-- Fondo con líneas de tablón y acentos cálidos heredado de la vista cliente -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
   <!-- ==================================================
        1. ENCABEZADO ADMINISTRATIVO
   ================================================== -->
 
-  <header class="border-b border-[#E8D6BF] bg-[#FFF9F2] px-4 py-5 text-nogal sm:px-6">
+  <header class="relative z-10 border-b border-[#4B2E1F]/15 bg-[#fffaf3]/95 px-4 py-5 text-[#4B2E1F] shadow-[0_10px_30px_-12px_rgba(75,46,31,0.16)] backdrop-blur-md transition-all duration-300 sm:px-6">
     <div
       class="mx-auto flex max-w-7xl flex-col gap-5 lg:flex-row lg:items-center lg:justify-between"
     >
       <!-- NOMBRE COMERCIAL -->
-      <div>
-        <h1 class="font-brand text-xl font-bold">Toco Madera | Administración</h1>
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#4B2E1F]/15 bg-[#F9E9D5]/80 px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-[#4B2E1F]">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-[#718063]"></span>
+          Panel de control · León, Gto.
+        </div>
+
+        <h1 class="font-brand text-xl font-black tracking-tight text-[#4B2E1F] sm:text-2xl">
+          Toco Madera <span class="text-[#A65A2E]">|</span> Administración
+        </h1>
 
         <!-- Nombre del administrador autenticado -->
-        <p class="mt-2 text-sm text-nogal">
+        <p class="text-sm text-[#4B2E1F]/80">
           Bienvenido,
 
-          <span class="font-semibold">
+          <span class="font-bold text-[#4B2E1F]">
             {{ auth.usuario()?.nombre || 'Administrador' }}
           </span>
         </p>
@@ -30,10 +43,18 @@
            ESTADO DE CONEXIÓN CON FLASK
       ========================================== -->
 
-      <div role="status" class="rounded-lg border border-orange-200 bg-white p-4 shadow-sm">
-        <p class="text-sm font-semibold text-nogal">Disponibilidad del servicio</p>
+      <div
+        role="status"
+        class="group rounded-2xl border border-[#4B2E1F]/15 bg-white/90 px-4 py-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A65A2E]/40 hover:shadow-md sm:min-w-64"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-xs font-extrabold tracking-wide uppercase text-[#4B2E1F]/70">
+            Disponibilidad del servicio
+          </p>
+          <span class="h-2.5 w-2.5 rounded-full bg-[#718063] ring-4 ring-[#718063]/20 transition-transform duration-300 group-hover:scale-125"></span>
+        </div>
 
-        <p class="mt-2 text-sm text-terracota">
+        <p class="mt-1.5 text-sm font-bold text-[#A65A2E] transition-colors duration-200 group-hover:text-[#4B2E1F]">
           {{ estadoBackend() }}
         </p>
       </div>
@@ -45,12 +66,20 @@
        2. CONTENIDO PRINCIPAL
   ================================================== -->
 
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+  <main class="relative z-10 mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-10">
     <!-- TÍTULO DE LA SECCIÓN -->
-    <div class="mb-8">
-      <h2 class="break-words text-2xl font-bold text-nogal sm:text-3xl">Dashboard</h2>
-
-      <p class="mt-2 text-gray-600">Indicadores comerciales y operativos.</p>
+    <div class="flex flex-col justify-between gap-2 border-b border-[#4B2E1F]/10 pb-5 sm:flex-row sm:items-end">
+      <div>
+        <span class="text-[11px] font-extrabold tracking-widest uppercase text-[#A65A2E]">
+          Vista general del taller
+        </span>
+        <h2 class="mt-1 break-words text-2xl font-black text-[#4B2E1F] sm:text-3xl">
+          Dashboard
+        </h2>
+        <p class="mt-1.5 text-sm text-[#4B2E1F]/75">
+          Indicadores comerciales y operativos.
+        </p>
+      </div>
     </div>
 
     <!-- ==================================================
@@ -58,72 +87,198 @@
     ================================================== -->
 
     <section
-      class="mb-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
+      class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
       aria-label="Indicadores del negocio"
     >
       <!-- KPI 1: VENTAS CONFIRMADAS -->
-      <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6 transition-shadow hover:shadow-md">
-        <p class="text-sm text-gray-500">Ventas confirmadas</p>
+      <article class="group relative min-w-0 overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#A65A2E]/50 hover:bg-white hover:shadow-xl sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">
+            Ventas confirmadas
+          </p>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A65A2E]/15 text-[#A65A2E] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
 
-        <h3 class="mt-3 break-words text-2xl font-bold text-nogal sm:text-3xl">
+        <h3 class="mt-3 break-words text-2xl font-black text-[#4B2E1F] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-3xl">
           {{ dinero(ventasConfirmadas) }}
         </h3>
+        <div class="mt-4 h-1 w-12 rounded-full bg-[#A65A2E]/40 transition-all duration-300 group-hover:w-full group-hover:bg-[#A65A2E]"></div>
       </article>
 
       <!-- KPI 2: PEDIDOS PENDIENTES -->
-      <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6 transition-shadow hover:shadow-md">
-        <p class="text-sm text-gray-500">Pedidos pendientes</p>
+      <article class="group relative min-w-0 overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#718063]/60 hover:bg-white hover:shadow-xl sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">
+            Pedidos pendientes
+          </p>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#718063]/15 text-[#718063] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
 
-        <h3 class="mt-3 break-words text-2xl font-bold text-nogal sm:text-3xl">
+        <h3 class="mt-3 break-words text-2xl font-black text-[#4B2E1F] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-3xl">
           {{ pedidosPendientes }}
         </h3>
+        <div class="mt-4 h-1 w-12 rounded-full bg-[#718063]/40 transition-all duration-300 group-hover:w-full group-hover:bg-[#718063]"></div>
       </article>
 
       <!-- KPI 3: CLIENTES REGISTRADOS -->
-      <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6 transition-shadow hover:shadow-md">
-        <p class="text-sm text-gray-500">Clientes compradores</p>
+      <article class="group relative min-w-0 overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#4B2E1F]/50 hover:bg-white hover:shadow-xl sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">
+            Clientes compradores
+          </p>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#4B2E1F]/10 text-[#4B2E1F] transition-transform duration-300 group-hover:scale-110">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+        </div>
 
-        <h3 class="mt-3 break-words text-2xl font-bold text-nogal sm:text-3xl">
+        <h3 class="mt-3 break-words text-2xl font-black text-[#4B2E1F] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-3xl">
           {{ clientesRegistrados }}
         </h3>
+        <div class="mt-4 h-1 w-12 rounded-full bg-[#4B2E1F]/30 transition-all duration-300 group-hover:w-full group-hover:bg-[#4B2E1F]"></div>
       </article>
 
       <!-- KPI 4: UNIDADES VENDIDAS -->
-      <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6 transition-shadow hover:shadow-md">
-        <p class="text-sm text-gray-500">Unidades vendidas</p>
+      <article class="group relative min-w-0 overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#A65A2E]/50 hover:bg-white hover:shadow-xl sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold tracking-wider uppercase text-[#4B2E1F]/65">
+            Unidades vendidas
+          </p>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A65A2E]/15 text-[#A65A2E] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </span>
+        </div>
 
-        <h3 class="mt-3 break-words text-2xl font-bold text-nogal sm:text-3xl">
+        <h3 class="mt-3 break-words text-2xl font-black text-[#4B2E1F] transition-transform duration-300 group-hover:translate-x-0.5 sm:text-3xl">
           {{ productosVendidos }}
         </h3>
+        <div class="mt-4 h-1 w-12 rounded-full bg-[#A65A2E]/40 transition-all duration-300 group-hover:w-full group-hover:bg-[#A65A2E]"></div>
       </article>
     </section>
 
     <!-- ETAPA 3.20.1: estadisticas reales de MySQL via Flask. -->
-    <section class="space-y-5" aria-label="Gráficas del negocio">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h3 class="text-xl font-bold text-nogal">Estadísticas del negocio</h3>
-          <p class="text-sm text-gray-600">Operaciones simuladas del proyecto académico. Los importes de pedidos no representan cobros bancarios.</p>
-          <p class="text-sm text-gray-600">Pagos simulados aprobados: {{ dinero(pagosSimulados) }}</p>
-          @if (fechaEstadisticas()) { <p class="text-xs text-gray-500">Última consulta: {{ fechaEstadisticas() }}</p> }
+    <section
+      class="space-y-6 rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-xl backdrop-blur-xs transition-all duration-300 sm:rounded-[2rem] sm:p-8"
+      aria-label="Gráficas del negocio"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#4B2E1F]/10 pb-5">
+        <div class="space-y-1.5">
+          <h3 class="text-xl font-black text-[#4B2E1F] sm:text-2xl">Estadísticas del negocio</h3>
+          <p class="text-sm text-[#4B2E1F]/75">Operaciones simuladas del proyecto académico. Los importes de pedidos no representan cobros bancarios.</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
+            <p class="text-sm font-bold text-[#718063]">Pagos simulados aprobados: {{ dinero(pagosSimulados) }}</p>
+            @if (fechaEstadisticas()) {
+              <p class="rounded-full bg-[#F9E9D5] px-3 py-0.5 text-xs font-semibold text-[#4B2E1F]/80">
+                Última consulta: {{ fechaEstadisticas() }}
+              </p>
+            }
+          </div>
         </div>
-        <button type="button" (click)="cargarEstadisticas()" class="rounded-lg bg-terracota px-4 py-2 font-semibold text-white">Actualizar gráficas</button>
+
+        <button
+          type="button"
+          (click)="cargarEstadisticas()"
+          class="group inline-flex items-center gap-2 rounded-xl bg-[#A65A2E] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/40"
+        >
+          <svg class="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Actualizar gráficas</span>
+        </button>
       </div>
-      @if (cargandoEstadisticas()) { <p role="status" class="rounded-lg bg-white p-4">Cargando estadísticas…</p> }
-      @if (errorEstadisticas()) { <p role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800">{{ errorEstadisticas() }}</p> }
-      <div class="grid gap-5 lg:grid-cols-2">
-        <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6 lg:col-span-2">
-          <h4 class="mb-2 text-lg font-bold text-nogal">Ventas confirmadas en los últimos 7 días</h4>
-          <p class="mb-4 text-sm text-gray-500">Incluye pedidos confirmados, en producción, listos y entregados. Excluye cancelados y pendientes de anticipo.</p>
-          <div class="relative h-72"><canvas #ventasChart role="img" aria-label="Importe de pedidos por fecha"></canvas></div>
+
+      @if (cargandoEstadisticas()) {
+        <div role="status" class="flex items-center gap-3 rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/50 p-4 text-sm font-semibold text-[#4B2E1F] transition-all duration-300">
+          <span class="h-5 w-5 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-[#A65A2E]"></span>
+          <span>Cargando estadísticas…</span>
+        </div>
+      }
+
+      @if (errorEstadisticas()) {
+        <div role="alert" class="rounded-2xl border border-red-300 bg-red-50/90 p-4 text-sm font-semibold text-red-800 shadow-xs transition-all duration-300">
+          {{ errorEstadisticas() }}
+        </div>
+      }
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- GRÁFICA 1: VENTAS ÚLTIMOS 7 DÍAS -->
+        <article class="group min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#A65A2E]/40 hover:shadow-xl sm:p-6 lg:col-span-2">
+          <div class="mb-4 flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
+            <div>
+              <h4 class="text-lg font-extrabold text-[#4B2E1F] transition-colors duration-200 group-hover:text-[#A65A2E]">
+                Ventas confirmadas en los últimos 7 días
+              </h4>
+              <p class="mt-1 text-sm text-[#4B2E1F]/70">
+                Incluye pedidos confirmados, en producción, listos y entregados. Excluye cancelados y pendientes de anticipo.
+              </p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#F9E9D5] px-3 py-1 text-[11px] font-bold text-[#4B2E1F]">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-[#A65A2E]"></span>
+              Serie diaria
+            </span>
+          </div>
+
+          <div class="relative h-72 w-full overflow-hidden rounded-xl border border-[#4B2E1F]/10 bg-[#fffaf3]/50 p-2 transition-all duration-500 group-hover:border-[#A65A2E]/25">
+            <canvas
+              #ventasChart
+              role="img"
+              aria-label="Importe de pedidos por fecha"
+              class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+            ></canvas>
+          </div>
         </article>
-        <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6">
-          <h4 class="mb-4 text-lg font-bold text-nogal">Pedidos por estado</h4>
-          <div class="relative h-72"><canvas #estadosChart role="img" aria-label="Cantidad de pedidos por estado"></canvas></div>
+
+        <!-- GRÁFICA 2: PEDIDOS POR ESTADO -->
+        <article class="group min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#718063]/50 hover:shadow-xl sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-[#4B2E1F] transition-colors duration-200 group-hover:text-[#718063]">
+              Pedidos por estado
+            </h4>
+            <span class="rounded-full bg-[#718063]/15 px-3 py-1 text-[11px] font-bold text-[#718063]">
+              Distribución
+            </span>
+          </div>
+
+          <div class="relative h-72 w-full overflow-hidden rounded-xl border border-[#4B2E1F]/10 bg-[#fffaf3]/50 p-2 transition-all duration-500 group-hover:border-[#718063]/30">
+            <canvas
+              #estadosChart
+              role="img"
+              aria-label="Cantidad de pedidos por estado"
+              class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+            ></canvas>
+          </div>
         </article>
-        <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6">
-          <h4 class="mb-4 text-lg font-bold text-nogal">Productos más vendidos</h4>
-          <div class="relative h-72"><canvas #productosChart role="img" aria-label="Unidades vendidas por producto"></canvas></div>
+
+        <!-- GRÁFICA 3: PRODUCTOS MÁS VENDIDOS -->
+        <article class="group min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#A65A2E]/40 hover:shadow-xl sm:p-6">
+          <div class="mb-4 flex items-center justify-between gap-2">
+            <h4 class="text-lg font-extrabold text-[#4B2E1F] transition-colors duration-200 group-hover:text-[#A65A2E]">
+              Productos más vendidos
+            </h4>
+            <span class="rounded-full bg-[#A65A2E]/15 px-3 py-1 text-[11px] font-bold text-[#A65A2E]">
+              Ranking
+            </span>
+          </div>
+
+          <div class="relative h-72 w-full overflow-hidden rounded-xl border border-[#4B2E1F]/10 bg-[#fffaf3]/50 p-2 transition-all duration-500 group-hover:border-[#A65A2E]/25">
+            <canvas
+              #productosChart
+              role="img"
+              aria-label="Unidades vendidas por producto"
+              class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+            ></canvas>
+          </div>
         </article>
       </div>
     </section>

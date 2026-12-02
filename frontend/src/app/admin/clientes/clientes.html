@@ -1,37 +1,59 @@
-<main class="min-h-screen bg-crema px-5 py-10 text-nogal">
-  <div class="mx-auto max-w-7xl">
-    <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
-      <div><h1 class="text-3xl font-bold">Clientes</h1><p class="mt-2 text-gray-600">Información, compras históricas y estado de las cuentas.</p></div>
+<main class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 px-4 py-8 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5] sm:px-6 sm:py-10">
+  <!-- Fondo con líneas de tablón y acentos cálidos heredado de la vista cliente -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl space-y-8">
+    <!-- Encabezado de sección -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#4B2E1F]/10 pb-5">
+      <div>
+        <h1 class="text-2xl font-black tracking-tight text-[#4B2E1F] sm:text-3xl">Clientes</h1>
+        <p class="mt-1.5 text-sm text-[#4B2E1F]/75">Información, compras históricas y estado de las cuentas.</p>
+      </div>
     </div>
-    <section class="mb-8" aria-labelledby="frecuencia-clientes">
-      <h2 id="frecuencia-clientes" class="font-brand text-xl font-bold">Frecuencia de compra</h2>
-      <p class="mt-1 text-sm text-gray-700">Pedidos confirmados por cliente, incluidos los que ya pasaron a producción, están listos o se entregaron.</p>
+
+    <!-- Frecuencia de compra -->
+    <section
+      class="rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-[2rem] sm:p-6"
+      aria-labelledby="frecuencia-clientes"
+    >
+      <h2 id="frecuencia-clientes" class="font-brand text-xl font-extrabold text-[#4B2E1F]">Frecuencia de compra</h2>
+      <p class="mt-1 text-sm text-[#4B2E1F]/75">Pedidos confirmados por cliente, incluidos los que ya pasaron a producción, están listos o se entregaron.</p>
+
       @if (cargando()) {
-        <p role="status" class="mt-4 text-sm text-gray-700">Cargando estadísticas de clientes…</p>
+        <div role="status" class="mt-4 flex items-center gap-3 rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/50 p-4 text-sm font-semibold text-[#4B2E1F]">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-[#A65A2E]"></span>
+          <span>Cargando estadísticas de clientes…</span>
+        </div>
       } @else if (!errorCarga()) {
         @let frecuencia = frecuenciaCompras();
         @if (frecuencia.empate) {
-          <p class="mt-3 rounded-lg bg-[#F9E9D5] px-3 py-2 text-sm">
+          <p class="mt-4 rounded-xl border border-[#A65A2E]/25 bg-[#F9E9D5] px-4 py-2.5 text-sm font-medium text-[#4B2E1F]">
             Hay un empate de frecuencia entre ambos grupos. Los clientes empatados se asignan por nombre y después por identificador.
           </p>
         }
         <div class="mt-4 grid gap-4 md:grid-cols-2">
           @for (grupo of frecuencia.grupos; track grupo.titulo) {
-            <article class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-5">
-              <h3 class="font-brand font-semibold">{{ grupo.titulo }}</h3>
-              <ol class="mt-4 space-y-3">
+            <article class="group min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A65A2E]/40 hover:shadow-lg sm:p-5">
+              <h3 class="font-brand font-bold text-[#4B2E1F]">{{ grupo.titulo }}</h3>
+              <ol class="mt-4 space-y-3.5">
                 @for (cliente of grupo.clientes; track cliente.id_usuario) {
                   <li>
-                    <div class="mb-1 flex items-baseline justify-between gap-2 text-sm">
-                      <span class="min-w-0 wrap-anywhere">{{ cliente.nombre }}</span>
-                      <span class="shrink-0 font-semibold tabular-nums">{{ cliente.pedidos_validos }} {{ cliente.pedidos_validos === 1 ? 'compra' : 'compras' }}</span>
+                    <div class="mb-1.5 flex items-baseline justify-between gap-2 text-sm">
+                      <span class="min-w-0 wrap-anywhere font-semibold text-[#4B2E1F]">{{ cliente.nombre }}</span>
+                      <span class="shrink-0 font-bold tabular-nums text-[#A65A2E]">{{ cliente.pedidos_validos }} {{ cliente.pedidos_validos === 1 ? 'compra' : 'compras' }}</span>
                     </div>
-                    <div aria-hidden="true" class="h-2.5 rounded-full bg-[#F9E9D5]">
-                      <div class="h-full rounded-full bg-terracota" [style.width.%]="100 * cliente.pedidos_validos / frecuencia.maximo"></div>
+                    <div aria-hidden="true" class="h-2.5 overflow-hidden rounded-full bg-[#F9E9D5]">
+                      <div
+                        class="h-full rounded-full bg-[#A65A2E] transition-all duration-700 ease-out"
+                        [style.width.%]="100 * cliente.pedidos_validos / frecuencia.maximo"
+                      ></div>
                     </div>
                   </li>
                 } @empty {
-                  <li class="text-sm text-gray-600">{{ grupo.vacio }}</li>
+                  <li class="text-sm text-[#4B2E1F]/70">{{ grupo.vacio }}</li>
                 }
               </ol>
             </article>
@@ -39,82 +61,150 @@
         </div>
       }
     </section>
-    <div class="mb-6 flex flex-wrap gap-3">
-      <input type="search" aria-label="Buscar clientes" placeholder="Buscar nombre, correo o teléfono" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)" class="w-full max-w-md rounded-lg border border-gray-300 bg-white p-3"/>
-      <button (click)="cargar()" type="button" class="rounded-lg bg-terracota px-5 py-3 font-semibold text-white">Actualizar</button>
+
+    <!-- Buscador y actualización -->
+    <div class="flex flex-wrap items-center gap-3">
+      <input
+        type="search"
+        aria-label="Buscar clientes"
+        placeholder="Buscar nombre, correo o teléfono"
+        [ngModel]="filtro()"
+        (ngModelChange)="filtro.set($event)"
+        class="w-full max-w-md rounded-xl border border-[#4B2E1F]/20 bg-white/95 px-4 py-3 text-sm text-[#4B2E1F] shadow-xs transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-[#A65A2E] focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/25"
+      />
+      <button
+        (click)="cargar()"
+        type="button"
+        class="group inline-flex items-center gap-2 rounded-xl bg-[#A65A2E] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/40"
+      >
+        <svg class="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Actualizar</span>
+      </button>
     </div>
-    @if (error()) { <p role="alert" class="mb-4 rounded-lg bg-red-50 p-4 text-red-800">{{ error() }}</p> }
-    @if (exito()) { <p role="status" class="mb-4 rounded-lg bg-green-50 p-4 text-green-800">{{ exito() }}</p> }
+
+    @if (error()) {
+      <p role="alert" class="rounded-2xl border border-red-300 bg-red-50/95 p-4 text-sm font-semibold text-red-800 shadow-xs transition-all duration-300">{{ error() }}</p>
+    }
+    @if (exito()) {
+      <p role="status" class="rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-4 text-sm font-semibold text-[#4B2E1F] shadow-xs transition-all duration-300">{{ exito() }}</p>
+    }
+
+    <!-- Tarjetas de clientes -->
     <div class="grid gap-5 lg:grid-cols-2">
       @for (c of visibles(); track c.id_usuario) {
-        <article class="rounded-xl bg-white p-6 shadow-sm">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div><h2 class="text-xl font-bold">{{ c.nombre }}</h2><p class="text-sm text-gray-600">{{ c.correo }}</p><p class="text-sm">Teléfono: {{ c.telefono || 'Sin registro' }}</p></div>
-            <span class="rounded-full px-3 py-1 text-xs font-semibold" [class.bg-green-100]="c.activo" [class.text-green-800]="c.activo" [class.bg-red-100]="!c.activo" [class.text-red-800]="!c.activo">{{ c.activo ? 'Activo' : 'Desactivado' }}</span>
+        <article class="group rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-5 shadow-sm backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#A65A2E]/45 hover:bg-white hover:shadow-xl sm:rounded-3xl sm:p-6">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#4B2E1F]/10 pb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-[#4B2E1F] transition-colors duration-200 group-hover:text-[#A65A2E]">{{ c.nombre }}</h2>
+              <p class="text-sm text-[#4B2E1F]/75">{{ c.correo }}</p>
+              <p class="mt-0.5 text-sm text-[#4B2E1F]/80">Teléfono: <span class="font-medium">{{ c.telefono || 'Sin registro' }}</span></p>
+            </div>
+            <span
+              class="rounded-full px-3 py-1 text-xs font-bold transition-transform duration-200 group-hover:scale-105"
+              [class.bg-green-100]="c.activo"
+              [class.text-green-800]="c.activo"
+              [class.bg-red-100]="!c.activo"
+              [class.text-red-800]="!c.activo"
+            >{{ c.activo ? 'Activo' : 'Desactivado' }}</span>
           </div>
-          <div class="mt-4 grid grid-cols-2 gap-3 rounded-lg bg-[#FFF9F2] p-4">
-            <div><p class="text-xs text-gray-600">Pedidos válidos</p><p class="text-xl font-bold">{{ c.pedidos_validos }}</p></div>
-            <div><p class="text-xs text-gray-600">Total de compras*</p><p class="text-xl font-bold">{{ dinero(c.total_compras) }}</p></div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/65 p-4">
+            <div>
+              <p class="text-xs font-semibold text-[#4B2E1F]/70">Pedidos válidos</p>
+              <p class="mt-0.5 text-xl font-black text-[#4B2E1F]">{{ c.pedidos_validos }}</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-[#4B2E1F]/70">Total de compras*</p>
+              <p class="mt-0.5 text-xl font-black text-[#A65A2E]">{{ dinero(c.total_compras) }}</p>
+            </div>
           </div>
-          <h3 class="mt-4 font-semibold">Productos más comprados</h3>
+
+          <h3 class="mt-4 text-sm font-extrabold text-[#4B2E1F]">Productos más comprados</h3>
           @if (c.productos_mas_comprados.length) {
-            <ul class="mt-2 space-y-1 text-sm">
-              @for (producto of c.productos_mas_comprados;track producto.id_producto) {<li>{{ producto.nombre }} — {{ producto.unidades }} unidades</li>}
-            </ul>
-          } @else {<p class="mt-2 text-sm text-gray-500">Sin compras confirmadas.</p>}
-          <h3 class="mt-5 font-semibold">Productos menos comprados</h3>
-          @if (c.productos_menos_comprados.length) {
-            <ul class="mt-2 space-y-1 text-sm">
-              @for (producto of c.productos_menos_comprados; track producto.id_producto) {
-                <li>{{ producto.nombre }} — {{ producto.unidades }} unidades</li>
+            <ul class="mt-2 space-y-1.5 text-sm text-[#4B2E1F]/85">
+              @for (producto of c.productos_mas_comprados; track producto.id_producto) {
+                <li class="flex items-center justify-between rounded-lg bg-[#F9E9D5]/40 px-3 py-1.5">
+                  <span>{{ producto.nombre }}</span>
+                  <span class="font-bold tabular-nums text-[#4B2E1F]">{{ producto.unidades }} unidades</span>
+                </li>
               }
             </ul>
           } @else {
-            <p class="mt-2 text-sm text-gray-500">Sin productos comprados para comparar.</p>
+            <p class="mt-2 text-sm text-[#4B2E1F]/60">Sin compras confirmadas.</p>
           }
 
-          <div class="mt-5 grid gap-3 rounded-lg bg-[#FFF9F2] p-4 sm:grid-cols-2">
+          <h3 class="mt-5 text-sm font-extrabold text-[#4B2E1F]">Productos menos comprados</h3>
+          @if (c.productos_menos_comprados.length) {
+            <ul class="mt-2 space-y-1.5 text-sm text-[#4B2E1F]/85">
+              @for (producto of c.productos_menos_comprados; track producto.id_producto) {
+                <li class="flex items-center justify-between rounded-lg bg-[#F9E9D5]/40 px-3 py-1.5">
+                  <span>{{ producto.nombre }}</span>
+                  <span class="font-bold tabular-nums text-[#4B2E1F]">{{ producto.unidades }} unidades</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="mt-2 text-sm text-[#4B2E1F]/60">Sin productos comprados para comparar.</p>
+          }
+
+          <div class="mt-5 grid gap-3 rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/65 p-4 sm:grid-cols-2">
             <div>
-              <p class="text-sm text-gray-600">Pedidos cancelados</p>
-              <p class="text-xl font-bold">{{ c.total_cancelaciones }}</p>
+              <p class="text-xs font-semibold text-[#4B2E1F]/70">Pedidos cancelados</p>
+              <p class="mt-0.5 text-xl font-black text-[#4B2E1F]">{{ c.total_cancelaciones }}</p>
             </div>
             <div>
-              <p class="text-sm text-gray-600">Pedidos rechazados por administración</p>
-              <p class="text-xl font-bold">{{ c.total_rechazos }}</p>
+              <p class="text-xs font-semibold text-[#4B2E1F]/70">Pedidos rechazados por administración</p>
+              <p class="mt-0.5 text-xl font-black text-[#4B2E1F]">{{ c.total_rechazos }}</p>
             </div>
           </div>
 
-          <h3 class="mt-4 font-semibold">Cancelaciones del cliente</h3>
+          <h3 class="mt-4 text-sm font-extrabold text-[#4B2E1F]">Cancelaciones del cliente</h3>
           @if (c.cancelaciones.length) {
             <ul class="mt-2 space-y-2 text-sm">
               @for (pedido of c.cancelaciones; track pedido.id_pedido) {
-                <li class="rounded-md border border-gray-100 p-2">
-                  Folio {{ pedido.folio }}
-                  @if (pedido.fecha) { <span class="text-gray-600"> · {{ pedido.fecha | date:'dd/MM/yyyy' }}</span> }
+                <li class="rounded-xl border border-[#4B2E1F]/10 bg-[#fffaf3] px-3 py-2">
+                  <span class="font-bold">Folio {{ pedido.folio }}</span>
+                  @if (pedido.fecha) { <span class="text-[#4B2E1F]/70"> · {{ pedido.fecha | date:'dd/MM/yyyy' }}</span> }
                 </li>
               }
             </ul>
-          } @else { <p class="mt-2 text-sm text-gray-500">Sin pedidos cancelados.</p> }
+          } @else {
+            <p class="mt-2 text-sm text-[#4B2E1F]/60">Sin pedidos cancelados.</p>
+          }
 
-          <h3 class="mt-4 font-semibold">Pedidos rechazados</h3>
+          <h3 class="mt-4 text-sm font-extrabold text-[#4B2E1F]">Pedidos rechazados</h3>
           @if (c.pedidos_rechazados.length) {
             <ul class="mt-2 space-y-2 text-sm">
               @for (pedido of c.pedidos_rechazados; track pedido.id_pedido) {
-                <li class="rounded-md border border-gray-100 p-2">
-                  Folio {{ pedido.folio }}
-                  @if (pedido.fecha) { <span class="text-gray-600"> · {{ pedido.fecha | date:'dd/MM/yyyy' }}</span> }
-                  @if (pedido.motivo) { <p class="text-gray-600">Motivo: {{ pedido.motivo }}</p> }
+                <li class="rounded-xl border border-[#4B2E1F]/10 bg-[#fffaf3] px-3 py-2">
+                  <span class="font-bold">Folio {{ pedido.folio }}</span>
+                  @if (pedido.fecha) { <span class="text-[#4B2E1F]/70"> · {{ pedido.fecha | date:'dd/MM/yyyy' }}</span> }
+                  @if (pedido.motivo) { <p class="mt-0.5 text-xs text-[#4B2E1F]/75">Motivo: {{ pedido.motivo }}</p> }
                 </li>
               }
             </ul>
-          } @else { <p class="mt-2 text-sm text-gray-500">Sin rechazos administrativos.</p> }
+          } @else {
+            <p class="mt-2 text-sm text-[#4B2E1F]/60">Sin rechazos administrativos.</p>
+          }
 
-          <div class="mt-5 flex gap-2">
-            <button type="button" [disabled]="guardando()" (click)="cambiarEstado(c)" class="rounded-lg border border-red-300 px-4 py-2 font-semibold text-red-800">{{ c.activo ? 'Desactivar cuenta' : 'Reactivar cuenta' }}</button>
+          <div class="mt-5 flex gap-2 border-t border-[#4B2E1F]/10 pt-4">
+            <button
+              type="button"
+              [disabled]="guardando()"
+              (click)="cambiarEstado(c)"
+              class="rounded-xl border border-red-300 bg-red-50/70 px-4 py-2 text-sm font-bold text-red-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-700 hover:text-white active:scale-95 disabled:opacity-50"
+            >{{ c.activo ? 'Desactivar cuenta' : 'Reactivar cuenta' }}</button>
           </div>
         </article>
-      } @empty { @if(!cargando()){<p class="rounded-lg bg-white p-6">No se encontraron clientes.</p>} }
+      } @empty {
+        @if (!cargando()) {
+          <p class="rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-6 text-sm font-semibold text-[#4B2E1F]/80 lg:col-span-2">No se encontraron clientes.</p>
+        }
+      }
     </div>
-    <p class="mt-6 text-xs text-gray-600">* Total histórico de pedidos confirmados, en producción, listos o entregados; excluye cancelados y pendientes. Son importes académicos, no cargos bancarios.</p>
+
+    <p class="mt-6 text-xs text-[#4B2E1F]/70">* Total histórico de pedidos confirmados, en producción, listos o entregados; excluye cancelados y pendientes. Son importes académicos, no cargos bancarios.</p>
   </div>
 </main>

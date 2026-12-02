@@ -1,24 +1,16 @@
-<!-- =====================================================
-     TOCO MADERA - ADMINISTRACIÓN DE COMPRAS
-     Archivo: admin/compras/compras.html
-     ETAPA 3.17
-===================================================== -->
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <!-- Fondo con líneas de tablón y acentos cálidos heredado de la vista cliente -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
 
-<div class="min-h-screen bg-crema">
-  <!-- ================================================
-       1. ENCABEZADO
-  ================================================ -->
-
-  <!-- ================================================
-       2. CONTENIDO
-  ================================================ -->
-
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-4 shadow-sm sm:p-6">
+  <main class="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:rounded-3xl sm:p-6">
       <div>
-        <h2 class="font-brand text-2xl font-bold text-nogal sm:text-3xl">Compras</h2>
+        <h2 class="font-brand text-2xl font-black tracking-tight text-nogal sm:text-3xl">Compras</h2>
 
-        <p class="mt-2 text-gray-600">
+        <p class="mt-2 text-sm text-[#4B2E1F]/75">
           Registra compras a proveedores y confirma la recepción de materias primas.
         </p>
       </div>
@@ -27,57 +19,55 @@
         type="button"
         (click)="nuevaCompra()"
         [disabled]="guardando() || cargandoCatalogos()"
-        class="rounded-lg bg-terracota px-5 py-3 font-semibold text-white hover:bg-nogal disabled:opacity-50"
+        class="rounded-xl bg-terracota px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-nogal hover:shadow-md active:scale-95 disabled:opacity-50"
       >
         + Nueva compra
       </button>
     </div>
-
     <!-- ================================================
          3. MENSAJES
     ================================================ -->
-
     @if (mensaje()) {
       <div
         role="status"
-        class="mb-6 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800"
+        class="mb-6 rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-4 text-sm font-semibold text-[#4B2E1F] shadow-xs transition-all duration-300"
       >
         {{ mensaje() }}
       </div>
     }
 
     @if (error()) {
-      <div role="alert" class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+      <div role="alert" class="mb-6 rounded-2xl border border-red-300 bg-red-50/95 p-4 text-sm font-semibold text-red-700 shadow-xs transition-all duration-300">
         {{ error() }}
       </div>
     }
 
     @if (ordenRecibida(); as orden) {
-      <a class="mb-5 inline-block rounded-lg border border-nogal px-4 py-2 font-semibold text-nogal focus-visible:ring-2"
+      <a class="mb-5 inline-block rounded-xl border border-nogal/30 bg-[#fffaf3]/90 px-4 py-2 text-sm font-bold text-nogal shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal hover:text-white focus-visible:ring-2"
         [routerLink]="['/admin/operaciones']" [queryParams]="{orden: orden}">
         Volver a Producción y entregas
       </a>
     }
 
     @if (ordenConsulta(); as orden) {
-      <section aria-labelledby="titulo-preparacion" class="mb-6 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-6">
-        <h2 id="titulo-preparacion" class="text-xl font-bold text-nogal">Compra asistida · Orden #{{ orden }}</h2>
-        @if (folioOrigen()) { <p class="text-sm text-gray-700">Pedido {{ folioOrigen() }}</p> }
+      <section aria-labelledby="titulo-preparacion" class="mb-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-3xl sm:p-6">
+        <h2 id="titulo-preparacion" class="text-xl font-extrabold text-nogal">Compra asistida · Orden #{{ orden }}</h2>
+        @if (folioOrigen()) { <p class="mt-1 text-sm font-medium text-[#4B2E1F]/80">Pedido {{ folioOrigen() }}</p> }
         @if (ordenRecibida() !== orden) {
-          <a class="inline-block py-2 font-semibold text-nogal underline" [routerLink]="['/admin/operaciones']"
+          <a class="inline-block py-2 text-sm font-bold text-nogal underline decoration-terracota underline-offset-4 transition-colors hover:text-terracota" [routerLink]="['/admin/operaciones']"
             [queryParams]="{orden: orden}">Volver a Producción y entregas</a>
         }
-        @if (preparando()) { <p role="status">Comprobando faltantes y borradores…</p> }
+        @if (preparando()) { <p role="status" class="mt-2 text-sm font-semibold text-[#4B2E1F]/80">Comprobando faltantes y borradores…</p> }
         @if (errorPreparacion()) {
-          <p role="alert" class="text-red-800">{{ errorPreparacion() }}</p>
-          <button type="button" class="rounded-lg border border-nogal px-3 py-2" [disabled]="preparando()"
+          <p role="alert" class="mt-2 text-sm font-semibold text-red-800">{{ errorPreparacion() }}</p>
+          <button type="button" class="mt-3 rounded-xl border border-nogal/30 bg-white px-3 py-2 text-sm font-bold text-nogal transition-all duration-200 hover:bg-nogal hover:text-white" [disabled]="preparando()"
             (click)="cargarPreparacion(orden, ordenFormulario() === orden ? formulario.id_proveedor : 0, !mostrarFormulario())">Reintentar consulta</button>
         } @else if (preparacion(); as datos) {
           @if (datos.borradores.length) {
-            <h3 class="mt-3 font-semibold text-nogal">Borradores vinculados</h3>
+            <h3 class="mt-4 text-sm font-extrabold text-nogal">Borradores vinculados</h3>
             <ul class="my-2 flex flex-wrap gap-2">
               @for (compra of datos.borradores; track compra.id_compra) {
-                <li><button type="button" class="rounded-lg border border-nogal px-3 py-2 text-nogal"
+                <li><button type="button" class="rounded-xl border border-nogal/30 bg-white px-3 py-2 text-sm font-bold text-nogal transition-all duration-200 hover:-translate-y-0.5 hover:border-terracota hover:text-terracota"
                   [disabled]="guardando() || abriendoBorrador()" (click)="abrirBorrador(compra.id_compra)">
                   Abrir borrador #{{ compra.id_compra }}
                 </button></li>
@@ -85,11 +75,11 @@
             </ul>
           }
           @if (datos.materiales.length) {
-            <p class="my-2 text-sm text-gray-700">La cobertura de borradores no se suma a las existencias. Las cantidades sugeridas muestran lo que aún queda por cubrir.</p>
+            <p class="my-3 text-sm text-[#4B2E1F]/80">La cobertura de borradores no se suma a las existencias. Las cantidades sugeridas muestran lo que aún queda por cubrir.</p>
             <ul class="grid gap-3 lg:grid-cols-2">
               @for (material of datos.materiales; track material.id_material) {
-                <li class="min-w-0 rounded-xl border border-[#E8D6BF] bg-white p-3">
-                  <h3 class="break-words font-semibold text-nogal">{{ material.nombre }} · {{ material.unidad }}</h3>
+                <li class="min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-terracota/40 hover:shadow-md">
+                  <h3 class="break-words font-bold text-nogal">{{ material.nombre }} · {{ material.unidad }}</h3>
                   <dl class="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
                     @for (dato of [
                       {etiqueta: 'Requerido', valor: material.cantidad_requerida},
@@ -99,8 +89,8 @@
                       {etiqueta: 'Sugerido', valor: material.cantidad_sugerida}
                     ]; track dato.etiqueta) {
                       @let cantidad = cantidadTexto(dato.valor, material.unidad);
-                      <div><dt class="text-gray-600">{{ dato.etiqueta }}</dt>
-                        <dd class="font-semibold">{{ cantidad.texto }}
+                      <div><dt class="text-[#4B2E1F]/65">{{ dato.etiqueta }}</dt>
+                        <dd class="font-bold text-nogal">{{ cantidad.texto }}
                           @if (cantidad.aviso) { <span class="block text-xs font-normal text-amber-800">{{ cantidad.aviso }}</span> }
                         </dd>
                       </div>
@@ -110,26 +100,26 @@
               }
             </ul>
             @if (haySugerencias() && !mostrarFormulario()) {
-              <button type="button" class="mt-3 rounded-lg bg-nogal px-4 py-2 font-semibold text-white"
+              <button type="button" class="mt-4 rounded-xl bg-nogal px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracota"
                 [disabled]="preparando() || abriendoBorrador()" (click)="abrirCompraAsistida()">Preparar cantidades sugeridas</button>
             }
           } @else if (!preparando()) {
-            <p class="mt-2 text-sm text-gray-700">{{ motivoPreparacion(datos.motivo_bloqueo) }}</p>
+            <p class="mt-2 text-sm text-[#4B2E1F]/80">{{ motivoPreparacion(datos.motivo_bloqueo) }}</p>
           }
         }
       </section>
     }
 
     @if (errorCatalogos()) {
-      <div role="alert" class="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4">
-        <p class="text-sm text-amber-900">
+      <div role="alert" class="mb-6 rounded-2xl border border-amber-300 bg-amber-50/95 p-4 shadow-xs">
+        <p class="text-sm font-medium text-amber-900">
           {{ errorCatalogos() }}
         </p>
 
         <button
           type="button"
           (click)="cargarCatalogos()"
-          class="mt-3 rounded-lg bg-terracota px-4 py-2 text-sm font-semibold text-white"
+          class="mt-3 rounded-xl bg-terracota px-4 py-2 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal"
         >
           Reintentar catálogos
         </button>
@@ -140,10 +130,10 @@
          4. FILTROS
     ================================================ -->
 
-    <section class="mb-6 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-5">
+    <section class="mb-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-sm backdrop-blur-xs transition-all duration-300 sm:p-5">
       <div class="grid gap-4 md:grid-cols-3">
         <div class="md:col-span-2">
-          <label for="buscarCompra" class="mb-2 block font-medium text-nogal">
+          <label for="buscarCompra" class="mb-2 block text-sm font-bold text-nogal">
             Buscar compra
           </label>
 
@@ -153,18 +143,18 @@
             [ngModel]="busqueda()"
             (ngModelChange)="busqueda.set($event)"
             placeholder="Número, proveedor o referencia"
-            class="w-full rounded-lg border border-gray-300 p-3"
+            class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           />
         </div>
 
         <div>
-          <label for="estadoCompra" class="mb-2 block font-medium text-nogal"> Estado </label>
+          <label for="estadoCompra" class="mb-2 block text-sm font-bold text-nogal"> Estado </label>
 
           <select
             id="estadoCompra"
             [ngModel]="filtroEstado()"
             (ngModelChange)="filtroEstado.set($event)"
-            class="w-full rounded-lg border border-gray-300 p-3"
+            class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
           >
             <option value="TODOS">Todas</option>
             <option value="BORRADOR">Borradores</option>
@@ -179,84 +169,87 @@
          5. LISTADO DE COMPRAS
     ================================================ -->
 
-    <section class="min-w-0 rounded-2xl border border-[#E8D6BF] bg-white shadow-sm">
-      <div class="flex flex-wrap justify-between gap-3 rounded-t-2xl border-b border-[#E8D6BF] bg-[#FFF9F2] p-4 sm:p-5">
-        <h3 id="titulo-lista-compras" class="text-lg font-bold text-nogal">Compras registradas</h3>
+    <section class="min-w-0 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 shadow-md backdrop-blur-xs transition-all duration-300 sm:rounded-3xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-[#4B2E1F]/10 bg-[#FFF9F2] p-4 sm:rounded-t-3xl sm:p-5">
+        <h3 id="titulo-lista-compras" class="text-lg font-extrabold text-nogal">Compras registradas</h3>
 
-        <p class="text-sm text-gray-600">
+        <p class="rounded-full bg-[#F9E9D5] px-3 py-1 text-xs font-bold text-[#4B2E1F]/80">
           Mostrando {{ comprasFiltradas().length }} de {{ compras().length }}
         </p>
       </div>
 
       @if (cargando()) {
-        <div class="p-10 text-center text-gray-600">Consultando compras...</div>
+        <div class="flex items-center justify-center gap-3 p-10 text-sm font-semibold text-[#4B2E1F]/75">
+          <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#4B2E1F]/20 border-t-terracota"></span>
+          <span>Consultando compras...</span>
+        </div>
       } @else if (comprasFiltradas().length === 0) {
-        <div class="p-10 text-center text-gray-600">
+        <div class="p-10 text-center text-sm font-medium text-[#4B2E1F]/75">
           No hay compras que coincidan con los filtros.
         </div>
       } @else {
-        <div role="region" aria-labelledby="titulo-lista-compras" tabindex="0" class="lista-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F]">
+        <div role="region" aria-labelledby="titulo-lista-compras" tabindex="0" class="lista-scroll overflow-auto rounded-b-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#4B2E1F] sm:rounded-b-3xl">
           <table class="lista-tabla w-full border-separate border-spacing-0 text-left text-sm">
             <thead class="bg-[#F9E9D5] text-nogal">
               <tr>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5 identificador">Compra</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Proveedor</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Detalles</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Total</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Estado</th>
-                <th scope="col" class="sticky top-0 px-3 py-3 sm:px-5">Acciones</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5 identificador">Compra</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Proveedor</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Detalles</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Total</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Estado</th>
+                <th scope="col" class="sticky top-0 px-3 py-3.5 font-extrabold sm:px-5">Acciones</th>
               </tr>
             </thead>
 
-            <tbody>
+            <tbody class="divide-y divide-[#4B2E1F]/10 bg-white/90">
               @for (compra of comprasFiltradas(); track compra.id_compra) {
-                <tr class="align-top hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
+                <tr class="align-top transition-colors duration-200 hover:bg-[#FFF9F2] focus-within:bg-[#FFF9F2]">
                   <!-- DATOS DE COMPRA -->
                   <th scope="row" class="identificador px-3 py-4 font-normal sm:px-5">
-                    <p class="font-bold text-nogal">#{{ compra.id_compra }}</p>
-                    <p class="mt-1 text-xs text-nogal">{{ nombreProveedor(compra.id_proveedor) }}</p>
+                    <p class="font-extrabold text-nogal">#{{ compra.id_compra }}</p>
+                    <p class="mt-1 text-xs font-semibold text-nogal">{{ nombreProveedor(compra.id_proveedor) }}</p>
 
-                    <p class="mt-1 text-xs text-gray-500">
+                    <p class="mt-1 text-xs text-[#4B2E1F]/65">
                       {{ compra.fecha }}
                     </p>
 
                     @if (compra.referencia_documento) {
-                      <p class="mt-1 text-xs text-gray-500">
+                      <p class="mt-1 text-xs text-[#4B2E1F]/65">
                         Ref: {{ compra.referencia_documento }}
                       </p>
                     }
                   </th>
 
                   <!-- PROVEEDOR -->
-                  <td class="px-5 py-4 text-gray-700">
+                  <td class="px-5 py-4 font-medium text-[#4B2E1F]/85">
                     {{ nombreProveedor(compra.id_proveedor) }}
                   </td>
 
                   <!-- MATERIALES COMPRADOS -->
                   <td class="px-5 py-4">
                     <details class="max-w-xs">
-                      <summary class="cursor-pointer font-semibold text-terracota">
+                      <summary class="cursor-pointer font-bold text-terracota transition-colors hover:text-nogal">
                         Ver {{ compra.detalles.length }}
                         material(es)
                       </summary>
 
-                      <div class="mt-3 space-y-3">
+                      <div class="mt-3 space-y-2.5">
                         @for (detalle of compra.detalles; track detalle.id_detalle_compra) {
-                          <div class="rounded-lg bg-gray-50 p-3 text-xs text-gray-700">
-                            <p class="font-semibold text-nogal">
+                          <div class="rounded-xl border border-[#4B2E1F]/10 bg-[#FFF9F2] p-3 text-xs text-[#4B2E1F]/80">
+                            <p class="font-bold text-nogal">
                               {{ nombreMaterial(detalle.id_material) }}
                             </p>
 
                             @let unidad = unidadMaterial(detalle.id_material);
                             @let cantidad = cantidadTexto(detalle.cantidad, unidad);
-                            <p>Cantidad: {{ cantidad.texto }} · {{ unidad }}</p>
+                            <p class="mt-0.5">Cantidad: {{ cantidad.texto }} · {{ unidad }}</p>
                             @if (cantidad.aviso) {
-                              <p class="text-xs text-gray-700">{{ cantidad.aviso }}</p>
+                              <p class="text-xs text-[#4B2E1F]/75">{{ cantidad.aviso }}</p>
                             }
 
                             <p>Costo: {{ dinero(detalle.costo_unitario) }}</p>
 
-                            <p>Subtotal: {{ dinero(detalle.subtotal) }}</p>
+                            <p class="font-semibold text-nogal">Subtotal: {{ dinero(detalle.subtotal) }}</p>
                           </div>
                         }
                       </div>
@@ -264,25 +257,25 @@
                   </td>
 
                   <!-- TOTAL -->
-                  <td class="px-5 py-4 font-bold text-nogal">{{ dinero(compra.total) }}</td>
+                  <td class="px-5 py-4 font-black text-nogal">{{ dinero(compra.total) }}</td>
 
                   <!-- ESTADO -->
                   <td class="px-5 py-4">
                     @if (compra.estado === 'RECIBIDA') {
                       <span
-                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800"
+                        class="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800"
                       >
                         Recibida
                       </span>
                     } @else if (compra.estado === 'CANCELADA') {
                       <span
-                        class="rounded-full bg-gray-200 px-3 py-1 text-xs font-semibold text-gray-700"
+                        class="rounded-full bg-gray-200 px-3 py-1 text-xs font-bold text-gray-700"
                       >
                         Cancelada
                       </span>
                     } @else {
                       <span
-                        class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800"
+                        class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"
                       >
                         Borrador
                       </span>
@@ -296,7 +289,7 @@
                         @if (compra.revision) {
                           <button type="button" (click)="abrirBorrador(compra.id_compra)"
                             [disabled]="guardando() || abriendoBorrador()"
-                            class="rounded-lg border border-nogal px-3 py-2 font-semibold text-nogal">
+                            class="rounded-xl border border-nogal/30 bg-white px-3 py-2 text-xs font-bold text-nogal transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal hover:text-white">
                             Editar borrador
                           </button>
                         }
@@ -304,7 +297,7 @@
                           type="button"
                           (click)="solicitarAccion(compra, 'RECIBIR')"
                           [disabled]="guardando()"
-                          class="rounded-lg bg-salvia px-3 py-2 font-semibold text-white disabled:opacity-50"
+                          class="rounded-xl bg-salvia px-3 py-2 text-xs font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 disabled:opacity-50"
                         >
                           Recibir
                         </button>
@@ -313,13 +306,13 @@
                           type="button"
                           (click)="solicitarAccion(compra, 'CANCELAR')"
                           [disabled]="guardando()"
-                          class="rounded-lg border border-red-300 px-3 py-2 font-semibold text-red-700 disabled:opacity-50"
+                          class="rounded-xl border border-red-300 bg-red-50/60 px-3 py-2 text-xs font-bold text-red-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-700 hover:text-white disabled:opacity-50"
                         >
                           Cancelar
                         </button>
                       </div>
                     } @else {
-                      <span class="text-xs text-gray-500"> Sin acciones pendientes </span>
+                      <span class="text-xs text-[#4B2E1F]/60"> Sin acciones pendientes </span>
                     }
                   </td>
                 </tr>
@@ -337,10 +330,10 @@
     @if (mostrarFormulario()) {
       <section
         id="formulario-compra"
-        class="mt-8 scroll-mt-6 rounded-2xl border border-[#E8D6BF] bg-white p-4 shadow-sm sm:p-6"
+        class="mt-8 scroll-mt-6 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-lg backdrop-blur-xs transition-all duration-300 sm:rounded-3xl sm:p-6"
       >
-        <div class="mb-6 flex justify-between gap-3">
-          <h3 id="titulo-formulario-compra" tabindex="-1" class="text-xl font-bold text-nogal">
+        <div class="mb-6 flex justify-between gap-3 border-b border-[#4B2E1F]/10 pb-4">
+          <h3 id="titulo-formulario-compra" tabindex="-1" class="text-xl font-extrabold text-nogal">
             {{ borrador() ? 'Editar borrador #' + borrador()?.id_compra : 'Registrar compra de materiales' }}
           </h3>
 
@@ -348,32 +341,32 @@
             type="button"
             (click)="cerrarFormulario()"
             [disabled]="guardando()"
-            class="font-semibold text-gray-600"
-      >
+            class="rounded-xl px-3 py-1.5 text-sm font-bold text-[#4B2E1F]/75 transition-colors hover:bg-[#F9E9D5] hover:text-nogal"
+          >
             Cerrar
           </button>
         </div>
 
         <form (ngSubmit)="guardarCompra()">
           <fieldset class="min-w-0" [disabled]="guardando() || abriendoBorrador()">
-          @if (error()) { <p class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{{ error() }}</p> }
-          <div class="contexto-formulario sticky z-30 mb-5 rounded-lg border border-[#E8D6BF] bg-[#FFF9F2] px-3 py-2 text-sm font-semibold text-nogal">
+          @if (error()) { <p class="mb-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm font-semibold text-red-800">{{ error() }}</p> }
+          <div class="contexto-formulario sticky z-30 mb-5 rounded-xl border border-[#4B2E1F]/15 bg-[#FFF9F2] px-4 py-2.5 text-sm font-bold text-nogal shadow-xs">
             <p class="truncate">
               {{ borrador() ? 'Borrador #' + borrador()?.id_compra : 'Nueva compra' }} · {{ formulario.id_proveedor ? nombreProveedor(formulario.id_proveedor) : 'Selecciona un proveedor' }}
               @if (ordenFormulario(); as orden) { · Orden #{{ orden }} }
             </p>
           </div>
           @if (conflictoEdicion() && borrador(); as compra) {
-            <div role="alert" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-950">
+            <div role="alert" class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-950">
               <p>El borrador cambió mientras lo editabas. Tus cambios siguen en el formulario. Si recargas, se reemplazarán con la versión guardada.</p>
-              <button type="button" class="mt-2 rounded-lg border border-nogal px-3 py-2 font-semibold"
+              <button type="button" class="mt-2 rounded-xl border border-nogal/30 bg-white px-3 py-2 font-bold text-nogal transition-colors hover:bg-nogal hover:text-white"
                 [disabled]="abriendoBorrador()" (click)="abrirBorrador(compra.id_compra)">Recargar borrador</button>
             </div>
           }
           <!-- DATOS GENERALES -->
           <div class="grid gap-5 md:grid-cols-2">
             <div>
-              <label for="proveedorCompra" class="mb-2 block font-medium text-nogal">
+              <label for="proveedorCompra" class="mb-2 block text-sm font-bold text-nogal">
                 Proveedor *
               </label>
 
@@ -383,7 +376,7 @@
                 [ngModel]="formulario.id_proveedor"
                 (ngModelChange)="cambiarProveedor($event)"
                 required
-                class="w-full rounded-lg border border-gray-300 p-3"
+                class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
               >
                 <option [ngValue]="0">Selecciona un proveedor</option>
 
@@ -396,7 +389,7 @@
             </div>
 
             <div>
-              <label for="referenciaCompra" class="mb-2 block font-medium text-nogal">
+              <label for="referenciaCompra" class="mb-2 block text-sm font-bold text-nogal">
                 Referencia de documento
               </label>
 
@@ -407,12 +400,12 @@
                 maxlength="90"
                 [(ngModel)]="formulario.referencia_documento"
                 placeholder="Ej. COT-001"
-                class="w-full rounded-lg border border-gray-300 p-3"
+                class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 placeholder:text-[#4B2E1F]/45 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
               />
             </div>
 
             <div class="md:col-span-2">
-              <label for="observacionesCompra" class="mb-2 block font-medium text-nogal">
+              <label for="observacionesCompra" class="mb-2 block text-sm font-bold text-nogal">
                 Observaciones
               </label>
 
@@ -422,7 +415,7 @@
                 rows="2"
                 maxlength="300"
                 [(ngModel)]="formulario.observaciones"
-                class="w-full rounded-lg border border-gray-300 p-3"
+                class="w-full rounded-xl border border-[#4B2E1F]/20 bg-white p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
               ></textarea>
             </div>
           </div>
@@ -431,8 +424,8 @@
           <div class="mt-8">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 class="text-lg font-bold text-nogal">Materias primas</h4>
-                <p class="mt-1 text-sm text-gray-500">
+                <h4 class="text-lg font-extrabold text-nogal">Materias primas</h4>
+                <p class="mt-1 text-sm text-[#4B2E1F]/70">
                   {{ formulario.detalles.length }} material(es) en esta compra. Puedes agregar más
                   al final de la lista.
                 </p>
@@ -441,7 +434,7 @@
               <button
                 type="button"
                 (click)="agregarDetalle()"
-                class="rounded-lg border border-terracota px-4 py-2 text-sm font-semibold text-terracota hover:bg-crema"
+                class="rounded-xl border border-terracota bg-white px-4 py-2 text-sm font-bold text-terracota transition-all duration-200 hover:-translate-y-0.5 hover:bg-crema"
               >
                 + Agregar material
               </button>
@@ -449,10 +442,10 @@
 
             @for (detalle of formulario.detalles; track detalle; let i = $index) {
               <div
-                class="mb-4 grid gap-4 rounded-lg border border-gray-200 bg-[#FFF9F2] p-4 md:grid-cols-4"
+                class="mb-4 grid gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-xs transition-all duration-300 hover:border-terracota/35 hover:shadow-md md:grid-cols-4"
               >
                 <div>
-                  <label [for]="'material-' + i" class="mb-2 block text-sm font-medium text-nogal">
+                  <label [for]="'material-' + i" class="mb-2 block text-sm font-bold text-nogal">
                     Material
                   </label>
 
@@ -463,7 +456,7 @@
                     (ngModelChange)="cambiarMaterial(detalle, $event)"
                     [disabled]="esPrecargado(detalle)"
                     required
-                    class="w-full rounded-lg border border-gray-300 p-3"
+                    class="w-full rounded-xl border border-[#4B2E1F]/20 bg-[#FFF9F2] p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
                   >
                     <option [ngValue]="0">Selecciona material</option>
 
@@ -476,7 +469,7 @@
                 </div>
 
                 <div>
-                  <label [for]="'cantidad-' + i" class="mb-2 block text-sm font-medium text-nogal">
+                  <label [for]="'cantidad-' + i" class="mb-2 block text-sm font-bold text-nogal">
                     Cantidad
                     @if (detalle.id_material) {
                       <span class="font-normal">· {{ unidadMaterial(detalle.id_material) }}</span>
@@ -495,7 +488,7 @@
                     (ngModelChange)="quitarPresentacion(detalle)"
                     required
                     placeholder="Ej. 1"
-                    class="w-full rounded-lg border border-gray-300 p-3"
+                    class="w-full rounded-xl border border-[#4B2E1F]/20 bg-[#FFF9F2] p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
                   />
                   @if (cantidadControl.touched && !decimalCompraValido(detalle.cantidad)) {
                     <p [id]="'error-cantidad-' + i" class="mt-1 text-sm text-red-800">Ingresa una cantidad positiva con hasta cuatro decimales.</p>
@@ -503,7 +496,7 @@
                 </div>
 
                 <div>
-                  <label [for]="'costo-' + i" class="mb-2 block text-sm font-medium text-nogal">
+                  <label [for]="'costo-' + i" class="mb-2 block text-sm font-bold text-nogal">
                     Costo unitario
                   </label>
 
@@ -519,13 +512,13 @@
                     (ngModelChange)="quitarPresentacion(detalle)"
                     required
                     placeholder="Costo real por unidad"
-                    class="w-full rounded-lg border border-gray-300 p-3"
+                    class="w-full rounded-xl border border-[#4B2E1F]/20 bg-[#FFF9F2] p-3 text-sm text-nogal transition-all duration-200 focus:border-terracota focus:outline-none focus:ring-2 focus:ring-terracota/25"
                   />
                   @if (costoControl.touched && !decimalCompraValido(detalle.costo_unitario)) {
                     <p [id]="'error-costo-' + i" class="mt-1 text-sm text-red-800">Ingresa un costo mayor que cero con hasta cuatro decimales.</p>
                   }
 
-                  <p class="mt-1 text-xs text-gray-500">
+                  <p class="mt-1 text-xs text-[#4B2E1F]/65">
                     @if (tieneHistorialCosto(detalle.id_material)) {
                       Sugerido: último costo de compra recibida. Puedes modificarlo.
                     } @else {
@@ -533,10 +526,10 @@
                     }
                   </p>
 
-                  <p class="mt-2 text-xs text-gray-500">
+                  <p class="mt-2 text-xs font-bold text-nogal">
                     Subtotal: {{ dinero(subtotalDetalle(detalle)) }}
                   </p>
-                  <p class="mt-1 text-xs text-gray-600">
+                  <p class="mt-1 text-xs text-[#4B2E1F]/70">
                     Precio base en catálogo:
                     @if (costoBaseMaterial(detalle.id_material)) {
                       {{ dinero(costoBaseMaterial(detalle.id_material)) }}
@@ -548,7 +541,7 @@
                     type="button"
                     (click)="guardarCostoBase(detalle)"
                     [disabled]="guardando() || guardandoCostoBase() || !detalle.id_material"
-                    class="mt-2 rounded-md border border-terracota px-2 py-1 text-xs font-semibold text-terracota hover:bg-crema disabled:opacity-50"
+                    class="mt-2 rounded-lg border border-terracota bg-white px-2.5 py-1 text-xs font-bold text-terracota transition-colors hover:bg-crema disabled:opacity-50"
                   >
                     {{
                       guardandoCostoBase() ? 'Guardando precio...' : 'Guardar este precio como base'
@@ -561,7 +554,7 @@
                     type="button"
                     (click)="quitarDetalle(i)"
                     [disabled]="formulario.detalles.length <= 1 || esPrecargado(detalle) || guardando()"
-                    class="w-full rounded-lg border border-red-300 px-3 py-3 font-semibold text-red-700 disabled:opacity-40"
+                    class="w-full rounded-xl border border-red-300 bg-red-50/50 px-3 py-3 text-sm font-bold text-red-700 transition-all duration-200 hover:bg-red-700 hover:text-white disabled:opacity-40"
                   >
                     Quitar
                   </button>
@@ -570,10 +563,10 @@
                   @if (ofertas.length || detalle.presentacion_aplicada) {
                     <div class="min-w-0 md:col-span-4">
                       @if (ofertas.length) {
-                        <label [for]="'presentacion-' + i" class="mb-1 block text-sm font-semibold text-nogal">Presentación verificada del proveedor</label>
+                        <label [for]="'presentacion-' + i" class="mb-1 block text-sm font-bold text-nogal">Presentación verificada del proveedor</label>
                         <select [id]="'presentacion-' + i" [name]="'presentacion-' + i"
                           [ngModel]="detalle.id_cotizacion ?? null" (ngModelChange)="elegirPresentacion(detalle, $event)"
-                          class="w-full rounded-lg border border-gray-300 p-2">
+                          class="w-full rounded-xl border border-[#4B2E1F]/20 bg-[#FFF9F2] p-2.5 text-sm text-nogal">
                           <option [ngValue]="null">Comprar por unidad del material</option>
                           @for (oferta of ofertas; track oferta.id_cotizacion) {
                             <option [ngValue]="oferta.id_cotizacion">{{ oferta.presentacion }} · {{ dinero(oferta.precio_presentacion) }} por presentación</option>
@@ -581,10 +574,10 @@
                         </select>
                       }
                       @if (detalle.presentacion_aplicada) {
-                        <p class="my-2 text-sm text-gray-700">{{ detalle.cantidad_presentaciones }} × {{ detalle.presentacion_aplicada }}.
+                        <p class="my-2 text-sm text-[#4B2E1F]/80">{{ detalle.cantidad_presentaciones }} × {{ detalle.presentacion_aplicada }}.
                           Ingreso previsto: {{ cantidadTexto(detalle.cantidad, unidadMaterial(detalle.id_material)).texto }} {{ unidadMaterial(detalle.id_material) }}.
                         </p>
-                        <button type="button" class="rounded-lg border border-nogal px-3 py-2 text-sm" (click)="quitarPresentacion(detalle)">Quitar presentación</button>
+                        <button type="button" class="rounded-xl border border-nogal/30 bg-white px-3 py-2 text-sm font-bold text-nogal transition-colors hover:bg-nogal hover:text-white" (click)="quitarPresentacion(detalle)">Quitar presentación</button>
                       }
                     </div>
                   }
@@ -599,22 +592,22 @@
                  Se reutiliza agregarDetalle() y no modifica costos.
             =================================================== -->
             <div
-              class="mt-2 flex flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#D6BBA1] bg-[#FFF9F2] px-4 py-5 text-center"
+              class="mt-2 flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-[#4B2E1F]/25 bg-[#FFF9F2] px-4 py-5 text-center transition-colors duration-200 hover:border-terracota/50"
             >
-              <p class="text-sm text-gray-600">
+              <p class="text-sm text-[#4B2E1F]/75">
                 ¿Necesitas registrar otra materia prima en esta compra?
               </p>
               <button
                 type="button"
                 (click)="agregarDetalle()"
                 [disabled]="guardando() || guardandoCostoBase()"
-                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-nogal px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-terracota focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E8C8AB] disabled:cursor-not-allowed disabled:opacity-50"
+                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-nogal px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracota focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E8C8AB] disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Agregar otro material al final de la compra"
               >
                 <span aria-hidden="true" class="text-lg leading-none">+</span>
                 Agregar otro material
               </button>
-              <p class="text-xs text-gray-500">
+              <p class="text-xs text-[#4B2E1F]/65">
                 Agregados: {{ formulario.detalles.length }} · Los costos de los demás materiales se
                 conservan.
               </p>
@@ -623,12 +616,12 @@
 
           <!-- TOTAL Y ACCIONES -->
           <div
-            class="acciones-compra z-20 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8D6BF] bg-white py-3"
+            class="acciones-compra z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4B2E1F]/15 bg-white px-4 py-3.5 shadow-xs"
           >
             <div>
-              <p class="text-sm text-gray-600">Total estimado de compra</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#4B2E1F]/65">Total estimado de compra</p>
 
-              <p class="text-2xl font-bold text-nogal">
+              <p class="text-2xl font-black text-nogal">
                 {{ dinero(totalFormulario()) }}
                 MXN
               </p>
@@ -639,7 +632,7 @@
                 type="button"
                 (click)="cerrarFormulario()"
                 [disabled]="guardando()"
-                class="rounded-lg border border-gray-300 px-5 py-3 font-semibold"
+                class="rounded-xl border border-[#4B2E1F]/20 bg-white px-5 py-3 text-sm font-bold text-nogal transition-colors hover:bg-[#F9E9D5]"
               >
                 Cancelar
               </button>
@@ -647,7 +640,7 @@
               <button
                 type="submit"
                 [disabled]="guardando() || abriendoBorrador() || conflictoEdicion()"
-                class="rounded-lg bg-terracota px-6 py-3 font-semibold text-white hover:bg-nogal disabled:opacity-50"
+                class="rounded-xl bg-terracota px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-nogal disabled:opacity-50"
               >
                 {{ guardando() ? 'Guardando...' : 'Guardar borrador' }}
               </button>
@@ -663,16 +656,16 @@
     ================================================ -->
 
     @if (compraPendiente(); as pendiente) {
-      <div class="fixed inset-0 z-50 grid place-items-center overflow-auto bg-black/50 p-4">
+      <div class="fixed inset-0 z-50 grid place-items-center overflow-auto bg-[#23140c]/60 p-4 backdrop-blur-xs">
         <section
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="tituloAccionCompra"
-          class="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+          class="w-full max-w-md rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3] p-6 shadow-2xl transition-all duration-300"
         >
-          <h3 id="tituloAccionCompra" class="text-xl font-bold text-nogal">Confirmar operación</h3>
+          <h3 id="tituloAccionCompra" class="text-xl font-black text-nogal">Confirmar operación</h3>
 
-          <p class="mt-4 text-gray-700">
+          <p class="mt-4 text-sm text-[#4B2E1F]/85">
             ¿Deseas
 
             {{ pendiente.accion === 'RECIBIR' ? 'confirmar la recepción de' : 'cancelar' }}
@@ -684,12 +677,12 @@
           </p>
 
           @if (pendiente.accion === 'RECIBIR') {
-            <p class="mt-3 text-sm text-gray-600">
+            <p class="mt-3 text-sm text-[#4B2E1F]/75">
               Se registrarán las entradas de todos los materiales y la compra pasará a estado
               RECIBIDA.
             </p>
           } @else {
-            <p class="mt-3 text-sm text-gray-600">
+            <p class="mt-3 text-sm text-[#4B2E1F]/75">
               La compra se cancelará sin modificar existencias.
             </p>
           }
@@ -699,7 +692,7 @@
               type="button"
               (click)="cancelarAccion()"
               [disabled]="guardando()"
-              class="rounded-lg border border-gray-300 px-4 py-2 font-semibold"
+              class="rounded-xl border border-[#4B2E1F]/20 bg-white px-4 py-2 text-sm font-bold text-nogal transition-colors hover:bg-[#F9E9D5]"
             >
               Volver
             </button>
@@ -708,7 +701,7 @@
               type="button"
               (click)="confirmarAccion()"
               [disabled]="guardando()"
-              class="rounded-lg bg-terracota px-4 py-2 font-semibold text-white disabled:opacity-50"
+              class="rounded-xl bg-terracota px-4 py-2 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-nogal disabled:opacity-50"
             >
               {{ guardando() ? 'Procesando...' : 'Confirmar' }}
             </button>
