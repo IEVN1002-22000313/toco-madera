@@ -234,4 +234,26 @@
       </section>
     </div>
   </main>
+
+  @if (confirmacionPendiente(); as conf) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmacionOperacion">
+      <div class="w-full max-w-md space-y-4 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-5 text-nogal shadow-xl">
+        <div class="space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#A65A2E]">Confirmación de operación</p>
+          <h2 id="tituloConfirmacionOperacion" class="font-brand text-xl font-bold">Confirmar acción</h2>
+        </div>
+        <p class="text-sm text-gray-700">{{ conf.pregunta }}</p>
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button type="button" [disabled]="ocupado()" (click)="cancelarConfirmacion()"
+            class="rounded-lg border border-[#4B2E1F] px-4 py-2 text-sm font-semibold text-[#4B2E1F] disabled:opacity-50">
+            Cancelar
+          </button>
+          <button type="button" [disabled]="ocupado()" (click)="confirmarOperacion()"
+            class="rounded-lg bg-[#A65A2E] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+            Confirmar
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 </div>

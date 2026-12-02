@@ -1,235 +1,308 @@
-<!-- =====================================================
-     TOCO MADERA - PÁGINA DE INICIO DE SESIÓN
-     Archivo: frontend/src/app/auth/login/login.html
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <div class="grid min-h-screen lg:grid-cols-2">
+    <section class="relative flex min-h-[270px] flex-col justify-between gap-6 overflow-hidden rounded-b-[2.5rem] border-b border-[#4B2E1F]/20 bg-gradient-to-br from-[#4B2E1F] via-[#3b2317] to-[#23140c] p-6 text-[#F9E9D5] shadow-[0_20px_50px_-15px_rgba(75,46,31,0.45)] sm:p-8 lg:min-h-screen lg:rounded-none lg:border-r lg:border-b-0 lg:p-14">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_15%_20%,rgba(166,90,46,0.22),transparent_45%),radial-gradient(circle_at_80%_75%,rgba(113,128,99,0.22),transparent_50%)] lg:absolute"
+      ></div>
 
-     ETAPA 3.18 - CORRECCIONES DE NAVEGACIÓN
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 600 600"
+        fill="none"
+        stroke="#A65A2E"
+        stroke-width="2"
+        class="pointer-events-none absolute -right-40 -bottom-44 z-0 h-[560px] w-[560px] opacity-25"
+      >
+        <ellipse cx="300" cy="300" rx="30" ry="28"></ellipse>
+        <ellipse cx="302" cy="298" rx="62" ry="58"></ellipse>
+        <ellipse cx="298" cy="302" rx="98" ry="94"></ellipse>
+        <ellipse cx="303" cy="299" rx="132" ry="125"></ellipse>
+        <ellipse cx="297" cy="301" rx="170" ry="164"></ellipse>
+        <ellipse cx="302" cy="300" rx="204" ry="196"></ellipse>
+        <ellipse cx="299" cy="303" rx="240" ry="231"></ellipse>
+        <ellipse cx="301" cy="298" rx="272" ry="264"></ellipse>
+        <ellipse cx="300" cy="300" rx="298" ry="290"></ellipse>
+        <path d="M300 300 L560 250" stroke="#F9E9D5" stroke-width="2"></path>
+      </svg>
 
-     Funciones:
-     1. Permitir el inicio de sesión.
-     2. Mostrar errores de autenticación.
-     3. Permitir mostrar u ocultar contraseña.
-     4. Navegar al registro de clientes.
-     5. Regresar a la tienda o al carrito.
-     6. Informar sobre la continuidad del checkout.
-
-     La autenticación continúa gestionándose
-     desde login.ts y core/services/auth.ts.
-===================================================== -->
-
-<div class="min-h-screen bg-crema">
-  <!-- ========================================
-       1. ENCABEZADO
-  ======================================== -->
-
-  <header class="bg-white shadow-sm">
-    <nav class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 p-5">
-      <!-- IDENTIDAD COMERCIAL -->
-      <app-identidad-toco-madera class="text-nogal" />
-
-      <!-- NAVEGACIÓN -->
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- Regresar a la página principal -->
+      <div class="relative z-10 flex items-center justify-between gap-3">
+        <app-identidad-toco-madera class="text-[#F9E9D5] transition-transform duration-300 hover:scale-[1.02]" />
         <a
           routerLink="/"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-terracota transition-colors hover:bg-crema"
+          aria-label="Regresar"
+          title="Regresar"
+          class="group inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#F9E9D5]/25 bg-[#fffaf3]/10 text-[#F9E9D5] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#A65A2E] hover:text-white focus:ring-4 focus:ring-[#A65A2E]/40 focus:outline-none sm:h-11 sm:w-11"
         >
-          ← Volver al inicio
-        </a>
-
-        <!-- Regresar a los artículos seleccionados -->
-        <a
-          routerLink="/cliente/carrito"
-          class="rounded-lg border border-terracota px-4 py-2 text-sm font-semibold text-terracota transition-colors hover:bg-crema"
-        >
-          Mi carrito
+          <svg class="h-5 w-5 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
         </a>
       </div>
-    </nav>
-  </header>
 
-  <!-- ========================================
-       2. CONTENEDOR DEL LOGIN
-  ======================================== -->
-
-  <main class="flex min-h-[calc(100vh-85px)] items-center justify-center px-4 py-12">
-    <section class="w-full max-w-md rounded-2xl border border-[#E8D6BF] bg-white p-8 shadow-lg">
-      <!-- ====================================
-           IDENTIDAD DE MARCA
-      ==================================== -->
-
-      <div class="mb-8 text-center">
-        <div
-          class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-nogal text-2xl font-bold text-white"
-          aria-hidden="true"
-        >
-          TM
-        </div>
-
-        <h1 class="font-brand text-3xl font-bold text-nogal">Bienvenido a Toco Madera</h1>
-
-        <p class="mt-3 text-sm text-terracota">
-          Frases que vienen de raíz y se graban en el corazón.
+      <div class="relative z-10 flex max-w-lg flex-col gap-3 lg:my-auto">
+        <p class="hidden text-xs font-extrabold tracking-[0.2em] uppercase text-[#718063] lg:inline-flex lg:items-center lg:gap-2">
+          <span class="h-2 w-2 rounded-full bg-[#718063]"></span>
+          Taller artesanal · Piezas con grabado
+        </p>
+        <h2 class="text-2xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+          Frases que vienen de <span class="text-[#A65A2E]">raíz</span> y se graban en el <span class="text-[#718063]">corazón</span>.
+        </h2>
+        <p class="hidden text-sm leading-relaxed text-[#F9E9D5]/80 sm:block sm:text-base">
+          Artículos de madera trabajados con oficio en León, Guanajuato, listos para personalizar y acompañar tus mejores recuerdos.
         </p>
       </div>
 
-      <!-- ====================================
-           TÍTULO
-      ==================================== -->
+      <div class="relative z-10 flex items-end justify-between gap-4">
+        <ul class="hidden flex-col gap-2.5 text-sm text-[#F9E9D5]/85 lg:flex">
+          <li class="flex items-center gap-3">
+            <span class="h-0.5 w-6 bg-[#A65A2E]"></span>
+            Grabados personalizados en piezas seleccionadas
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="h-0.5 w-6 bg-[#718063]"></span>
+            Carrito vinculado a tu cuenta de cliente
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="h-0.5 w-6 bg-[#F9E9D5]"></span>
+            Seguimiento claro de tus pedidos y entregas
+          </li>
+        </ul>
 
-      <h2 class="mb-6 text-center text-xl font-semibold text-nogal">Iniciar sesión</h2>
-
-      <!-- ====================================
-           MENSAJE PARA CLIENTES EN CHECKOUT
-      ==================================== -->
-
-      <div class="mb-6 rounded-lg border border-[#E8D6BF] bg-[#FFF9F2] p-4">
-        <p class="text-sm font-semibold text-nogal">¿Estás realizando una compra?</p>
-
-        <p class="mt-2 text-sm text-gray-600">
-          Inicia sesión con tu cuenta de cliente. Si llegaste desde el checkout, podrás continuar
-          con tu pedido después de autenticarte.
-        </p>
-      </div>
-
-      <!-- ====================================
-           CONFIRMACIÓN DE REGISTRO
-      ==================================== -->
-
-      @if (registroExitoso) {
-        <div
-          role="status"
-          class="mb-5 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+        <svg
+          role="img"
+          aria-label="Mano artesanal sosteniendo un árbol con raíces"
+          viewBox="0 0 240 240"
+          fill="none"
+          class="ml-auto h-28 w-28 shrink-0 transition-transform duration-500 hover:scale-105 sm:h-36 sm:w-36 lg:h-52 lg:w-52"
         >
-          Tu cuenta se creó correctamente. Ahora puedes iniciar sesión.
-        </div>
-      }
+          <ellipse cx="120" cy="222" rx="76" ry="9" fill="#000000" opacity="0.28"></ellipse>
 
-      <!-- ====================================
-           MENSAJE DE ERROR
-      ==================================== -->
+          <path
+            d="M120 132 V72"
+            stroke="#D9A066"
+            stroke-width="7"
+            stroke-linecap="round"
+          ></path>
+          <path
+            d="M120 102 L94 78 M120 92 L148 70 M120 82 L106 58 M120 78 L134 56"
+            stroke="#D9A066"
+            stroke-width="4.5"
+            stroke-linecap="round"
+          ></path>
 
-      @if (error()) {
-        <div
-          role="alert"
-          class="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
-        >
-          {{ error() }}
-        </div>
-      }
+          <path
+            d="M120 132 C108 138 94 140 82 146 M120 132 C132 138 146 140 158 146 M120 132 V150"
+            stroke="#A65A2E"
+            stroke-width="4"
+            stroke-linecap="round"
+          ></path>
 
-      <!-- ====================================
-           3. FORMULARIO DE AUTENTICACIÓN
-      ==================================== -->
+          <circle cx="92" cy="72" r="24" fill="#718063" opacity="0.9"></circle>
+          <circle cx="148" cy="66" r="26" fill="#718063"></circle>
+          <circle cx="120" cy="48" r="28" fill="#859675"></circle>
+          <circle cx="104" cy="54" r="18" fill="#718063"></circle>
+          <circle cx="136" cy="52" r="19" fill="#66775c"></circle>
 
-      <form #formLogin="ngForm" (ngSubmit)="iniciarSesion()" class="space-y-5">
-        <!-- ==================================
-             CORREO ELECTRÓNICO
-        ================================== -->
-
-        <div>
-          <label for="correo" class="mb-2 block text-sm font-medium text-nogal">
-            Correo electrónico
-          </label>
-
-          <input
-            id="correo"
-            name="correo"
-            type="email"
-            [(ngModel)]="correo"
-            #correoControl="ngModel"
-            [attr.aria-invalid]="correoControl.touched && correoControl.invalid ? 'true' : null"
-            [attr.aria-describedby]="correoControl.touched && correoControl.invalid ? 'login-correo-error' : null"
-            required
-            email
-            autocomplete="email"
-            placeholder="correo@ejemplo.com"
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-terracota focus:ring-terracota"
-          />
-          @if (correoControl.touched && correoControl.invalid) {
-            <p id="login-correo-error" class="mt-1 text-sm text-red-800">Ingresa un correo electrónico válido.</p>
-          }
-        </div>
-
-        <!-- ==================================
-             CONTRASEÑA
-        ================================== -->
-
-        <div>
-          <label for="password" class="mb-2 block text-sm font-medium text-nogal">
-            Contraseña
-          </label>
-
-          <input
-            id="password"
-            name="password"
-            [type]="mostrarPassword() ? 'text' : 'password'"
-            [(ngModel)]="password"
-            #passwordControl="ngModel"
-            [attr.aria-invalid]="passwordControl.touched && passwordControl.invalid ? 'true' : null"
-            [attr.aria-describedby]="passwordControl.touched && passwordControl.invalid ? 'login-password-error' : null"
-            required
-            autocomplete="current-password"
-            placeholder="Ingresa tu contraseña"
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-terracota focus:ring-terracota"
-          />
-          @if (passwordControl.touched && passwordControl.invalid) {
-            <p id="login-password-error" class="mt-1 text-sm text-red-800">Ingresa tu contraseña.</p>
-          }
-
-          <!-- MOSTRAR U OCULTAR CONTRASEÑA -->
-          <button
-            type="button"
-            (click)="cambiarVisibilidad()"
-            class="mt-2 text-sm text-terracota hover:underline"
-          >
-            {{ mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña' }}
-          </button>
-        </div>
-
-        <!-- ==================================
-             BOTÓN INICIAR SESIÓN
-        ================================== -->
-
-        <button
-          type="submit"
-          [disabled]="formLogin.invalid || cargando()"
-          class="w-full rounded-lg bg-terracota px-5 py-3 font-semibold text-white transition-colors hover:bg-nogal focus:outline-none focus:ring-4 focus:ring-[#E8C8AB] disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          @if (cargando()) {
-            Verificando credenciales...
-          } @else {
-            Iniciar sesión
-          }
-        </button>
-      </form>
-
-      <!-- ====================================
-           4. NAVEGACIÓN A REGISTRO
-      ==================================== -->
-
-      <div class="mt-8 border-t border-gray-200 pt-6 text-center">
-        <p class="text-sm text-gray-600">¿Todavía no tienes una cuenta?</p>
-
-        <a
-          routerLink="/registro"
-          class="mt-2 inline-block font-semibold text-terracota hover:underline"
-        >
-          Crear cuenta de cliente
-        </a>
-      </div>
-
-      <!-- ====================================
-           5. REGRESAR A LA TIENDA
-      ==================================== -->
-
-      <div class="mt-6 text-center">
-        <a
-          routerLink="/"
-          class="text-sm font-medium text-gray-600 transition-colors hover:text-terracota"
-        >
-          Continuar explorando productos
-        </a>
+          <path
+            d="M52 174 C52 162 66 156 82 156 H148 C158 156 164 162 164 170 C164 177 157 182 148 182 H112 L134 192 C142 196 142 207 132 210 L88 210 C68 210 52 196 52 174 Z"
+            fill="#F9E9D5"
+            stroke="#A65A2E"
+            stroke-width="3"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M74 174 H126"
+            stroke="#4B2E1F"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            opacity="0.45"
+          ></path>
+        </svg>
       </div>
     </section>
-  </main>
+
+    <section class="flex items-center justify-center px-3.5 py-8 sm:px-6 lg:py-14">
+      <div class="w-full max-w-md rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-5 shadow-[0_24px_55px_-15px_rgba(75,46,31,0.28)] backdrop-blur-xs transition-all duration-300 sm:rounded-[2rem] sm:p-9">
+        <div class="mb-6 text-center">
+          <div
+            class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#4B2E1F] text-lg font-black text-[#F9E9D5] shadow-md transition-transform duration-300 hover:scale-105"
+            aria-hidden="true"
+          >
+            TM
+          </div>
+
+          <h1 class="text-2xl font-black tracking-tight text-[#4B2E1F] sm:text-3xl">
+            Bienvenido a <span class="text-[#A65A2E]">Toco Madera</span>
+          </h1>
+
+          <p class="mt-1.5 text-xs font-semibold text-[#718063] sm:text-sm">
+            Frases que vienen de raíz y se graban en el corazón.
+          </p>
+        </div>
+
+        <h2 class="mb-4 text-center text-base font-extrabold uppercase tracking-wider text-[#4B2E1F]/85 sm:text-lg">
+          Iniciar sesión
+        </h2>
+
+        <div class="mb-5 flex items-start gap-3 rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/65 p-3.5 text-xs sm:p-4 sm:text-sm">
+          <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#A65A2E]/15 text-[#A65A2E]">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </span>
+          <div>
+            <p class="font-extrabold text-[#4B2E1F]">¿Estás realizando una compra?</p>
+            <p class="mt-1 text-xs leading-relaxed text-[#4B2E1F]/75">
+              Inicia sesión con tu cuenta de cliente. Si llegaste desde el checkout, podrás continuar con tu pedido después de autenticarte.
+            </p>
+          </div>
+        </div>
+
+        @if (registroExitoso) {
+          <div
+            role="status"
+            class="mb-5 flex items-center gap-2.5 rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-3.5 text-xs font-bold text-[#4B2E1F] sm:text-sm"
+          >
+            <svg class="h-4 w-4 shrink-0 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Tu cuenta se creó correctamente. Ahora puedes iniciar sesión.</span>
+          </div>
+        }
+
+        @if (error()) {
+          <div
+            role="alert"
+            class="mb-5 flex items-center gap-2.5 rounded-2xl border border-red-300 bg-red-50 p-3.5 text-xs font-bold text-red-700 sm:text-sm"
+          >
+            <svg class="h-4 w-4 shrink-0 text-red-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>{{ error() }}</span>
+          </div>
+        }
+
+        <form #formLogin="ngForm" (ngSubmit)="iniciarSesion()" class="space-y-5">
+          <div class="group space-y-1.5">
+            <label for="correo" class="block text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F] transition-colors group-focus-within:text-[#A65A2E]">
+              Correo electrónico
+            </label>
+            <div class="relative transition-transform duration-200 group-focus-within:-translate-y-0.5">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#4B2E1F]/50 transition-all duration-200 group-focus-within:scale-110 group-focus-within:text-[#A65A2E]">
+                <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                [(ngModel)]="correo"
+                #correoControl="ngModel"
+                [attr.aria-invalid]="correoControl.touched && correoControl.invalid ? 'true' : null"
+                [attr.aria-describedby]="correoControl.touched && correoControl.invalid ? 'login-correo-error' : null"
+                required
+                email
+                autocomplete="email"
+                placeholder="correo@ejemplo.com"
+                class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white py-3 pr-4 pl-10 text-sm font-medium text-[#4B2E1F] placeholder-[#4B2E1F]/40 shadow-xs transition-all duration-200 focus:border-[#A65A2E] focus:bg-[#FFFDF9] focus:ring-4 focus:ring-[#A65A2E]/20 focus:outline-none sm:rounded-2xl sm:pl-11"
+              />
+            </div>
+            @if (correoControl.touched && correoControl.invalid) {
+              <p id="login-correo-error" class="text-xs font-bold text-red-700">Ingresa un correo electrónico válido.</p>
+            }
+          </div>
+
+          <div class="group space-y-1.5">
+            <label for="password" class="block text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F] transition-colors group-focus-within:text-[#718063]">
+              Contraseña
+            </label>
+            <div class="relative transition-transform duration-200 group-focus-within:-translate-y-0.5">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#4B2E1F]/50 transition-all duration-200 group-focus-within:scale-110 group-focus-within:text-[#718063]">
+                <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <input
+                id="password"
+                name="password"
+                [type]="mostrarPassword() ? 'text' : 'password'"
+                [(ngModel)]="password"
+                #passwordControl="ngModel"
+                [attr.aria-invalid]="passwordControl.touched && passwordControl.invalid ? 'true' : null"
+                [attr.aria-describedby]="passwordControl.touched && passwordControl.invalid ? 'login-password-error' : null"
+                required
+                autocomplete="current-password"
+                placeholder="Ingresa tu contraseña"
+                class="block w-full rounded-xl border border-[#4B2E1F]/20 bg-white py-3 pr-24 pl-10 text-sm font-medium text-[#4B2E1F] placeholder-[#4B2E1F]/40 shadow-xs transition-all duration-200 focus:border-[#718063] focus:bg-[#FFFDF9] focus:ring-4 focus:ring-[#718063]/20 focus:outline-none sm:rounded-2xl sm:pl-11"
+              />
+              <button
+                type="button"
+                (click)="cambiarVisibilidad()"
+                class="absolute top-1.5 right-1.5 inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#A65A2E] transition-colors hover:bg-[#F9E9D5] hover:text-[#4B2E1F] focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/30"
+              >
+                @if (mostrarPassword()) {
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                  </svg>
+                  <span>Ocultar</span>
+                } @else {
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  <span>Mostrar</span>
+                }
+              </button>
+            </div>
+            @if (passwordControl.touched && passwordControl.invalid) {
+              <p id="login-password-error" class="text-xs font-bold text-red-700">Ingresa tu contraseña.</p>
+            }
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="formLogin.invalid || cargando()"
+            class="group/submit flex w-full items-center justify-center gap-2 rounded-2xl bg-[#A65A2E] px-5 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-[#A65A2E]/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-xl focus:ring-4 focus:ring-[#A65A2E]/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            @if (cargando()) {
+              <span class="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+              <span>Verificando credenciales...</span>
+            } @else {
+              <span>Iniciar sesión</span>
+              <svg class="h-4 w-4 transition-transform duration-200 group-hover/submit:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            }
+          </button>
+        </form>
+
+        <div class="mt-7 border-t border-[#4B2E1F]/10 pt-5 text-center">
+          <p class="text-xs text-[#4B2E1F]/70 sm:text-sm">¿Todavía no tienes una cuenta?</p>
+          <a
+            routerLink="/registro"
+            class="mt-1.5 inline-flex items-center gap-1 text-xs font-extrabold text-[#A65A2E] transition-colors hover:text-[#4B2E1F] hover:underline sm:text-sm"
+          >
+            <span>Crear cuenta de cliente</span>
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="mt-4 text-center">
+          <a
+            routerLink="/"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4B2E1F]/65 transition-colors hover:text-[#A65A2E]"
+          >
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            <span>Continuar explorando productos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>

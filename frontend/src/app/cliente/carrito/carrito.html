@@ -1,80 +1,214 @@
-<!-- Toco Madera 3.20.6 | Catálogo, configuración y carrito responsive con imágenes locales -->
-<div class="min-h-screen bg-[#F9E9D5] text-[#4B2E1F]">
-  <header class="bg-[#4B2E1F] px-5 py-5 text-white">
-    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-      <div>
-        <app-identidad-toco-madera />
-        <p class="text-sm text-[#F9E9D5]">Catálogo y carrito de compras</p>
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
+  <header class="sticky top-0 z-40 px-2.5 pt-2.5 sm:px-6 sm:pt-3">
+    <nav
+      aria-label="Navegación de catálogo y carrito"
+      class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(75,46,31,0.18)] backdrop-blur-md transition-all duration-300 sm:px-6"
+    >
+      <div class="flex items-center gap-3">
+        <app-identidad-toco-madera class="text-[#4B2E1F] transition-transform duration-300 hover:scale-[1.02]" />
+        <span class="hidden h-5 w-px bg-[#4B2E1F]/15 sm:block" aria-hidden="true"></span>
+        <p class="hidden text-xs font-bold tracking-wide text-[#4B2E1F]/75 sm:block">
+          Catálogo y carrito
+        </p>
       </div>
-      <div class="flex flex-wrap gap-3 text-sm">
-        <a routerLink="/" class="rounded-lg border border-white/40 px-4 py-2">Inicio</a>
-        <a routerLink="/cliente/mis-pedidos" class="rounded-lg border border-white/40 px-4 py-2">Mis pedidos</a>
-        <a [routerLink]="hayCantidadesInvalidas() || edicionGrabado ? null : '/cliente/checkout'"
-          [attr.aria-disabled]="(hayCantidadesInvalidas() || !!edicionGrabado) || null" class="rounded-lg bg-[#A65A2E] px-4 py-2 font-semibold">
-          Checkout ({{ carrito.cantidadTotal() }})
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+        <a
+          routerLink="/"
+          class="group inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white/80 px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#F9E9D5]/70 hover:text-[#A65A2E] sm:px-3.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-[#A65A2E] transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Inicio</span>
+        </a>
+
+        <a
+          routerLink="/cliente/mis-pedidos"
+          class="group inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white/80 px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#718063] hover:bg-[#718063]/10 sm:px-3.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span class="hidden sm:inline">Mis pedidos</span>
+          <span class="sm:hidden">Pedidos</span>
+        </a>
+
+        <a
+          [routerLink]="hayCantidadesInvalidas() || edicionGrabado ? null : '/cliente/checkout'"
+          [attr.aria-disabled]="(hayCantidadesInvalidas() || !!edicionGrabado) || null"
+          class="group inline-flex items-center gap-2 rounded-xl bg-[#A65A2E] px-3.5 py-2 text-xs font-bold text-[#fffaf3] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md aria-disabled:pointer-events-none aria-disabled:opacity-50 sm:px-4 sm:py-2.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Checkout</span>
+          <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F9E9D5] px-1.5 text-[11px] font-extrabold text-[#4B2E1F]">
+            {{ carrito.cantidadTotal() }}
+          </span>
         </a>
       </div>
     </nav>
   </header>
 
-  <main class="mx-auto max-w-6xl space-y-8 px-5 py-9">
-    <div>
-      <h2 class="text-3xl font-bold">Productos artesanales</h2>
-      <p class="mt-2 text-gray-700">Selecciona tus productos, cantidades y grabados personalizados.</p>
+  <main class="relative z-10 mx-auto max-w-7xl space-y-8 px-3.5 py-6 sm:space-y-10 sm:px-6 sm:py-10">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#4B2E1F]/15 bg-[#fffaf3]/90 px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#A65A2E] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[#718063]"></span>
+          Tienda y personalización
+        </span>
+        <h1 class="mt-2 text-2xl font-black tracking-tight text-[#4B2E1F] sm:text-4xl">
+          Productos artesanales
+        </h1>
+        <p class="mt-1 text-xs text-[#4B2E1F]/75 sm:text-base">
+          Selecciona tus productos, ajusta cantidades y personaliza tu grabado en tiempo real.
+        </p>
+      </div>
+
+      <a
+        href="#mi-carrito"
+        class="inline-flex items-center justify-center gap-2 self-start rounded-2xl border border-[#4B2E1F]/20 bg-[#fffaf3] px-4 py-2.5 text-xs font-bold text-[#4B2E1F] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:text-[#A65A2E] sm:self-auto sm:text-sm"
+      >
+        <svg class="h-4 w-4 text-[#A65A2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        Ver mi carrito ({{ carrito.cantidadTotal() }})
+      </a>
     </div>
 
     @if (carrito.idClienteActual() === null) {
-      <div class="rounded-xl border border-[#E8D6BF] bg-white p-4 text-sm" role="status">
-        Para agregar productos y conservar tu carrito personal, primero debes
-        <a routerLink="/login" class="font-bold text-[#A65A2E] underline">iniciar sesión como cliente</a>.
-        Puedes consultar el catálogo sin iniciar sesión.
+      <div class="flex items-start gap-3 rounded-2xl border border-[#A65A2E]/30 bg-[#fffaf3]/95 p-4 text-xs shadow-sm sm:items-center sm:p-5 sm:text-sm" role="status">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#A65A2E]/15 text-[#A65A2E]">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        <p class="leading-relaxed text-[#4B2E1F]/90">
+          Para agregar productos y conservar tu carrito personal, primero debes
+          <a routerLink="/login" class="font-extrabold text-[#A65A2E] underline decoration-2 underline-offset-2 hover:text-[#4B2E1F]">iniciar sesión como cliente</a>.
+          Puedes explorar todo el catálogo sin iniciar sesión.
+        </p>
       </div>
     }
 
     @if (mensaje()) {
-      <div role="status" class="rounded-xl border border-green-300 bg-green-50 p-4 text-green-900">{{ mensaje() }}</div>
-    }
-    @if (error()) {
-      <div role="alert" class="rounded-xl border border-red-300 bg-red-50 p-4 text-red-800">{{ error() }}</div>
+      <div role="status" class="flex items-center gap-3 rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-4 text-xs font-bold text-[#4B2E1F] shadow-sm sm:text-sm">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#718063] text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <span>{{ mensaje() }}</span>
+      </div>
     }
 
-    <section class="rounded-xl bg-white p-5 shadow-sm">
-      <label for="busqueda" class="mb-2 block text-sm font-semibold">Buscar por nombre o SKU</label>
-      <input id="busqueda" type="search" class="w-full rounded-lg border border-gray-300 p-3"
-        placeholder="Buscar un producto..." [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" />
+    @if (error()) {
+      <div role="alert" class="flex items-center gap-3 rounded-2xl border border-red-300 bg-red-50 p-4 text-xs font-bold text-red-800 shadow-sm sm:text-sm">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </span>
+        <span>{{ error() }}</span>
+      </div>
+    }
+
+    <section class="rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-xl backdrop-blur-xs sm:rounded-[2rem] sm:p-8">
+      <div class="max-w-2xl">
+        <label for="busqueda" class="mb-2 block text-xs font-extrabold tracking-wide uppercase text-[#4B2E1F]/80">
+          Buscar en el catálogo
+        </label>
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#A65A2E]">
+            <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            id="busqueda"
+            type="search"
+            class="block w-full rounded-2xl border border-[#4B2E1F]/20 bg-white py-3 pr-4 pl-10 text-sm text-[#4B2E1F] placeholder-[#4B2E1F]/45 shadow-xs transition-all focus:border-[#A65A2E] focus:ring-4 focus:ring-[#A65A2E]/20 focus:outline-none sm:pl-11"
+            placeholder="Buscar por nombre o código SKU..."
+            [ngModel]="busqueda()"
+            (ngModelChange)="busqueda.set($event)"
+          />
+        </div>
+      </div>
+
       @if (cargando()) {
-        <p class="mt-5">Cargando catálogo...</p>
+        <div role="status" class="mt-6 rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/40 p-10 text-center">
+          <div class="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-4 border-[#F9E9D5] border-t-[#A65A2E]"></div>
+          <p class="text-sm font-bold text-[#4B2E1F] sm:text-base">Cargando catálogo...</p>
+        </div>
       } @else if (productosFiltrados().length === 0) {
-        <p class="mt-5 text-gray-600">No se encontraron productos activos.</p>
+        <div class="mt-6 rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/40 p-10 text-center">
+          <p class="text-sm font-bold text-[#4B2E1F]/75 sm:text-base">No se encontraron productos activos.</p>
+        </div>
       } @else {
-        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           @for (p of productosFiltrados(); track p.id_producto) {
-            <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-[#E8D6BF]">
-              <!-- Catálogo de compra: solo el producto, sin decoración de ambiente. -->
-              @if (imagenProducto(p.nombre, 'solo'); as foto) {
-                <img [src]="foto" [alt]="'Producto artesanal grabado: ' + p.nombre"
-                  class="h-52 w-full bg-[#FFF9F2] object-contain p-3" loading="lazy" decoding="async" />
-              } @else {
-                <div class="flex h-52 items-center justify-center bg-[#FFF9F2] p-3 text-center text-sm text-gray-500">
-                  Imagen demostrativa no disponible
-                </div>
-              }
-              <div class="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <p class="text-xs text-gray-500">{{ p.sku }}</p>
-                  <h3 class="mt-1 text-lg font-bold">{{ p.nombre }}</h3>
-                  <p class="mt-2 line-clamp-3 text-sm text-gray-600">{{ p.descripcion || 'Producto artesanal de Toco Madera.' }}</p>
+            <article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-white shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#A65A2E]/50 hover:shadow-2xl sm:rounded-3xl">
+              <div>
+                @if (imagenProducto(p.nombre, 'solo'); as foto) {
+                  <div class="relative h-52 overflow-hidden bg-gradient-to-b from-[#F9E9D5]/55 to-[#fffaf3] p-4 sm:h-56">
+                    <img
+                      [src]="foto"
+                      [alt]="'Producto artesanal grabado: ' + p.nombre"
+                      class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="absolute top-3 left-3 rounded-full bg-[#4B2E1F]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#F9E9D5] backdrop-blur-xs">
+                      {{ p.sku }}
+                    </span>
+                  </div>
+                } @else {
+                  <div class="relative flex h-52 items-center justify-center bg-[#F9E9D5]/50 p-4 text-center text-xs font-medium text-[#4B2E1F]/60 sm:h-56">
+                    <span class="absolute top-3 left-3 rounded-full bg-[#4B2E1F]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#F9E9D5]">
+                      {{ p.sku }}
+                    </span>
+                    Imagen demostrativa no disponible
+                  </div>
+                }
+
+                <div class="p-4 pb-0 sm:p-6 sm:pb-0">
+                  <h2 class="text-lg font-extrabold text-[#4B2E1F] transition-colors group-hover:text-[#A65A2E] sm:text-xl">
+                    {{ p.nombre }}
+                  </h2>
+                  <p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[#4B2E1F]/75 sm:text-sm">
+                    {{ p.descripcion || 'Producto artesanal de Toco Madera.' }}
+                  </p>
                   @if (p.permite_grabado) {
-                    <p class="mt-2 text-xs font-semibold text-[#718063]">Admite grabado personalizado</p>
+                    <span class="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#718063]/15 px-3 py-1 text-[11px] font-extrabold text-[#4B2E1F]">
+                      <svg class="h-3.5 w-3.5 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                      </svg>
+                      Admite grabado personalizado
+                    </span>
                   }
                 </div>
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
-                  <p class="text-lg font-bold">{{ precio(p.precio_lista) }}</p>
-                  <button type="button" (click)="seleccionar(p)"
-                    class="rounded-lg bg-[#A65A2E] px-4 py-2 font-semibold text-white hover:bg-[#4B2E1F]">
-                    Elegir
-                  </button>
-                </div>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-[#4B2E1F]/10 bg-[#F9E9D5]/25 px-4 py-3.5 sm:px-6 sm:py-4">
+                <p class="text-lg font-black text-[#A65A2E] sm:text-xl">{{ precio(p.precio_lista) }}</p>
+                <button
+                  type="button"
+                  (click)="seleccionar(p)"
+                  class="group/btn inline-flex items-center gap-1.5 rounded-xl bg-[#A65A2E] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md sm:px-5 sm:text-sm"
+                >
+                  <span>Elegir</span>
+                  <svg class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </button>
               </div>
             </article>
           }
@@ -83,145 +217,328 @@
     </section>
 
     @if (elegido(); as producto) {
-      <section id="configurar-producto" class="scroll-mt-6 rounded-xl border border-[#A65A2E] bg-white p-6 shadow-sm">
-        <div class="flex flex-wrap justify-between gap-3">
-          <h3 class="text-xl font-bold">Configurar: {{ producto.nombre }}</h3>
-          <button type="button" (click)="cancelarSeleccion()" class="font-semibold text-gray-600">Cerrar</button>
-        </div>
-        <app-vista-grabado class="mx-auto mt-5 block max-w-sm" [nombre]="producto.nombre" [sku]="producto.sku"
-          [permite]="!!producto.permite_grabado" [texto]="errorGrabado(producto, grabado) ? '' : normalizarGrabado(grabado)" />
-        <form (ngSubmit)="agregar()" class="mt-5 grid gap-4 md:grid-cols-2">
-          <div>
-            <label for="cantidad" class="mb-2 block text-sm font-semibold">Cantidad (1–100)</label>
-            <input id="cantidad" name="cantidad" type="number" min="1" max="100" step="1" required
-              [ngModel]="cantidad" (ngModelChange)="cambiarCantidad($event)"
-              [attr.aria-invalid]="errorCantidad() ? 'true' : null" [attr.aria-describedby]="errorCantidad() ? 'error-cantidad' : null"
-              class="w-full rounded-lg border border-gray-300 p-3" />
-            @if (errorCantidad()) { <p id="error-cantidad" class="mt-1 text-sm text-red-800">{{ errorCantidad() }}</p> }
-          </div>
-          @if (producto.permite_grabado) {
-            @let problema = errorGrabado(producto, grabado);
+      <section
+        id="configurar-producto"
+        class="scroll-mt-24 overflow-hidden rounded-3xl border-2 border-[#A65A2E] bg-[#fffaf3] p-4 shadow-[0_24px_55px_-12px_rgba(166,90,46,0.3)] transition-all duration-300 sm:rounded-[2rem] sm:p-8"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#4B2E1F]/10 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#A65A2E] text-white shadow-xs">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </span>
             <div>
-              <label for="grabado" class="mb-2 block text-sm font-semibold">Texto de grabado</label>
-              <textarea id="grabado" name="grabado" [(ngModel)]="grabado" rows="2"
-                placeholder="Texto a grabar" aria-describedby="ayuda-grabado"
-                [attr.aria-invalid]="problema ? 'true' : null"
-                class="w-full rounded-lg border border-gray-300 p-3"></textarea>
-              <p id="ayuda-grabado" class="mt-1 text-xs" [class.text-red-800]="problema" aria-live="polite">
-                {{ problema || 'Máximo ' + maximoGrabado(producto) + ' caracteres. Puedes usar saltos de línea.' }}
-              </p>
-
+              <span class="text-[11px] font-extrabold tracking-wider uppercase text-[#A65A2E]">Personalización</span>
+              <h2 class="text-lg font-black text-[#4B2E1F] sm:text-2xl">Configurar: {{ producto.nombre }}</h2>
             </div>
-          }
-          <div class="md:col-span-2">
-            <label for="notas" class="mb-2 block text-sm font-semibold">Notas del artículo (opcional)</label>
-            <textarea id="notas" name="notas" rows="2" maxlength="200" [(ngModel)]="notas"
-              class="w-full rounded-lg border border-gray-300 p-3"></textarea>
           </div>
-          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
-            <p class="text-lg font-bold">Subtotal estimado: {{ precio(+producto.precio_lista * (cantidad ?? 0)) }}</p>
-            <button type="submit" [disabled]="carrito.idClienteActual() === null || !!errorGrabado(producto, grabado)"
-              class="rounded-lg bg-[#A65A2E] px-6 py-3 font-bold text-white hover:bg-[#4B2E1F] disabled:cursor-not-allowed disabled:opacity-50">
-              Agregar al carrito
-            </button>
+
+          <button
+            type="button"
+            (click)="cancelarSeleccion()"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#4B2E1F] transition-colors hover:bg-[#4B2E1F] hover:text-[#F9E9D5] sm:text-sm"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Cerrar
+          </button>
+        </div>
+
+        <div class="mt-6 grid items-start gap-6 lg:grid-cols-12">
+          <div class="rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-inner lg:col-span-5">
+            <p class="mb-2 text-center text-[11px] font-extrabold tracking-wider uppercase text-[#718063]">
+              Vista previa ilustrativa
+            </p>
+            <app-vista-grabado
+              class="mx-auto block max-w-sm"
+              [nombre]="producto.nombre"
+              [sku]="producto.sku"
+              [permite]="!!producto.permite_grabado"
+              [texto]="errorGrabado(producto, grabado) ? '' : normalizarGrabado(grabado)"
+            />
           </div>
-        </form>
+
+          <form (ngSubmit)="agregar()" class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div>
+              <label for="cantidad" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F]">
+                Cantidad (1–100)
+              </label>
+              <input
+                id="cantidad"
+                name="cantidad"
+                type="number"
+                min="1"
+                max="100"
+                step="1"
+                required
+                [ngModel]="cantidad"
+                (ngModelChange)="cambiarCantidad($event)"
+                [attr.aria-invalid]="errorCantidad() ? 'true' : null"
+                [attr.aria-describedby]="errorCantidad() ? 'error-cantidad' : null"
+                class="w-full rounded-xl border border-[#4B2E1F]/25 bg-white p-3 text-sm font-bold text-[#4B2E1F] focus:border-[#A65A2E] focus:ring-4 focus:ring-[#A65A2E]/20 focus:outline-none"
+              />
+              @if (errorCantidad()) {
+                <p id="error-cantidad" class="mt-1 text-xs font-semibold text-red-700">{{ errorCantidad() }}</p>
+              }
+            </div>
+
+            @if (producto.permite_grabado) {
+              @let problema = errorGrabado(producto, grabado);
+              <div>
+                <label for="grabado" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F]">
+                  Texto de grabado
+                </label>
+                <textarea
+                  id="grabado"
+                  name="grabado"
+                  [(ngModel)]="grabado"
+                  rows="2"
+                  placeholder="Escribe nombres, fecha o frase..."
+                  aria-describedby="ayuda-grabado"
+                  [attr.aria-invalid]="problema ? 'true' : null"
+                  class="w-full rounded-xl border border-[#4B2E1F]/25 bg-white p-3 text-sm text-[#4B2E1F] focus:border-[#718063] focus:ring-4 focus:ring-[#718063]/20 focus:outline-none"
+                ></textarea>
+                <p id="ayuda-grabado" class="mt-1 text-xs text-[#4B2E1F]/70" [class.text-red-700]="problema" [class.font-semibold]="problema" aria-live="polite">
+                  {{ problema || 'Máximo ' + maximoGrabado(producto) + ' caracteres. Puedes usar saltos de línea.' }}
+                </p>
+              </div>
+            }
+
+            <div class="sm:col-span-2">
+              <label for="notas" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F]">
+                Notas del artículo (opcional)
+              </label>
+              <textarea
+                id="notas"
+                name="notas"
+                rows="2"
+                maxlength="200"
+                [(ngModel)]="notas"
+                placeholder="Indicaciones especiales para el taller..."
+                class="w-full rounded-xl border border-[#4B2E1F]/25 bg-white p-3 text-sm text-[#4B2E1F] focus:border-[#A65A2E] focus:ring-4 focus:ring-[#A65A2E]/20 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col justify-between gap-3 rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/60 p-4 sm:col-span-2 sm:flex-row sm:items-center">
+              <div>
+                <span class="block text-xs font-semibold text-[#4B2E1F]/75">Subtotal estimado</span>
+                <p class="text-xl font-black text-[#4B2E1F] sm:text-2xl">
+                  {{ precio(+producto.precio_lista * (cantidad ?? 0)) }}
+                </p>
+              </div>
+              <button
+                type="submit"
+                [disabled]="carrito.idClienteActual() === null || !!errorGrabado(producto, grabado)"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#A65A2E] px-6 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4B2E1F] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Agregar al carrito
+              </button>
+            </div>
+          </form>
+        </div>
       </section>
     }
 
-    <section id="mi-carrito" class="scroll-mt-6 rounded-xl bg-white p-6 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h3 class="text-2xl font-bold">Mi carrito ({{ carrito.cantidadTotal() }} unidades)</h3>
+    <section id="mi-carrito" class="scroll-mt-24 rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-xl backdrop-blur-xs sm:rounded-[2rem] sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#4B2E1F]/10 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#4B2E1F] text-[#F9E9D5]">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-xl font-black text-[#4B2E1F] sm:text-2xl">
+              Mi carrito ({{ carrito.cantidadTotal() }} unidades)
+            </h2>
+            <p class="text-xs text-[#4B2E1F]/70">Revisa tus piezas y personalizaciones antes de confirmar</p>
+          </div>
+        </div>
+
         @if (!carrito.vacio()) {
-          <button type="button" (click)="carrito.vaciar(); edicionGrabado = null" class="text-sm font-semibold text-red-700">Vaciar carrito</button>
+          <button
+            type="button"
+            (click)="carrito.vaciar(); edicionGrabado = null"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/80 px-3.5 py-2 text-xs font-bold text-red-700 transition-colors hover:bg-red-600 hover:text-white"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Vaciar carrito
+          </button>
         }
       </div>
 
       @if (carrito.vacio()) {
-        <p class="mt-5 text-gray-600">
-          @if (carrito.idClienteActual() === null) {
-            Inicia sesión para consultar tu carrito personal.
-          } @else {
-            Tu carrito está vacío. Selecciona un producto del catálogo.
-          }
-        </p>
+        <div class="mt-6 rounded-2xl border border-dashed border-[#4B2E1F]/20 bg-[#F9E9D5]/35 p-8 text-center sm:p-12">
+          <p class="text-sm font-bold text-[#4B2E1F]/80 sm:text-base">
+            @if (carrito.idClienteActual() === null) {
+              Inicia sesión para consultar tu carrito personal.
+            } @else {
+              Tu carrito está vacío. Selecciona un producto del catálogo para comenzar.
+            }
+          </p>
+        </div>
       } @else {
-        <div class="mt-5 space-y-4">
+        <div class="mt-6 space-y-4">
           @for (item of carrito.items(); track item.id_linea) {
-            <div class="grid gap-4 rounded-lg border border-gray-200 p-4 md:grid-cols-4">
-              <!-- En la línea del carrito también se utiliza la fotografía limpia. -->
-              <div class="md:col-span-2 flex flex-col gap-3 sm:flex-row">
+            <div class="grid gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-sm transition-all duration-200 hover:border-[#A65A2E]/40 hover:shadow-md md:grid-cols-12 md:items-center sm:p-5">
+              <div class="flex flex-col gap-4 sm:flex-row md:col-span-7">
                 @let borrador = edicionGrabado?.idLinea === item.id_linea ? edicionGrabado : null;
-                <app-vista-grabado class="w-full max-w-48 shrink-0 sm:w-32" [nombre]="item.nombre" [sku]="item.sku"
+                <app-vista-grabado
+                  class="mx-auto w-full max-w-44 shrink-0 sm:mx-0 sm:w-32"
+                  [nombre]="item.nombre"
+                  [sku]="item.sku"
                   [permite]="!!item.permite_grabado"
-                  [texto]="borrador ? (errorGrabado(item, borrador.texto) ? '' : normalizarGrabado(borrador.texto)) : (item.texto_grabado ?? '')" />
-                <div class="min-w-0">
-                  <p class="font-bold">{{ item.nombre }}</p>
-                  <p class="text-xs text-gray-500">{{ item.sku }}</p>
+                  [texto]="borrador ? (errorGrabado(item, borrador.texto) ? '' : normalizarGrabado(borrador.texto)) : (item.texto_grabado ?? '')"
+                />
+
+                <div class="min-w-0 flex-1">
+                  <span class="inline-block rounded-full bg-[#F9E9D5] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#4B2E1F]">
+                    {{ item.sku }}
+                  </span>
+                  <p class="mt-1 text-base font-extrabold text-[#4B2E1F] sm:text-lg">{{ item.nombre }}</p>
+
                   @if (item.texto_grabado) {
-                    <p class="mt-2 text-sm">Grabado: <strong class="whitespace-pre-wrap [overflow-wrap:anywhere]">{{ item.texto_grabado }}</strong></p>
+                    <div class="mt-2 rounded-xl border border-[#718063]/30 bg-[#718063]/10 px-3 py-2 text-xs text-[#4B2E1F]">
+                      <span class="font-bold text-[#718063]">Grabado:</span>
+                      <strong class="ml-1 whitespace-pre-wrap [overflow-wrap:anywhere]">{{ item.texto_grabado }}</strong>
+                    </div>
                   }
 
                   @if (item.notas) {
-                    <p class="mt-1 text-xs text-gray-600">Notas: {{ item.notas }}</p>
+                    <p class="mt-1.5 text-xs text-[#4B2E1F]/70">
+                      <span class="font-bold">Notas:</span> {{ item.notas }}
+                    </p>
                   }
+
                   @if (item.permite_grabado) {
                     @if (borrador) {
                       @let problema = errorGrabado(item, borrador.texto);
-                      <form (submit)="guardarGrabado($event)" class="mt-3">
-                        <label [for]="'grabado-' + item.id_linea" class="block text-sm font-semibold">Editar grabado</label>
-                        <textarea [id]="'grabado-' + item.id_linea" name="texto" rows="2" [(ngModel)]="borrador.texto"
-                          [attr.aria-invalid]="problema ? 'true' : null" [attr.aria-describedby]="'ayuda-' + item.id_linea"
-                          class="mt-1 w-full rounded-lg border border-gray-300 p-2"></textarea>
-                        <p [id]="'ayuda-' + item.id_linea" class="text-xs" [class.text-red-800]="problema" aria-live="polite">
+                      <form (submit)="guardarGrabado($event)" class="mt-3 rounded-xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/40 p-3">
+                        <label [for]="'grabado-' + item.id_linea" class="block text-xs font-extrabold text-[#4B2E1F]">
+                          Editar grabado
+                        </label>
+                        <textarea
+                          [id]="'grabado-' + item.id_linea"
+                          name="texto"
+                          rows="2"
+                          [(ngModel)]="borrador.texto"
+                          [attr.aria-invalid]="problema ? 'true' : null"
+                          [attr.aria-describedby]="'ayuda-' + item.id_linea"
+                          class="mt-1.5 w-full rounded-xl border border-[#4B2E1F]/25 bg-white p-2.5 text-xs sm:text-sm"
+                        ></textarea>
+                        <p [id]="'ayuda-' + item.id_linea" class="mt-1 text-xs text-[#4B2E1F]/70" [class.text-red-700]="problema" aria-live="polite">
                           {{ problema || 'Máximo ' + maximoGrabado(item) + ' caracteres.' }}
                         </p>
 
-                        <div class="mt-2 flex flex-wrap gap-2">
-                          <button type="submit" [disabled]="!!problema" class="rounded-lg bg-[#4B2E1F] px-3 py-2 text-sm text-white disabled:opacity-50">Guardar grabado</button>
-                          <button type="button" (click)="edicionGrabado = null" class="rounded-lg border px-3 py-2 text-sm">Cancelar edición</button>
+                        <div class="mt-2.5 flex flex-wrap gap-2">
+                          <button
+                            type="submit"
+                            [disabled]="!!problema"
+                            class="rounded-xl bg-[#4B2E1F] px-3.5 py-2 text-xs font-bold text-[#F9E9D5] transition-colors hover:bg-[#718063] disabled:opacity-50"
+                          >
+                            Guardar grabado
+                          </button>
+                          <button
+                            type="button"
+                            (click)="edicionGrabado = null"
+                            class="rounded-xl border border-[#4B2E1F]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#4B2E1F]"
+                          >
+                            Cancelar
+                          </button>
                         </div>
                       </form>
                     } @else {
-                      <button type="button" (click)="editarGrabado(item)"
-                        [disabled]="!!edicionGrabado" class="mt-2 block text-sm font-semibold underline">Editar grabado</button>
+                      <button
+                        type="button"
+                        (click)="editarGrabado(item)"
+                        [disabled]="!!edicionGrabado"
+                        class="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[#718063] underline decoration-2 underline-offset-2 hover:text-[#4B2E1F] disabled:opacity-40"
+                      >
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                        Editar grabado
+                      </button>
                     }
                   }
-                  <button type="button" (click)="quitarArticulo(item.id_linea)"
-                    class="mt-3 text-sm font-semibold text-red-700">Eliminar artículo</button>
+
+                  <button
+                    type="button"
+                    (click)="quitarArticulo(item.id_linea)"
+                    class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-red-700 transition-colors hover:text-red-900"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                    Eliminar artículo
+                  </button>
                 </div>
               </div>
-              <div>
-                <label [for]="'cantidad-' + item.id_linea" class="mb-2 block text-xs font-semibold">Cantidad</label>
-                <input [id]="'cantidad-' + item.id_linea" type="number" min="1" max="100" step="1"
-                  [ngModel]="item.cantidad" (ngModelChange)="cantidadActualizada(item.id_linea, $event)"
-                  [attr.aria-invalid]="cantidadesInvalidas()[item.id_linea] ? 'true' : null"
-                  [attr.aria-describedby]="cantidadesInvalidas()[item.id_linea] ? 'error-linea-' + item.id_linea : null"
-                  class="w-full rounded-lg border border-gray-300 p-2" />
-              </div>
-              <div class="text-right md:text-left">
-                <p class="text-sm text-gray-500">{{ precio(item.precio_estimado) }} / unidad</p>
-                @if (cantidadesInvalidas()[item.id_linea]; as motivo) {
-                  <p [id]="'error-linea-' + item.id_linea" class="mt-1 text-sm text-red-800">{{ motivo }}</p>
-                }
-                <p class="mt-2 text-lg font-bold">{{ precio(+item.precio_estimado * item.cantidad) }}</p>
+
+              <div class="grid grid-cols-2 items-center gap-3 border-t border-[#4B2E1F]/10 pt-3 md:col-span-5 md:border-t-0 md:pt-0">
+                <div>
+                  <label [for]="'cantidad-' + item.id_linea" class="mb-1 block text-[11px] font-extrabold uppercase text-[#4B2E1F]/75">
+                    Cantidad
+                  </label>
+                  <input
+                    [id]="'cantidad-' + item.id_linea"
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    [ngModel]="item.cantidad"
+                    (ngModelChange)="cantidadActualizada(item.id_linea, $event)"
+                    [attr.aria-invalid]="cantidadesInvalidas()[item.id_linea] ? 'true' : null"
+                    [attr.aria-describedby]="cantidadesInvalidas()[item.id_linea] ? 'error-linea-' + item.id_linea : null"
+                    class="w-full max-w-28 rounded-xl border border-[#4B2E1F]/25 bg-[#F9E9D5]/30 p-2.5 text-sm font-bold text-[#4B2E1F] focus:border-[#A65A2E] focus:outline-none"
+                  />
+                </div>
+
+                <div class="text-right">
+                  <p class="text-xs text-[#4B2E1F]/65">{{ precio(item.precio_estimado) }} / u.</p>
+                  @if (cantidadesInvalidas()[item.id_linea]; as motivo) {
+                    <p [id]="'error-linea-' + item.id_linea" class="mt-1 text-xs font-semibold text-red-700">{{ motivo }}</p>
+                  }
+                  <p class="mt-1 text-lg font-black text-[#A65A2E] sm:text-xl">
+                    {{ precio(+item.precio_estimado * item.cantidad) }}
+                  </p>
+                </div>
               </div>
             </div>
           }
         </div>
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-5">
+
+        <div class="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/55 p-4 sm:flex-row sm:items-center sm:p-6">
           <div>
-            <p class="text-sm text-gray-600">Total estimado (sin envío ni descuentos)</p>
-            <p class="text-2xl font-bold">{{ precio(carrito.subtotalEstimado()) }}</p>
-            <p class="mt-1 text-xs text-gray-500">Verás los importes definitivos al confirmar el pedido.</p>
+            <p class="text-xs font-bold uppercase tracking-wide text-[#4B2E1F]/75">Total estimado (sin envío ni descuentos)</p>
+            <p class="mt-0.5 text-2xl font-black text-[#4B2E1F] sm:text-3xl">{{ precio(carrito.subtotalEstimado()) }}</p>
+            <p class="mt-1 text-xs text-[#4B2E1F]/70">Verás los importes definitivos al confirmar el pedido.</p>
+            @if (hayCantidadesInvalidas()) {
+              <p class="mt-1.5 text-xs font-bold text-red-700">Corrige las cantidades indicadas antes de continuar.</p>
+            }
+            @if (edicionGrabado) {
+              <p class="mt-1.5 text-xs font-bold text-[#A65A2E]">Guarda o cancela la edición del grabado para continuar.</p>
+            }
           </div>
-          @if (hayCantidadesInvalidas()) {
-            <p class="text-sm font-semibold text-red-800">Corrige las cantidades indicadas antes de continuar.</p>
-          }
-          @if (edicionGrabado) { <p class="text-sm font-semibold">Guarda o cancela la edición del grabado para continuar.</p> }
-          <a [routerLink]="hayCantidadesInvalidas() || edicionGrabado ? null : '/cliente/checkout'"
-            [attr.aria-disabled]="(hayCantidadesInvalidas() || !!edicionGrabado) || null" class="rounded-lg bg-[#718063] px-6 py-3 font-bold text-white hover:bg-[#4B2E1F]">
-            Continuar al pago simulado
+
+          <a
+            [routerLink]="hayCantidadesInvalidas() || edicionGrabado ? null : '/cliente/checkout'"
+            [attr.aria-disabled]="(hayCantidadesInvalidas() || !!edicionGrabado) || null"
+            class="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#718063] px-6 py-4 text-sm font-extrabold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-lg aria-disabled:pointer-events-none aria-disabled:opacity-50 sm:w-auto"
+          >
+            <span>Continuar al pago simulado</span>
+            <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </a>
         </div>
       }

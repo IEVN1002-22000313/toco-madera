@@ -1,59 +1,14 @@
 import { IdentidadTocoMadera } from '../../core/ui/identidad-toco-madera';
 import { formatearDinero } from '../../core/utils/dinero';
-/**
- * ============================================================
- * TOCO MADERA - PÁGINA DE INICIO DEL CLIENTE
- *
- * Archivo:
- * frontend/src/app/cliente/inicio/inicio.ts
- *
- * ETAPA 3.18 - CORRECCIÓN DE NAVEGACIÓN Y SESIÓN
- * ============================================================
- *
- * FUNCIONALIDADES:
- *
- * 1. Mostrar información de la empresa.
- * 2. Consultar catálogo desde Flask y MySQL.
- * 3. Mostrar productos, precios y personalización.
- * 4. Controlar estados de carga y errores.
- * 5. Desplazarse correctamente al catálogo.
- * 6. Identificar si existe una sesión activa.
- * 7. Diferenciar CLIENTE y ADMIN.
- * 8. Permitir cerrar sesión.
- * 9. Conservar el carrito al cerrar sesión.
- *
- * IMPORTANTE:
- *
- * - El backend valida los permisos reales.
- * - El frontend solo adapta la navegación.
- * - No se modifican productos ni inventario.
- * ============================================================
- */
-
 import { Component, DOCUMENT, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { mensajeNotificable, Notificaciones } from '../../core/services/notificaciones';
-
-
 import { Router, RouterLink } from '@angular/router';
-
 import { HttpErrorResponse } from '@angular/common/http';
-
-// ============================================================
-// SERVICIOS EXISTENTES DEL PROYECTO
-// ============================================================
-
+import Swal from 'sweetalert2';
 import { Auth } from '../../core/services/auth';
-
 import { CatalogoCarritoService } from '../../core/services/catalogo-carrito';
-
 import { ProductoCatalogo } from '../../core/services/carrito';
-
 import { CarritoService } from '../../core/services/carrito';
-
-// ============================================================
-// COMPONENTE ANGULAR
-// ============================================================
-
 import { imagenProducto } from '../../core/utils/imagenes-productos';
 import { InstalacionPwaVista } from '../../core/services/instalacion-pwa-vista';
 
@@ -253,13 +208,13 @@ export class Inicio implements OnInit {
   // ==========================================================
 
   /**
-   * Este método resuelve el problema anterior:
+- Este método resuelve el problema anterior:
    *
-   * routerLink="/" fragment="catalogo"
+- routerLink="/" fragment="catalogo"
    *
-   * En lugar de depender de la configuración
-   * del Router, nos desplazamos directamente
-   * hasta la sección del catálogo.
+- En lugar de depender de la configuración
+- del Router, nos desplazamos directamente
+- hasta la sección del catálogo.
    */
   irAlCatalogo(): void {
     this.enfocarDestino(document.getElementById('titulo-catalogo'));
@@ -274,48 +229,71 @@ export class Inicio implements OnInit {
     });
   }
 
+  readonly menuMovilAbierto = signal(false);
+
+  alternarMenuMovil(): void {
+    this.menuMovilAbierto.update((abierto) => !abierto);
+  }
+
+  cerrarMenuMovil(): void {
+    this.menuMovilAbierto.set(false);
+  }
+
   // ==========================================================
   // 7. CERRAR SESIÓN
   // ==========================================================
 
   /**
-   * El servicio Auth elimina:
+- El servicio Auth elimina:
    *
-   * - JWT almacenado en memoria.
-   * - JWT guardado en sessionStorage.
-   * - Datos del usuario autenticado.
+- - JWT almacenado en memoria.
+- - JWT guardado en sessionStorage.
+- - Datos del usuario autenticado.
    *
-   * No borra el carrito de compras.
+- No borra el carrito de compras.
    */
 
   /**
-   * ==========================================================
-   * TOCO MADERA - CONFIRMACIÓN DE CIERRE DE SESIÓN
-   * ETAPA 3.18
-   * ==========================================================
+- ==========================================================
+- TOCO MADERA - CONFIRMACIÓN DE CIERRE DE SESIÓN
+- ETAPA 3.18
+- ==========================================================
    *
-   * Antes de cerrar la sesión:
-   * - Solicita confirmación al usuario.
-   * - Si cancela, conserva su sesión.
-   * - Si acepta, elimina el JWT mediante Auth.
-   * - Conserva los productos del carrito.
-   * - Regresa al inicio.
+- Antes de cerrar la sesión:
+- - Solicita confirmación al usuario.
+- - Si cancela, conserva su sesión.
+- - Si acepta, elimina el JWT mediante Auth.
+- - Conserva los productos del carrito.
+- - Regresa al inicio.
    */
   cerrarSesionCliente(): void {
-    // Mostrar ventana de confirmación de Chrome.
-    const confirmar = window.confirm('¿Estás seguro de que quieres cerrar sesión?');
+    void Swal.fire({
+      title: '¿Cerrar sesión?',
+      text: '¿Estás seguro de que quieres cerrar sesión? Tu carrito se conservará.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, cerrar sesión',
+      cancelButtonText: 'Cancelar',
+      background: '#A65A2E',
+      color: '#F9E9D5',
+      confirmButtonColor: '#4B2E1F',
+      cancelButtonColor: '#718063',
+      customClass: {
+        popup: 'rounded-2xl border border-[#F9E9D5]/25 shadow-2xl',
+        confirmButton: 'rounded-xl px-5 py-2.5 font-bold text-[#F9E9D5]',
+        cancelButton: 'rounded-xl px-5 py-2.5 font-bold text-white',
+      },
+    }).then((resultado) => {
+      if (!resultado.isConfirmed) {
+        return;
+      }
 
-    // Si el usuario selecciona Cancelar,
-    // no se modifica su sesión.
-    if (!confirmar) {
-      return;
-    }
+      // Eliminar el JWT y el perfil autenticado.
+      this.auth.cerrarSesion();
 
-    // Eliminar el JWT y el perfil autenticado.
-    this.auth.cerrarSesion();
-
-    // Regresar a la tienda.
-    this.router.navigateByUrl('/');
+      // Regresar a la tienda.
+      this.router.navigateByUrl('/');
+    });
   }
 
   readonly formatearPrecio = formatearDinero;

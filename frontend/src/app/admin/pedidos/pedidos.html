@@ -77,4 +77,38 @@
       </section>
     </div>
   </main>
+
+  @if (confirmacionPendiente(); as conf) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmacionPedido">
+      <div class="w-full max-w-md space-y-4 rounded-2xl border border-[#E8D6BF] bg-[#FFF9F2] p-5 text-nogal shadow-xl">
+        <div class="space-y-1">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#A65A2E]">Confirmación de decisión</p>
+          <h2 id="tituloConfirmacionPedido" class="font-brand text-xl font-bold">
+            {{ conf.decision === 'APROBADO' ? 'Autorizar pedido' : 'Rechazar pedido' }}
+          </h2>
+        </div>
+        <p class="text-sm text-gray-700">
+          ¿Deseas <strong>{{ conf.decision === 'APROBADO' ? 'AUTORIZAR' : 'RECHAZAR' }}</strong> el pedido
+          <strong class="break-all">{{ conf.folio }}</strong>? Esta decisión quedará registrada en el pedido.
+        </p>
+        @if (conf.decision === 'RECHAZADO' && conf.motivo) {
+          <div class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+            <span class="font-semibold">Motivo:</span> {{ conf.motivo }}
+          </div>
+        }
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button type="button" [disabled]="guardando()" (click)="cancelarConfirmacion()"
+            class="rounded-lg border border-[#4B2E1F] px-4 py-2 text-sm font-semibold text-[#4B2E1F] disabled:opacity-50">
+            Cancelar
+          </button>
+          <button type="button" [disabled]="guardando()" (click)="confirmarDecision()"
+            [class]="conf.decision === 'APROBADO'
+              ? 'rounded-lg bg-[#718063] px-4 py-2 text-sm font-bold text-white disabled:opacity-50'
+              : 'rounded-lg bg-red-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50'">
+            {{ guardando() ? 'Guardando...' : (conf.decision === 'APROBADO' ? 'Sí, autorizar' : 'Sí, rechazar') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
 </div>

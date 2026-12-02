@@ -1,25 +1,7 @@
 import { mensajeNotificable } from '../../core/services/notificaciones';
 import { mensajeError } from '../../core/utils/mensajes';
 import { formatearDinero } from '../../core/utils/dinero';
-/**
- * ======================================================
- * TOCO MADERA - GESTIÓN DE RECETAS
- * Archivo: admin/recetas/recetas.ts
- * Etapa 3.17.7
- * ======================================================
- *
- * - Consultar recetas vigentes e históricas.
- * - Crear una primera receta o una nueva versión.
- * - Copiar datos de una versión existente.
- * - Activar versiones anteriores.
- * - Validar ingredientes y costos.
- *
- * No genera movimientos de inventario.
- * ======================================================
- */
-
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';

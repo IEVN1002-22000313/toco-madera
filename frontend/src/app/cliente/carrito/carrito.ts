@@ -45,6 +45,7 @@ export class CarritoCliente implements OnInit {
   edicionGrabado: { idLinea: string; texto: string } | null = null;
   notas = '';
 
+
   ngOnInit(): void {
     this.cargarCatalogo();
   }

@@ -1,206 +1,376 @@
-<!-- Toco Madera | Etapa 3.19.6 - Historial, pagos simulados y entrega privada. -->
-<div class="min-h-screen bg-[#F9E9D5] px-5 py-10 text-[#4B2E1F]">
-  <main class="mx-auto max-w-5xl space-y-5">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <app-identidad-toco-madera class="block" /><h1 class="text-3xl font-bold">Mis pedidos</h1>
-      <div class="flex gap-3">
-        <a routerLink="/cliente/carrito" class="rounded-lg border border-[#A65A2E] px-4 py-2 font-semibold">Catálogo</a>
-        <button type="button" (click)="cargar()" [disabled]="cargando()"
-          class="rounded-lg bg-[#A65A2E] px-4 py-2 font-bold text-white disabled:opacity-50">Actualizar</button>
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
+
+  <header class="sticky top-0 z-40 px-2.5 pt-2.5 sm:px-6 sm:pt-3">
+    <nav
+      aria-label="Navegación de historial de pedidos"
+      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(75,46,31,0.18)] backdrop-blur-md transition-all duration-300 sm:px-6"
+    >
+      <div class="flex items-center gap-3">
+        <app-identidad-toco-madera class="text-[#4B2E1F] transition-transform duration-300 hover:scale-[1.02]" />
+        <span class="hidden h-5 w-px bg-[#4B2E1F]/15 sm:block" aria-hidden="true"></span>
+        <span class="hidden text-xs font-bold tracking-wide text-[#4B2E1F]/75 sm:inline">
+          Historial de pedidos
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          routerLink="/cliente/carrito"
+          class="group inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white/85 px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#F9E9D5]/70 hover:text-[#A65A2E] sm:px-4 sm:py-2.5 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-[#A65A2E] transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          <span>Catálogo</span>
+        </a>
+
+        <button
+          type="button"
+          (click)="cargar()"
+          [disabled]="cargando()"
+          class="group inline-flex items-center gap-1.5 rounded-xl bg-[#A65A2E] px-3.5 py-2 text-xs font-bold text-[#fffaf3] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:py-2.5 sm:text-sm"
+        >
+          <svg
+            class="h-4 w-4 transition-transform duration-300 group-hover:rotate-180"
+            [class.animate-spin]="cargando()"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Actualizar</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl space-y-6 px-3.5 py-6 sm:space-y-8 sm:px-6 sm:py-10">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#4B2E1F]/15 bg-[#fffaf3]/90 px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#718063] shadow-xs">
+          <span class="h-2 w-2 rounded-full bg-[#718063]"></span>
+          Seguimiento y pagos
+        </span>
+        <h1 class="mt-2 text-2xl font-black tracking-tight text-[#4B2E1F] sm:text-4xl">
+          Mis pedidos
+        </h1>
+        <p class="mt-1 text-xs text-[#4B2E1F]/75 sm:text-sm">
+          Los pagos mostrados son simulados y no representan un cobro bancario real.
+        </p>
       </div>
     </div>
 
-    <p class="text-sm text-[#6B5140]">Los pagos mostrados son simulados y no representan un cobro bancario real.</p>
-
     @if (error()) {
-      <div role="alert" class="rounded-lg border border-red-300 bg-red-50 p-4 text-red-800">
-        {{ error() }} <a routerLink="/login" class="ml-2 font-semibold underline">Ir a login</a>
+      <div role="alert" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-300 bg-red-50 p-4 text-xs font-bold text-red-800 shadow-sm sm:text-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </span>
+          <span>{{ error() }}</span>
+        </div>
+        <a routerLink="/login" class="rounded-xl bg-red-700 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-red-900">
+          Ir a login
+        </a>
       </div>
     }
+
     @if (avisoCancelacion()) {
-      <p role="status" class="rounded-lg border border-green-300 bg-green-50 p-4 text-green-900">
-        {{ avisoCancelacion() }}
+      <p role="status" class="flex items-center gap-2.5 rounded-2xl border border-[#718063]/40 bg-[#718063]/15 p-4 text-xs font-bold text-[#4B2E1F] shadow-sm sm:text-sm">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#718063] text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <span>{{ avisoCancelacion() }}</span>
       </p>
     }
+
     @if (avisoSeguimiento()) {
-      <div role="status" class="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900">
-        {{ avisoSeguimiento() }}
+      <div role="status" class="flex items-center gap-2.5 rounded-2xl border border-[#A65A2E]/35 bg-[#F9E9D5] p-4 text-xs font-bold text-[#4B2E1F] shadow-sm sm:text-sm">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#A65A2E] text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </span>
+        <span>{{ avisoSeguimiento() }}</span>
       </div>
     }
 
     @if (cargando()) {
-      <p class="rounded-xl bg-white p-6">Consultando tus pedidos...</p>
+      <div role="status" class="rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-10 text-center shadow-lg">
+        <div class="mx-auto mb-3 h-9 w-9 animate-spin rounded-full border-4 border-[#F9E9D5] border-t-[#A65A2E]"></div>
+        <p class="text-sm font-bold text-[#4B2E1F] sm:text-base">Consultando tus pedidos...</p>
+      </div>
     } @else if (pedidos().length === 0 && !error()) {
-      <p class="rounded-xl bg-white p-6">Todavía no tienes pedidos registrados.</p>
+      <div class="rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-10 text-center shadow-lg">
+        <p class="text-sm font-bold text-[#4B2E1F]/80 sm:text-base">Todavía no tienes pedidos registrados.</p>
+      </div>
     } @else {
-      @for (pedido of pedidos(); track pedido.id_pedido) {
-        <section class="rounded-xl bg-white p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <h2 class="break-all text-lg font-bold sm:text-xl">{{ pedido.folio }}</h2>
-              <p class="mt-1 text-sm text-gray-600">{{ fechaVisible(pedido.fecha) }} · {{ etiquetaPedido(pedido.seguimiento?.estado || pedido.estado) }}</p>
-              <p class="text-sm text-gray-600">Pago: {{ pedido.modalidad_pago === 'ANTICIPO_50' ? '50 % de anticipo y 50 % contra entrega' : 'Pago total' }}</p>
-            </div>
-            <span class="rounded-full px-3 py-1 text-sm font-bold"
-              [class.bg-green-100]="(pedido.seguimiento?.estado || pedido.estado) === 'LISTO' || (pedido.seguimiento?.estado || pedido.estado) === 'ENTREGADO'"
-              [class.text-green-900]="(pedido.seguimiento?.estado || pedido.estado) === 'LISTO' || (pedido.seguimiento?.estado || pedido.estado) === 'ENTREGADO'"
-              [class.bg-amber-100]="(pedido.seguimiento?.estado || pedido.estado) !== 'LISTO' && (pedido.seguimiento?.estado || pedido.estado) !== 'ENTREGADO'"
-              [class.text-amber-900]="(pedido.seguimiento?.estado || pedido.estado) !== 'LISTO' && (pedido.seguimiento?.estado || pedido.estado) !== 'ENTREGADO'">
-              {{ etiquetaPedido(pedido.seguimiento?.estado || pedido.estado) }}
-            </span>
-          </div>
-
-          @if (pedido.estado === 'CANCELADO') {
-            <div role="status" class="rounded-lg border border-red-200 bg-red-50 p-4 text-red-900">
-              <p class="font-bold">Pedido cancelado.</p>
-              <p class="mt-1 text-sm">Los pagos simulados permanecen en el historial.</p>
-            </div>
-          } @else if (pedido.puede_cancelar) {
-            <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
-              <p class="mb-3 text-sm text-amber-900">
-                Puedes cancelar antes de que el taller comprometa producción, inventario o entrega.
-                <strong>No habrá devolución de pagos simulados en esta demostración académica.</strong>
-              </p>
-              <button type="button" (click)="cancelarPedido(pedido)"
-                [disabled]="cancelando() !== null"
-                class="rounded-lg border border-red-700 px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50 disabled:opacity-50">
-                {{ cancelando() === pedido.id_pedido ? 'Cancelando...' : 'Cancelar mi pedido' }}
-              </button>
-            </div>
-          }
-
-          <!-- Etapa 3.20.3: autorización real consultada en MySQL, NO inferida del pago. -->
-        @if (pedido.estado !== 'CANCELADO') {
-        <div class="rounded-lg border border-[#E3C6A9] bg-[#FFF9F2] p-4 space-y-2" aria-label="Autorización administrativa">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold">Autorización del taller</h3>
-            <span class="rounded-full px-3 py-1 text-xs font-bold"
-              [class.bg-green-100]="pedido.autorizacion?.estado === 'APROBADO' || pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO'"
-              [class.text-green-900]="pedido.autorizacion?.estado === 'APROBADO' || pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO'"
-              [class.bg-red-100]="pedido.autorizacion?.estado === 'RECHAZADO'"
-              [class.text-red-900]="pedido.autorizacion?.estado === 'RECHAZADO'"
-              [class.bg-amber-100]="pedido.autorizacion?.estado === 'POR_REVISAR'"
-              [class.text-amber-900]="pedido.autorizacion?.estado === 'POR_REVISAR'">
-              {{ etiquetaPedido(pedido.autorizacion?.estado) }}
-            </span>
-          </div>
-          @if (pedido.autorizacion?.estado === 'APROBADO') {
-            <p class="text-sm text-green-900">El taller autorizó tu pedido. Puedes seguir su fabricación y entrega en esta página.</p>
-            @if (pedido.autorizacion?.fecha_decision) {
-              <p class="text-xs text-gray-600">Fecha de aprobación: {{ fechaVisible(pedido.autorizacion.fecha_decision) }}</p>
-            }
-          } @else if (pedido.autorizacion?.estado === 'RECHAZADO') {
-            <p class="text-sm text-red-900">El taller no autorizó la fabricación de este pedido. Contacta al administrador para revisar tu situación y los pagos simulados.</p>
-            @if (pedido.autorizacion?.motivo) {
-              <p class="text-sm"><strong>Motivo:</strong> {{ pedido.autorizacion.motivo }}</p>
-            }
-          } @else if (pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO') {
-            <p class="text-sm text-green-900">Pedido entregado antes de habilitar el módulo de autorizaciones; se conserva como histórico.</p>
-          } @else if (pedido.autorizacion?.estado === 'POR_REVISAR') {
-            <p class="text-sm text-amber-900">El taller está revisando tu pedido. La confirmación del pago simulado no equivale a la autorización de fabricación.</p>
-          } @else {
-            <p class="text-sm text-gray-600">La información de autorización no está disponible. Actualiza la página.</p>
-          }
-        </div>
-
-        }
-
-        <!-- Fuente financiera: /api/v1/cliente/pedidos/ -->
-          @if (pedido.resumen) {
-            <div class="grid gap-3 sm:grid-cols-3" aria-label="Resumen financiero del pedido">
-              <div class="rounded-lg bg-[#FFF9F2] p-4">
-                <p class="text-sm text-gray-600">Total del pedido</p>
-                <p class="text-xl font-bold">{{ dinero(pedido.resumen.total) }}</p>
-              </div>
-              <div class="rounded-lg bg-[#FFF9F2] p-4">
-                <p class="text-sm text-gray-600">Pagado (simulado)</p>
-                <p class="text-xl font-bold text-green-800">{{ dinero(pedido.resumen.pagado) }}</p>
-              </div>
-              <div class="rounded-lg border p-4" [class.border-orange-300]="saldoPendiente(pedido)"
-                   [class.bg-orange-50]="saldoPendiente(pedido)"
-                   [class.border-green-300]="!saldoPendiente(pedido)"
-                   [class.bg-green-50]="!saldoPendiente(pedido)">
-                <p class="text-sm">{{ pedido.estado === 'CANCELADO' ? 'Saldo histórico (sin cobro)' : (saldoPendiente(pedido) ? 'Saldo por pagar' : 'Saldo pendiente') }}</p>
-                <p class="text-xl font-bold" [class.text-orange-900]="saldoPendiente(pedido)"
-                  [class.text-green-800]="!saldoPendiente(pedido)">{{ dinero(pedido.resumen.saldo) }}</p>
-                <p class="text-xs">{{ pedido.estado === 'CANCELADO' ? 'No hay un pago pendiente por realizar' : (saldoPendiente(pedido) ? 'Liquidación simulada contra entrega' : 'Sin saldo pendiente') }}</p>
-              </div>
-            </div>
-          } @else {
-            <p role="status" class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
-              El resumen financiero no está disponible. Consulta con el taller antes de realizar cualquier pago.
-            </p>
-          }
-
-          <!-- Fuente logística: /api/v1/cliente/seguimiento/mis-pedidos -->
-          @if (pedido.estado === 'CANCELADO') {
-            <p class="text-sm text-gray-600">El seguimiento y la programación de entrega finalizaron al cancelar el pedido.</p>
-          } @else if (pedido.seguimiento; as seguimiento) {
-            <div class="rounded-lg border border-[#E3C6A9] bg-[#FFF9F2] p-4 space-y-2">
-              @if (seguimiento.estado === 'LISTO') {
-                <p role="status" class="font-bold text-green-800">Tu pedido está listo para recoger.</p>
-              }
-              <!-- Estado de entrega explícito (Etapa 3.20.3.1). -->
-              <div class="rounded-lg border border-[#D8B89A] bg-white p-4">
-                <p class="text-sm font-semibold text-[#6B5140]">Estado de entrega</p>
-                <p class="mt-1 text-lg font-bold text-[#4B2E1F]">
-                  @if (seguimiento.estado === 'ENTREGADO') {
-                    Entregado
-                  } @else if (seguimiento.estado === 'LISTO') {
-                    Listo para recoger
-                  } @else if (seguimiento.estado_entrega) {
-                    {{ etiquetaPedido(seguimiento.estado_entrega) }}
-                  } @else {
-                    Pendiente de programación
-                  }
-                </p>
-                @if (seguimiento.estado === 'LISTO') {
-                  <p class="mt-2 text-sm text-green-800">Tu pedido está preparado. Consulta su fecha y punto de recolección.</p>
-                }
-                @if (seguimiento.estado === 'ENTREGADO') {
-                  <p class="mt-2 text-sm text-green-800">El taller ha confirmado la entrega de tu pedido.</p>
-                }
-              </div>
-              <p class="text-sm">{{ seguimiento.aviso }}</p>
-              <p class="text-sm"><strong>Tipo de entrega:</strong> {{ seguimiento.tipo_entrega === 'RECOLECCION' ? 'Recolección' : seguimiento.tipo_entrega }}</p>
-              @if (seguimiento.estado === 'ENTREGADO') {
-                <p class="text-sm"><strong>Entregado:</strong> {{ fechaVisible(seguimiento.entregada) }}</p>
-              } @else {
-                <p class="text-sm"><strong>Fecha de entrega:</strong> {{ fechaVisible(seguimiento.programada || seguimiento.fecha_entrega_prometida) }}</p>
-                <p class="text-sm"><strong>Lugar de recolección:</strong> {{ seguimiento.punto_recoleccion || 'Pendiente de confirmación del taller' }}</p>
-                <p class="text-sm"><strong>Plazo orientativo:</strong> {{ seguimiento.plazo_orientativo }}</p>
-              }
-            </div>
-          } @else {
-            <p class="text-sm text-gray-600">Información de entrega pendiente de actualización.</p>
-          }
-
-          <!-- Se mantienen intactos el detalle de artículos y los pagos individuales. -->
-          <details class="rounded-lg border border-gray-200 p-3">
-            <summary class="cursor-pointer font-semibold text-[#A65A2E]">Ver artículos y pagos</summary>
-            <div class="mt-4 space-y-2">
-              @for (item of pedido.detalles; track item.id_detalle_pedido) {
-                <div class="flex flex-col gap-3 rounded-lg bg-[#FFF9F2] p-3 text-sm sm:flex-row sm:items-center">
-                  @if (imagenProducto(item.nombre_producto, 'solo'); as foto) {
-                    <img [src]="foto" [alt]="'Vista demostrativa de ' + item.nombre_producto"
-                      class="h-28 w-full rounded-lg bg-white object-contain sm:w-32" loading="lazy" />
-                  }
-                  <div class="min-w-0 flex-1">
-                    <p class="font-bold">{{ item.nombre_producto || ('Producto #' + item.id_producto) }}</p>
-                    <p>Cantidad: {{ item.cantidad }} · Precio unitario: {{ dinero(item.precio_unitario_acordado) }}</p>
-                    @if (item.texto_grabado) { <p>Grabado solicitado: <strong>{{ item.texto_grabado }}</strong></p> }
-
-                    <p class="mt-1 text-xs text-gray-500">Imagen de muestra; el grabado solicitado puede ser diferente.</p>
-                  </div>
+      <div class="space-y-6 sm:space-y-8">
+        @for (pedido of pedidos(); track pedido.id_pedido) {
+          <section class="group space-y-5 rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-xl backdrop-blur-xs transition-all duration-300 hover:border-[#A65A2E]/40 hover:shadow-2xl sm:rounded-[2rem] sm:p-8">
+            <div class="flex flex-col justify-between gap-3 border-b border-[#4B2E1F]/10 pb-4 sm:flex-row sm:items-start">
+              <div class="min-w-0 flex-1">
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider uppercase text-[#A65A2E]">
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Folio de orden
                 </div>
-              }
-              @for (pago of pedido.pagos; track pago.id_pago) {
-                <p class="text-sm">Pago {{ etiquetaPedido(pago.estado) }}: {{ dinero(pago.monto) }} · {{ etiquetaPedido(pago.metodo) }}</p>
-              }
+                <h2 class="mt-0.5 break-all text-lg font-black text-[#4B2E1F] sm:text-2xl">{{ pedido.folio }}</h2>
+                <p class="mt-1 text-xs text-[#4B2E1F]/75 sm:text-sm">
+                  {{ fechaVisible(pedido.fecha) }} · <strong class="font-bold text-[#4B2E1F]">{{ etiquetaPedido(pedido.seguimiento?.estado || pedido.estado) }}</strong>
+                </p>
+                <p class="mt-0.5 text-xs text-[#4B2E1F]/70 sm:text-sm">
+                  Pago: {{ pedido.modalidad_pago === 'ANTICIPO_50' ? '50 % de anticipo y 50 % contra entrega' : 'Pago total' }}
+                </p>
+              </div>
+
+              <span
+                class="inline-flex items-center gap-1.5 self-start rounded-full px-3.5 py-1.5 text-xs font-extrabold shadow-xs sm:self-auto"
+                [class.bg-[#718063]/20]="(pedido.seguimiento?.estado || pedido.estado) === 'LISTO' || (pedido.seguimiento?.estado || pedido.estado) === 'ENTREGADO'"
+                [class.text-[#4B2E1F]]="(pedido.seguimiento?.estado || pedido.estado) === 'LISTO' || (pedido.seguimiento?.estado || pedido.estado) === 'ENTREGADO'"
+                [class.bg-[#A65A2E]/15]="(pedido.seguimiento?.estado || pedido.estado) !== 'LISTO' && (pedido.seguimiento?.estado || pedido.estado) !== 'ENTREGADO'"
+                [class.text-[#A65A2E]]="(pedido.seguimiento?.estado || pedido.estado) !== 'LISTO' && (pedido.seguimiento?.estado || pedido.estado) !== 'ENTREGADO'"
+              >
+                <span class="h-2 w-2 rounded-full bg-current"></span>
+                {{ etiquetaPedido(pedido.seguimiento?.estado || pedido.estado) }}
+              </span>
             </div>
-          </details>
-        </section>
-      }
+
+            @if (pedido.estado === 'CANCELADO') {
+              <div role="status" class="rounded-2xl border border-red-200 bg-red-50/90 p-4 text-red-900">
+                <p class="flex items-center gap-2 text-sm font-extrabold">
+                  <svg class="h-4 w-4 text-red-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Pedido cancelado.
+                </p>
+                <p class="mt-1 text-xs sm:text-sm">Los pagos simulados permanecen en el historial.</p>
+              </div>
+            } @else if (pedido.puede_cancelar) {
+              <div class="rounded-2xl border border-[#A65A2E]/30 bg-[#F9E9D5]/65 p-4 sm:p-5">
+                <p class="mb-3 text-xs leading-relaxed text-[#4B2E1F]/90 sm:text-sm">
+                  Puedes cancelar antes de que el taller comprometa producción, inventario o entrega.
+                  <strong class="font-extrabold text-[#4B2E1F]">No habrá devolución de pagos simulados en esta demostración académica.</strong>
+                </p>
+                <button
+                  type="button"
+                  (click)="cancelarPedido(pedido)"
+                  [disabled]="cancelando() !== null"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-700 bg-white px-4 py-2.5 text-xs font-bold text-red-800 transition-all duration-200 hover:bg-red-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  <span>{{ cancelando() === pedido.id_pedido ? 'Cancelando...' : 'Cancelar mi pedido' }}</span>
+                </button>
+              </div>
+            }
+
+            @if (pedido.estado !== 'CANCELADO') {
+              <div class="space-y-2.5 rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/45 p-4 sm:p-5" aria-label="Autorización administrativa">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#4B2E1F] text-[#F9E9D5]">
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    </span>
+                    <h3 class="text-sm font-extrabold text-[#4B2E1F] sm:text-base">Autorización del taller</h3>
+                  </div>
+
+                  <span
+                    class="rounded-full px-3 py-1 text-xs font-extrabold"
+                    [class.bg-[#718063]/20]="pedido.autorizacion?.estado === 'APROBADO' || pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO'"
+                    [class.text-[#4B2E1F]]="pedido.autorizacion?.estado === 'APROBADO' || pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO'"
+                    [class.bg-red-100]="pedido.autorizacion?.estado === 'RECHAZADO'"
+                    [class.text-red-900]="pedido.autorizacion?.estado === 'RECHAZADO'"
+                    [class.bg-[#A65A2E]/15]="pedido.autorizacion?.estado === 'POR_REVISAR'"
+                    [class.text-[#A65A2E]]="pedido.autorizacion?.estado === 'POR_REVISAR'"
+                  >
+                    {{ etiquetaPedido(pedido.autorizacion?.estado) }}
+                  </span>
+                </div>
+
+                @if (pedido.autorizacion?.estado === 'APROBADO') {
+                  <p class="text-xs font-medium text-[#4B2E1F] sm:text-sm">El taller autorizó tu pedido. Puedes seguir su fabricación y entrega en esta página.</p>
+                  @if (pedido.autorizacion?.fecha_decision) {
+                    <p class="text-xs text-[#4B2E1F]/70">Fecha de aprobación: {{ fechaVisible(pedido.autorizacion.fecha_decision) }}</p>
+                  }
+                } @else if (pedido.autorizacion?.estado === 'RECHAZADO') {
+                  <p class="text-xs font-medium text-red-900 sm:text-sm">El taller no autorizó la fabricación de este pedido. Contacta al administrador para revisar tu situación y los pagos simulados.</p>
+                  @if (pedido.autorizacion?.motivo) {
+                    <p class="text-xs text-red-950 sm:text-sm"><strong>Motivo:</strong> {{ pedido.autorizacion.motivo }}</p>
+                  }
+                } @else if (pedido.autorizacion?.estado === 'HISTORICO_ENTREGADO') {
+                  <p class="text-xs font-medium text-[#4B2E1F] sm:text-sm">Pedido entregado antes de habilitar el módulo de autorizaciones; se conserva como histórico.</p>
+                } @else if (pedido.autorizacion?.estado === 'POR_REVISAR') {
+                  <p class="text-xs font-medium text-[#4B2E1F]/85 sm:text-sm">El taller está revisando tu pedido. La confirmación del pago simulado no equivale a la autorización de fabricación.</p>
+                } @else {
+                  <p class="text-xs text-[#4B2E1F]/70 sm:text-sm">La información de autorización no está disponible. Actualiza la página.</p>
+                }
+              </div>
+            }
+
+            @if (pedido.resumen) {
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4" aria-label="Resumen financiero del pedido">
+                <div class="rounded-2xl border border-[#4B2E1F]/10 bg-white p-4 shadow-xs">
+                  <p class="text-xs font-bold uppercase tracking-wide text-[#4B2E1F]/65">Total del pedido</p>
+                  <p class="mt-1 text-xl font-black text-[#4B2E1F] sm:text-2xl">{{ dinero(pedido.resumen.total) }}</p>
+                </div>
+
+                <div class="rounded-2xl border border-[#718063]/25 bg-[#718063]/10 p-4 shadow-xs">
+                  <p class="text-xs font-bold uppercase tracking-wide text-[#4B2E1F]/75">Pagado (simulado)</p>
+                  <p class="mt-1 text-xl font-black text-[#718063] sm:text-2xl">{{ dinero(pedido.resumen.pagado) }}</p>
+                </div>
+
+                <div
+                  class="rounded-2xl border p-4 shadow-xs"
+                  [class.border-[#A65A2E]/40]="saldoPendiente(pedido)"
+                  [class.bg-[#A65A2E]/10]="saldoPendiente(pedido)"
+                  [class.border-[#718063]/30]="!saldoPendiente(pedido)"
+                  [class.bg-white]="!saldoPendiente(pedido)"
+                >
+                  <p class="text-xs font-bold uppercase tracking-wide text-[#4B2E1F]/75">
+                    {{ pedido.estado === 'CANCELADO' ? 'Saldo histórico (sin cobro)' : (saldoPendiente(pedido) ? 'Saldo por pagar' : 'Saldo pendiente') }}
+                  </p>
+                  <p
+                    class="mt-1 text-xl font-black sm:text-2xl"
+                    [class.text-[#A65A2E]]="saldoPendiente(pedido)"
+                    [class.text-[#4B2E1F]]="!saldoPendiente(pedido)"
+                  >
+                    {{ dinero(pedido.resumen.saldo) }}
+                  </p>
+                  <p class="mt-0.5 text-[11px] text-[#4B2E1F]/70">
+                    {{ pedido.estado === 'CANCELADO' ? 'No hay un pago pendiente por realizar' : (saldoPendiente(pedido) ? 'Liquidación simulada contra entrega' : 'Sin saldo pendiente') }}
+                  </p>
+                </div>
+              </div>
+            } @else {
+              <p role="status" class="rounded-2xl border border-[#A65A2E]/30 bg-[#F9E9D5] p-4 text-xs font-bold text-[#4B2E1F] sm:text-sm">
+                El resumen financiero no está disponible. Consulta con el taller antes de realizar cualquier pago.
+              </p>
+            }
+
+            @if (pedido.estado === 'CANCELADO') {
+              <p class="text-xs text-[#4B2E1F]/70 sm:text-sm">El seguimiento y la programación de entrega finalizaron al cancelar el pedido.</p>
+            } @else if (pedido.seguimiento; as seguimiento) {
+              <div class="space-y-3 rounded-2xl border border-[#4B2E1F]/15 bg-white p-4 shadow-xs sm:p-5">
+                @if (seguimiento.estado === 'LISTO') {
+                  <p role="status" class="inline-flex items-center gap-1.5 rounded-xl bg-[#718063]/15 px-3 py-1.5 text-xs font-extrabold text-[#4B2E1F] sm:text-sm">
+                    <svg class="h-4 w-4 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Tu pedido está listo para recoger.
+                  </p>
+                }
+
+                <div class="rounded-2xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/45 p-4">
+                  <div class="flex items-center gap-2">
+                    <svg class="h-4 w-4 text-[#A65A2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <p class="text-xs font-extrabold uppercase tracking-wide text-[#4B2E1F]/75">Estado de entrega</p>
+                  </div>
+                  <p class="mt-1 text-base font-black text-[#4B2E1F] sm:text-lg">
+                    @if (seguimiento.estado === 'ENTREGADO') {
+                      Entregado
+                    } @else if (seguimiento.estado === 'LISTO') {
+                      Listo para recoger
+                    } @else if (seguimiento.estado_entrega) {
+                      {{ etiquetaPedido(seguimiento.estado_entrega) }}
+                    } @else {
+                      Pendiente de programación
+                    }
+                  </p>
+                  @if (seguimiento.estado === 'LISTO') {
+                    <p class="mt-1.5 text-xs font-medium text-[#4B2E1F]/85 sm:text-sm">Tu pedido está preparado. Consulta su fecha y punto de recolección.</p>
+                  }
+                  @if (seguimiento.estado === 'ENTREGADO') {
+                    <p class="mt-1.5 text-xs font-medium text-[#718063] sm:text-sm">El taller ha confirmado la entrega de tu pedido.</p>
+                  }
+                </div>
+
+                <p class="text-xs text-[#4B2E1F]/85 sm:text-sm">{{ seguimiento.aviso }}</p>
+                <div class="grid gap-1.5 text-xs text-[#4B2E1F] sm:grid-cols-2 sm:gap-2 sm:text-sm">
+                  <p><strong>Tipo de entrega:</strong> {{ seguimiento.tipo_entrega === 'RECOLECCION' ? 'Recolección' : seguimiento.tipo_entrega }}</p>
+                  @if (seguimiento.estado === 'ENTREGADO') {
+                    <p><strong>Entregado:</strong> {{ fechaVisible(seguimiento.entregada) }}</p>
+                  } @else {
+                    <p><strong>Fecha de entrega:</strong> {{ fechaVisible(seguimiento.programada || seguimiento.fecha_entrega_prometida) }}</p>
+                    <p><strong>Lugar de recolección:</strong> {{ seguimiento.punto_recoleccion || 'Pendiente de confirmación del taller' }}</p>
+                    <p><strong>Plazo orientativo:</strong> {{ seguimiento.plazo_orientativo }}</p>
+                  }
+                </div>
+              </div>
+            } @else {
+              <p class="text-xs text-[#4B2E1F]/70 sm:text-sm">Información de entrega pendiente de actualización.</p>
+            }
+
+            <details class="group/det rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/30 p-3.5 sm:p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-extrabold text-[#A65A2E] transition-colors hover:text-[#4B2E1F] sm:text-sm">
+                <span class="inline-flex items-center gap-2">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                  Ver artículos y pagos
+                </span>
+                <svg class="h-4 w-4 transition-transform duration-200 group-open/det:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+
+              <div class="mt-4 space-y-3">
+                @for (item of pedido.detalles; track item.id_detalle_pedido) {
+                  <div class="flex flex-col gap-3 rounded-2xl border border-[#4B2E1F]/10 bg-white p-3 text-xs sm:flex-row sm:items-center sm:p-4 sm:text-sm">
+                    @if (imagenProducto(item.nombre_producto, 'solo'); as foto) {
+                      <img
+                        [src]="foto"
+                        [alt]="'Vista demostrativa de ' + item.nombre_producto"
+                        class="h-28 w-full shrink-0 rounded-xl bg-[#F9E9D5]/50 object-contain p-2 sm:h-24 sm:w-28"
+                        loading="lazy"
+                      />
+                    }
+                    <div class="min-w-0 flex-1">
+                      <p class="font-extrabold text-[#4B2E1F]">{{ item.nombre_producto || ('Producto #' + item.id_producto) }}</p>
+                      <p class="mt-0.5 text-[#4B2E1F]/80">Cantidad: {{ item.cantidad }} · Precio unitario: {{ dinero(item.precio_unitario_acordado) }}</p>
+                      @if (item.texto_grabado) {
+                        <p class="mt-1 rounded-lg bg-[#718063]/10 px-2.5 py-1 text-xs text-[#4B2E1F]">
+                          Grabado solicitado: <strong class="whitespace-pre-wrap [overflow-wrap:anywhere]">{{ item.texto_grabado }}</strong>
+                        </p>
+                      }
+                      <p class="mt-1 text-[11px] text-[#4B2E1F]/60">Imagen de muestra; el grabado solicitado puede ser diferente.</p>
+                    </div>
+                  </div>
+                }
+
+                @if (pedido.pagos?.length) {
+                  <div class="space-y-1.5 rounded-2xl border border-[#4B2E1F]/10 bg-white p-3.5">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#4B2E1F]/65">Registro de pagos</p>
+                    @for (pago of pedido.pagos; track pago.id_pago) {
+                      <p class="flex items-center justify-between gap-2 text-xs font-semibold text-[#4B2E1F] sm:text-sm">
+                        <span>Pago {{ etiquetaPedido(pago.estado) }} · {{ etiquetaPedido(pago.metodo) }}</span>
+                        <span class="font-black text-[#718063]">{{ dinero(pago.monto) }}</span>
+                      </p>
+                    }
+                  </div>
+                }
+              </div>
+            </details>
+          </section>
+        }
+      </div>
     }
   </main>
 </div>

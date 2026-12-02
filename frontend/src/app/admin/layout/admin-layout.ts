@@ -3,6 +3,7 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import Swal from 'sweetalert2';
 import { Auth } from '../../core/services/auth';
 
 @Component({
@@ -60,9 +61,25 @@ export class AdminLayout {
   }
 
   cerrarSesion(): void {
-    if (!window.confirm('¿Estás seguro de que quieres cerrar sesión como administrador?')) return;
-    this.menuAbierto.set(false);
-    this.auth.cerrarSesion();
-    void this.router.navigateByUrl('/login');
+    void Swal.fire({
+      title: '¿Cerrar sesión?',
+      text: '¿Estás seguro de que quieres cerrar sesión como administrador?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, cerrar sesión',
+      cancelButtonText: 'Cancelar',
+      background: '#9E5329',
+      color: '#FFF9F2',
+      iconColor: '#E5A97C',
+      confirmButtonColor: '#4B2E1F',
+      cancelButtonColor: '#718063',
+      buttonsStyling: true,
+      reverseButtons: false,
+    }).then((result) => {
+      if (!result.isConfirmed) return;
+      this.menuAbierto.set(false);
+      this.auth.cerrarSesion();
+      void this.router.navigateByUrl('/login');
+    });
   }
 }

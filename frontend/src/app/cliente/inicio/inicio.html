@@ -1,386 +1,630 @@
-<!-- =====================================================
-     TOCO MADERA - PÁGINA PRINCIPAL DEL CLIENTE
+<div class="relative min-h-screen overflow-x-hidden bg-[#F9E9D5]/45 text-[#4B2E1F] selection:bg-[#A65A2E] selection:text-[#F9E9D5]">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_12%_18%,rgba(166,90,46,0.12),transparent_42%),radial-gradient(circle_at_88%_28%,rgba(113,128,99,0.14),transparent_48%),repeating-linear-gradient(14deg,rgba(75,46,31,0.03)_0px,rgba(75,46,31,0.03)_2px,transparent_2px,transparent_14px)] md:bg-fixed"
+  ></div>
 
-     Archivo:
-     frontend/src/app/cliente/inicio/inicio.html
+  <a
+    href="#contenido-tienda"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#4B2E1F] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#F9E9D5] focus:shadow-xl"
+  >
+    Saltar al contenido
+  </a>
 
-     ETAPA 3.18 - NAVEGACIÓN Y AUTENTICACIÓN
+ <header class="sticky top-0 z-40 px-2.5 pt-2.5 sm:px-6 sm:pt-3">
+  <nav
+    aria-label="Navegación principal de la tienda"
+    class="mx-auto max-w-7xl rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 px-3.5 py-2.5 shadow-[0_12px_32px_-8px_rgba(75,46,31,0.18)] backdrop-blur-md transition-all duration-300 sm:px-6"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-5">
+        <app-identidad-toco-madera class="text-[#4B2E1F] transition-transform duration-300 hover:scale-[1.02]" />
+        <div class="hidden h-6 w-px bg-[#4B2E1F]/15 lg:block" aria-hidden="true"></div>
+        <div class="hidden items-center gap-1 lg:flex">
+          <button
+            type="button"
+            (click)="irAlCatalogo()"
+            class="group inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#4B2E1F] transition-all duration-200 hover:bg-[#F9E9D5] hover:text-[#A65A2E] focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/40"
+          >
+            <svg class="h-4 w-4 text-[#A65A2E] transition-transform duration-200 group-hover:rotate-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            Catálogo
+          </button>
+          <a
+            href="#nosotros"
+            class="inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold text-[#4B2E1F]/80 transition-all duration-200 hover:bg-[#F9E9D5] hover:text-[#4B2E1F]"
+          >
+            <svg class="h-4 w-4 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            El taller
+          </a>
+        </div>
+      </div>
 
-     CONTENIDO:
-     1. Menú dinámico según sesión y rol.
-     2. Presentación de la empresa.
-     3. Navegación al catálogo.
-     4. Catálogo conectado a MySQL.
-     5. Acceso al carrito.
-     6. Acceso a historial de pedidos.
-     7. Inicio y cierre de sesión.
-
-     Se conservan los estados del catálogo:
-     - Cargando
-     - Error
-     - Vacío
-     - Productos disponibles
-===================================================== -->
-
-<div class="min-h-screen bg-crema">
-  <!-- ================================================
-       1. ENCABEZADO Y NAVEGACIÓN
-  ================================================ -->
-
-  <a href="#contenido-tienda" class="salto-tienda">Saltar al contenido</a>
-  <header class="cabecera-tienda border-b border-[#e2d0bb] bg-[#fffaf3]">
-    <nav aria-label="Navegación principal de la tienda" class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- NOMBRE COMERCIAL -->
-      <app-identidad-toco-madera class="text-nogal" />
-
-      <!-- ============================================
-           MENÚ DINÁMICO
-      ============================================ -->
-
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- ----------------------------------------
-             PRODUCTOS
-        ----------------------------------------- -->
-
-        <button
-          type="button"
-          (click)="irAlCatalogo()"
-          class="rounded-lg px-4 py-2 text-sm font-semibold text-nogal transition-colors hover:bg-crema"
-        >
-          Productos
-        </button>
-
-        <!-- ----------------------------------------
-             CARRITO DE COMPRAS
-
-             Siempre disponible, incluso cuando
-             todavía no existe una sesión.
-        ----------------------------------------- -->
-
+      <div class="flex items-center gap-2">
         <a
           routerLink="/cliente/carrito"
-          class="inline-flex items-center gap-2 rounded-lg bg-terracota px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-nogal"
+          class="group relative inline-flex items-center gap-2 rounded-xl bg-[#A65A2E] px-3.5 py-2 text-xs font-bold text-[#fffaf3] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/50 sm:px-4 sm:py-2.5 sm:text-sm"
           aria-label="Abrir carrito de compras"
         >
           <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="19"
-            height="19"
+            class="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="2.2"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
           >
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
-            <path
-              d="M1 1h4l2.68 13.39a2 2 0 0 0 2
-                 1.61h9.72a2 2 0 0 0
-                 2-1.61L23 6H6"
-            ></path>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
-
-          Mi carrito
-
-          <!-- Contador de artículos -->
+          <span>Carrito</span>
           @if (carrito.cantidadTotal() > 0) {
-            <span class="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-terracota">
+            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F9E9D5] px-1.5 text-[11px] font-extrabold text-[#4B2E1F] ring-2 ring-[#A65A2E]">
               {{ carrito.cantidadTotal() }}
             </span>
           }
         </a>
 
-        <!-- ========================================
-             USUARIO CON SESIÓN ACTIVA
-        ======================================== -->
+        <div class="hidden items-center gap-2 lg:flex">
+          @if (auth.autenticado()) {
+            <div class="flex items-center gap-2 rounded-xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/70 px-3 py-1.5">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#718063] text-xs font-bold text-white">
+                {{ auth.usuario()?.nombre?.charAt(0) || 'U' }}
+              </span>
+              <span class="max-w-32 truncate text-xs font-bold text-[#4B2E1F]">
+                {{ auth.usuario()?.nombre }}
+              </span>
+            </div>
 
-        @if (auth.autenticado()) {
-          <!-- Nombre del usuario -->
-          <span class="max-w-44 truncate text-sm font-semibold text-nogal">
-            Hola, {{ auth.usuario()?.nombre }}
-          </span>
+            @if (auth.esCliente()) {
+              <a
+                routerLink="/cliente/mi-cuenta"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white px-3 py-2 text-sm font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#F9E9D5]/60"
+              >
+                Mi cuenta
+              </a>
+              <a
+                routerLink="/cliente/mis-pedidos"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white px-3 py-2 text-sm font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#718063] hover:bg-[#718063]/10"
+              >
+                Pedidos
+              </a>
+            }
 
-          <!-- ------------------------------------
-               OPCIONES DEL CLIENTE
-          ------------------------------------- -->
+            @if (auth.esAdministrador()) {
+              <a
+                routerLink="/admin/dashboard"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-[#718063] px-3.5 py-2 text-sm font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4B2E1F]"
+              >
+                Panel Admin
+              </a>
+            }
 
-          @if (auth.esCliente()) {
-            <a routerLink="/cliente/mi-cuenta" class="rounded-lg border border-terracota px-4 py-3 text-sm font-semibold text-terracota transition-colors hover:bg-crema">Mi cuenta</a>
-            <a
-              routerLink="/cliente/mis-pedidos"
-              class="rounded-lg border border-terracota px-4 py-3 text-sm font-semibold text-terracota transition-colors hover:bg-crema"
+            <button
+              type="button"
+              (click)="cerrarSesionCliente()"
+              title="Cerrar sesión"
+              aria-label="Cerrar sesión"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-red-200 bg-red-50/70 px-3 py-2 text-sm font-bold text-red-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-600 hover:text-white"
             >
-              Mis pedidos
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Salir</span>
+            </button>
+          } @else {
+            <a
+              routerLink="/login"
+              class="rounded-xl border border-[#4B2E1F]/25 bg-white/80 px-3.5 py-2 text-sm font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:text-[#A65A2E]"
+            >
+              Entrar
+            </a>
+            <a
+              routerLink="/registro"
+              class="rounded-xl bg-[#4B2E1F] px-3.5 py-2 text-sm font-bold text-[#F9E9D5] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#718063] hover:text-white"
+            >
+              Crear cuenta
             </a>
           }
+        </div>
 
-          <!-- ------------------------------------
-               OPCIONES DEL ADMINISTRADOR
-          ------------------------------------- -->
+        <button
+          type="button"
+          (click)="alternarMenuMovil()"
+          [attr.aria-expanded]="menuMovilAbierto()"
+          aria-controls="navbar-movil-toco-madera"
+          aria-label="Abrir o cerrar menú de navegación"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#4B2E1F]/20 bg-[#F9E9D5]/70 text-[#4B2E1F] transition-all duration-200 hover:bg-[#4B2E1F] hover:text-[#F9E9D5] focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/40 lg:hidden"
+        >
+          @if (menuMovilAbierto()) {
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          } @else {
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          }
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="navbar-movil-toco-madera"
+      [class.hidden]="!menuMovilAbierto()"
+      class="mt-3 border-t border-[#4B2E1F]/10 pt-3 transition-all duration-200 lg:hidden"
+    >
+      <div class="flex flex-col gap-2">
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            (click)="irAlCatalogo(); cerrarMenuMovil()"
+            class="flex items-center justify-center gap-2 rounded-xl bg-[#F9E9D5]/80 px-3 py-2.5 text-xs font-bold text-[#4B2E1F] transition-colors hover:bg-[#A65A2E] hover:text-white"
+          >
+            <svg class="h-4 w-4 text-[#A65A2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Catálogo
+          </button>
+          <a
+            href="#nosotros"
+            (click)="cerrarMenuMovil()"
+            class="flex items-center justify-center gap-2 rounded-xl bg-[#F9E9D5]/80 px-3 py-2.5 text-xs font-bold text-[#4B2E1F] transition-colors hover:bg-[#718063] hover:text-white"
+          >
+            <svg class="h-4 w-4 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            El taller
+          </a>
+        </div>
+
+        @if (auth.autenticado()) {
+          <div class="flex items-center justify-between rounded-xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/50 px-3 py-2">
+            <div class="flex items-center gap-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#718063] text-xs font-bold text-white">
+                {{ auth.usuario()?.nombre?.charAt(0) || 'U' }}
+              </span>
+              <span class="truncate text-xs font-bold text-[#4B2E1F]">
+                Hola, {{ auth.usuario()?.nombre }}
+              </span>
+            </div>
+            <button
+              type="button"
+              (click)="cerrarSesionCliente(); cerrarMenuMovil()"
+              class="rounded-lg bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700 hover:bg-red-600 hover:text-white"
+            >
+              Salir
+            </button>
+          </div>
+
+          @if (auth.esCliente()) {
+            <div class="grid grid-cols-2 gap-2">
+              <a
+                routerLink="/cliente/mi-cuenta"
+                (click)="cerrarMenuMovil()"
+                class="flex items-center justify-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white px-3 py-2.5 text-xs font-bold text-[#4B2E1F]"
+              >
+                Mi cuenta
+              </a>
+              <a
+                routerLink="/cliente/mis-pedidos"
+                (click)="cerrarMenuMovil()"
+                class="flex items-center justify-center gap-1.5 rounded-xl border border-[#4B2E1F]/20 bg-white px-3 py-2.5 text-xs font-bold text-[#4B2E1F]"
+              >
+                Mis pedidos
+              </a>
+            </div>
+          }
 
           @if (auth.esAdministrador()) {
             <a
               routerLink="/admin/dashboard"
-              class="rounded-lg border border-terracota px-4 py-3 text-sm font-semibold text-terracota transition-colors hover:bg-crema"
+              (click)="cerrarMenuMovil()"
+              class="flex items-center justify-center gap-1.5 rounded-xl bg-[#718063] px-3 py-2.5 text-xs font-bold text-white"
             >
               Panel administrativo
             </a>
           }
-
-          <!-- ------------------------------------
-               CERRAR SESIÓN
-          ------------------------------------- -->
-
-          <button
-            type="button"
-            (click)="cerrarSesionCliente()"
-            class="rounded-lg border border-red-300 px-4 py-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50"
-          >
-            Cerrar sesión
-          </button>
         } @else {
-          <!-- ======================================
-               USUARIO SIN SESIÓN
-          ====================================== -->
-
-          <a
-            routerLink="/login"
-            class="rounded-lg border border-terracota px-4 py-3 text-sm font-semibold text-terracota transition-colors hover:bg-crema"
-          >
-            Iniciar sesión
-          </a>
-
-          <a
-            routerLink="/registro"
-            class="rounded-lg bg-nogal px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-terracota"
-          >
-            Crear cuenta
-          </a>
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              routerLink="/login"
+              (click)="cerrarMenuMovil()"
+              class="flex items-center justify-center rounded-xl border border-[#4B2E1F]/25 bg-white px-3 py-2.5 text-xs font-bold text-[#4B2E1F]"
+            >
+              Iniciar sesión
+            </a>
+            <a
+              routerLink="/registro"
+              (click)="cerrarMenuMovil()"
+              class="flex items-center justify-center rounded-xl bg-[#4B2E1F] px-3 py-2.5 text-xs font-bold text-[#F9E9D5]"
+            >
+              Crear cuenta
+            </a>
+          </div>
         }
       </div>
-    </nav>
-  </header>
+    </div>
+  </nav>
+</header>
 
-  <!-- ================================================
-       2. CONTENIDO PRINCIPAL
-  ================================================ -->
+  <section
+    aria-labelledby="titulo-tienda"
+    class="relative z-10 -mt-14 w-full overflow-hidden border-b border-[#4B2E1F]/15 bg-gradient-to-br from-[#F9E9D5] via-[#f2dcc0] to-[#e4c6a1] pt-20 pb-8 shadow-[0_20px_50px_-15px_rgba(75,46,31,0.22)] sm:-mt-16 sm:pt-28 sm:pb-16"
+  >
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#A65A2E]/15 blur-3xl sm:h-96 sm:w-96"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute right-0 bottom-0 h-72 w-72 rounded-full bg-[#718063]/20 blur-3xl sm:h-96 sm:w-96"></div>
 
-  <main id="contenido-tienda" tabindex="-1" class="contenido-tienda">
-    <section class="portada" aria-labelledby="titulo-tienda">
-      <div class="portada-texto text-center">
-        <p class="rotulo">Taller artesanal en León</p>
-        <h1 id="titulo-tienda" class="font-brand">{{ nombreEmpresa }}</h1>
-        <p class="portada-subtitulo font-brand">{{ eslogan }}</p>
-        <p class="portada-descripcion">Fabricamos artículos de madera y personalizamos con grabado las piezas del catálogo que lo permiten.</p>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" (click)="irAlCatalogo()" class="accion accion-principal">Explorar catálogo</button>
-          <a routerLink="/cliente/carrito" class="accion accion-secundaria">Ir a comprar</a>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="space-y-4 text-center sm:space-y-6 lg:col-span-6 lg:text-left">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#4B2E1F]/15 bg-[#fffaf3]/90 px-3.5 py-1 text-[11px] font-bold tracking-wider uppercase text-[#4B2E1F] shadow-xs backdrop-blur-xs sm:px-4 sm:py-1.5 sm:text-xs">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-[#718063]"></span>
+            Taller artesanal · León, Guanajuato
+          </div>
+
+          <h1 id="titulo-tienda" class="text-3xl font-black tracking-tight text-[#4B2E1F] sm:text-5xl lg:text-6xl">
+            {{ nombreEmpresa }}
+          </h1>
+
+          <p class="text-lg font-bold text-[#A65A2E] sm:text-2xl">
+            {{ eslogan }}
+          </p>
+
+          <p class="mx-auto max-w-xl text-sm leading-relaxed text-[#4B2E1F]/85 sm:text-base lg:mx-0">
+            Fabricamos artículos de madera natural y personalizamos con grabado láser las piezas del catálogo que lo permiten. Cada veta cuenta una historia única.
+          </p>
+
+          <div class="flex flex-col items-stretch justify-center gap-3 pt-1 sm:flex-row sm:items-center lg:justify-start">
+            <button
+              type="button"
+              (click)="irAlCatalogo()"
+              class="group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#A65A2E] px-6 py-3.5 text-sm font-bold text-[#fffaf3] shadow-lg shadow-[#A65A2E]/25 transition-all duration-300 hover:-translate-y-1 hover:bg-[#4B2E1F] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#A65A2E]/30 sm:w-auto sm:px-7 sm:py-4"
+            >
+              <span>Explorar catálogo</span>
+              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+
+            <a
+              routerLink="/cliente/carrito"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#4B2E1F]/25 bg-[#fffaf3]/85 px-6 py-3 text-sm font-bold text-[#4B2E1F] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#4B2E1F] hover:bg-[#4B2E1F] hover:text-[#F9E9D5] sm:w-auto sm:py-3.5"
+            >
+              <svg class="h-4 w-4 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              Ir a comprar
+            </a>
+          </div>
+
+          <div class="pt-1">
+            <app-instalacion-pwa />
+          </div>
         </div>
-        <app-instalacion-pwa />
-      </div>
 
-      @let actual = escena();
-      <div class="muestra" aria-label="Historias de Toco Madera" aria-roledescription="carrusel" role="group"
-        (mouseenter)="cursorCarrusel(true)" (mouseleave)="cursorCarrusel(false)"
-        (focusin)="focoCarrusel(true, $event)" (focusout)="focoCarrusel(false, $event)"
-        (keydown)="focoCarrusel(true)">
-        <img class="muestra-foto" [src]="actual.foto" [alt]="actual.alt"
-          [style.object-position]="actual.posicion"
-          width="640" height="520" />
-          <div class="muestra-pie">
-            <div [attr.aria-live]="rotando() ? 'off' : 'polite'" aria-atomic="true" class="min-w-0">
-              <span class="sr-only">Escena {{ indiceDestacado() + 1 }} de {{ escenas.length }}.</span>
-              <p class="break-words font-brand text-lg font-bold sm:text-2xl">{{ actual.titulo }}</p>
-              <button type="button" class="py-1 text-sm underline underline-offset-4" (click)="irAEscena()">
-                {{ actual.destino === 'nosotros' ? 'Conocer el taller' : 'Ver en catálogo' }}
-              </button>
+        @let actual = escena();
+        <div class="lg:col-span-6">
+          <div
+            id="carrusel-toco-madera"
+            data-carousel="slide"
+            class="group relative overflow-hidden rounded-3xl border-2 border-[#fffaf3]/80 bg-[#4B2E1F] shadow-[0_24px_50px_-15px_rgba(75,46,31,0.5)] transition-all duration-500 hover:-translate-y-1 sm:rounded-[2rem] sm:border-4"
+            aria-label="Historias de Toco Madera"
+            aria-roledescription="carrusel"
+            role="group"
+            (mouseenter)="cursorCarrusel(true)"
+            (mouseleave)="cursorCarrusel(false)"
+            (focusin)="focoCarrusel(true, $event)"
+            (focusout)="focoCarrusel(false, $event)"
+            (keydown)="focoCarrusel(true)"
+          >
+            <div class="relative h-64 overflow-hidden sm:h-[29rem]">
+              <img
+                [src]="actual.foto || imagenProducto(actual.titulo, 'ambiente')"
+                [alt]="actual.alt"
+                [style.object-position]="actual.posicion"
+                width="640"
+                height="520"
+                class="h-full w-full scale-105 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#23140c]/95 via-[#23140c]/40 to-transparent"
+              ></div>
             </div>
-              <div class="muestra-controles flex items-center gap-1.5 text-xs">
-                <button type="button" (click)="desplazarDestacado(-1)" aria-label="Escena anterior">
-                  <span aria-hidden="true">←</span>
-                </button>
-                <span class="w-8 text-center tabular-nums" aria-hidden="true">{{ indiceDestacado() + 1 }}/{{ escenas.length }}</span>
-                <button type="button" (click)="desplazarDestacado(1)" aria-label="Escena siguiente">
-                  <span aria-hidden="true">→</span>
+
+            <div class="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-3 p-4 text-[#fffaf3] sm:flex-row sm:items-end sm:gap-4 sm:p-7">
+              <div [attr.aria-live]="rotando() ? 'off' : 'polite'" aria-atomic="true" class="min-w-0">
+                <span class="sr-only">Escena {{ indiceDestacado() + 1 }} de {{ escenas.length }}.</span>
+                <span class="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-[#718063] px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-white shadow-xs sm:mb-2 sm:px-3 sm:text-[11px]">
+                  <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                  Pieza destacada
+                </span>
+                <p class="truncate text-lg font-extrabold text-white sm:text-2xl">
+                  {{ actual.titulo }}
+                </p>
+                <button
+                  type="button"
+                  class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#F9E9D5] underline decoration-[#A65A2E] decoration-2 underline-offset-4 transition-all duration-200 hover:translate-x-1 hover:text-white sm:mt-1.5 sm:text-sm"
+                  (click)="irAEscena()"
+                >
+                  {{ actual.destino === 'nosotros' ? 'Conocer el taller' : 'Ver en catálogo' }}
+                  <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
                 </button>
               </div>
+
+              <div class="flex shrink-0 items-center justify-between gap-1.5 self-end rounded-xl border border-white/20 bg-[#4B2E1F]/80 p-1 backdrop-blur-md sm:rounded-2xl sm:p-1.5">
+                <button
+                  type="button"
+                  (click)="desplazarDestacado(-1)"
+                  aria-label="Escena anterior"
+                  data-carousel-prev
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white transition-all duration-200 hover:bg-[#A65A2E] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/50 sm:h-9 sm:w-9 sm:rounded-xl"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <span class="px-2 text-xs font-extrabold tabular-nums text-[#F9E9D5]" aria-hidden="true">
+                  {{ indiceDestacado() + 1 }}/{{ escenas.length }}
+                </span>
+
+                <button
+                  type="button"
+                  (click)="desplazarDestacado(1)"
+                  aria-label="Escena siguiente"
+                  data-carousel-next
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white transition-all duration-200 hover:bg-[#A65A2E] active:scale-95 focus:outline-none focus:ring-2 focus:ring-white/50 sm:h-9 sm:w-9 sm:rounded-xl"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="beneficios" aria-labelledby="titulo-beneficios">
-      <div>
-        <p class="rotulo">Nuestro taller</p>
-        <h2 id="titulo-beneficios" class="font-brand">El valor de hacer las cosas a mano</h2>
+  <section
+    aria-labelledby="titulo-beneficios"
+    class="relative z-20 mx-auto mt-4 max-w-7xl px-4 sm:-mt-6 sm:px-6"
+  >
+    <h2 id="titulo-beneficios" class="sr-only">Flujo de fabricación artesanal</h2>
+
+    <div class="rounded-2xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-3 shadow-[0_14px_34px_-10px_rgba(75,46,31,0.2)] backdrop-blur-md sm:px-6 sm:py-4">
+      <ol class="relative grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-1/2 right-12 left-12 hidden h-0.5 -translate-y-1/2 bg-gradient-to-r from-[#A65A2E] via-[#718063] to-[#4B2E1F] opacity-25 lg:block"
+        ></div>
+
+        <li class="group relative z-10 flex items-center gap-3 rounded-xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/60 px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#fffaf3] hover:shadow-md sm:px-3.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#A65A2E] text-white shadow-xs transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#A65A2E]">01</span>
+              <h3 class="truncate text-xs font-extrabold text-[#4B2E1F] sm:text-sm">Fabricación propia</h3>
+            </div>
+            <p class="truncate text-[11px] text-[#4B2E1F]/75 sm:text-xs">Corte y selección en León</p>
+          </div>
+          <svg class="hidden h-4 w-4 shrink-0 text-[#A65A2E]/60 lg:block" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </li>
+
+        <li class="group relative z-10 flex items-center gap-3 rounded-xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/60 px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#718063] hover:bg-[#fffaf3] hover:shadow-md sm:px-3.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#718063] text-white shadow-xs transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#718063]">02</span>
+              <h3 class="truncate text-xs font-extrabold text-[#4B2E1F] sm:text-sm">Grabado a tu gusto</h3>
+            </div>
+            <p class="truncate text-[11px] text-[#4B2E1F]/75 sm:text-xs">Nombres, fechas y frases</p>
+          </div>
+          <svg class="hidden h-4 w-4 shrink-0 text-[#718063]/60 lg:block" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </li>
+
+        <li class="group relative z-10 flex items-center gap-3 rounded-xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/60 px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4B2E1F] hover:bg-[#fffaf3] hover:shadow-md sm:px-3.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#4B2E1F] text-[#F9E9D5] shadow-xs transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#4B2E1F]">03</span>
+              <h3 class="truncate text-xs font-extrabold text-[#4B2E1F] sm:text-sm">Acabado artesanal</h3>
+            </div>
+            <p class="truncate text-[11px] text-[#4B2E1F]/75 sm:text-xs">Lijado fino y protección</p>
+          </div>
+          <svg class="hidden h-4 w-4 shrink-0 text-[#4B2E1F]/50 lg:block" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </li>
+
+        <li class="group relative z-10 flex items-center gap-3 rounded-xl border border-[#4B2E1F]/10 bg-[#F9E9D5]/60 px-3 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A65A2E] hover:bg-[#fffaf3] hover:shadow-md sm:px-3.5">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#A65A2E]/90 text-white shadow-xs transition-transform duration-300 group-hover:scale-110 sm:h-9 sm:w-9">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-wider text-[#A65A2E]">04</span>
+              <h3 class="truncate text-xs font-extrabold text-[#4B2E1F] sm:text-sm">Entrega en León</h3>
+            </div>
+            <p class="truncate text-[11px] text-[#4B2E1F]/75 sm:text-xs">Lista para regalar o usar</p>
+          </div>
+          <svg class="hidden h-4 w-4 shrink-0 text-[#718063] lg:block" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <main id="contenido-tienda" tabindex="-1" class="relative z-10 mx-auto max-w-7xl space-y-10 px-4 py-8 sm:space-y-16 sm:px-6 sm:py-12">
+    <section
+      id="catalogo"
+      aria-labelledby="titulo-catalogo"
+      class="rounded-3xl border border-[#4B2E1F]/15 bg-[#fffaf3]/95 p-4 shadow-xl backdrop-blur-xs sm:rounded-[2rem] sm:p-10"
+    >
+      <div class="mb-6 flex flex-col justify-between gap-3 border-b border-[#4B2E1F]/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-widest uppercase text-[#A65A2E] sm:text-xs">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            Hecho en nuestro taller
+          </span>
+          <h2 id="titulo-catalogo" tabindex="-1" class="mt-1 text-2xl font-black text-[#4B2E1F] sm:text-4xl">
+            Nuestros productos
+          </h2>
+          <p class="mt-1.5 text-xs text-[#4B2E1F]/75 sm:mt-2 sm:text-base">
+            Conoce nuestros artículos artesanales y personalízalos a tu estilo.
+          </p>
+        </div>
+
+        <span class="inline-flex items-center gap-2 self-start rounded-full bg-[#718063]/15 px-3.5 py-1 text-[11px] font-bold text-[#4B2E1F] sm:self-auto sm:px-4 sm:py-1.5 sm:text-xs">
+          <span class="h-2 w-2 rounded-full bg-[#718063]"></span>
+          Disponibilidad en tiempo real
+        </span>
       </div>
-      <ul class="beneficios-lista">
-        <li><h3>Fabricación propia</h3><p>Piezas trabajadas en nuestro taller en León.</p></li>
-        <li><h3>Grabado a tu gusto</h3><p>Personaliza los productos que admiten grabado.</p></li>
-        <li><h3>Acabado artesanal</h3><p>Cuidamos el lijado y los detalles de cada pieza.</p></li>
-        <li><h3>Entrega en León</h3><p>Consulta las opciones de entrega al hacer tu pedido.</p></li>
-      </ul>
-    </section>
-
-
-    <section id="catalogo" class="catalogo-tienda" aria-labelledby="titulo-catalogo">
-      <!-- ======================================
-           ENCABEZADO DEL CATÁLOGO
-      ====================================== -->
-
-      <div class="mb-8">
-        <p class="rotulo">Hecho en nuestro taller</p><h2 id="titulo-catalogo" tabindex="-1" class="font-brand text-3xl font-bold text-nogal sm:text-4xl">Nuestros productos</h2>
-
-        <p class="mt-2 text-gray-600">
-          Conoce nuestros artículos artesanales y personalízalos a tu estilo.
-        </p>
-      </div>
-
-      <!-- ======================================
-           ESTADO 1: CARGANDO PRODUCTOS
-      ====================================== -->
 
       @if (cargandoProductos()) {
-        <div role="status" class="rounded-xl bg-white p-10 text-center shadow-sm">
-          <p class="text-lg font-semibold text-nogal">Cargando productos...</p>
-
-          <p class="mt-2 text-sm text-gray-500">Estamos consultando nuestro catálogo.</p>
+        <div role="status" class="rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/40 p-8 text-center sm:p-12">
+          <div class="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-[#F9E9D5] border-t-[#A65A2E] sm:h-10 sm:w-10"></div>
+          <p class="text-base font-bold text-[#4B2E1F] sm:text-lg">Cargando productos...</p>
+          <p class="mt-1 text-xs text-[#4B2E1F]/70 sm:text-sm">Estamos consultando nuestro catálogo artesanal.</p>
         </div>
       }
 
-      <!-- ======================================
-           ESTADO 2: ERROR DE CONEXIÓN
-      ====================================== -->
-
       @else if (errorProductos()) {
-        <div class="rounded-xl border border-red-200 bg-red-50 p-8 text-center">
-          <h3 class="text-xl font-semibold text-red-700">No pudimos cargar el catálogo</h3>
-
-          <p class="mt-3 text-sm text-red-600">
+        <div class="rounded-2xl border border-red-200 bg-red-50 p-6 text-center sm:p-8">
+          <h3 class="text-lg font-bold text-red-800 sm:text-xl">No pudimos cargar el catálogo</h3>
+          <p class="mt-2 text-xs text-red-600 sm:text-sm">
             {{ errorProductos() }}
           </p>
-
-          <!-- Reintentar consulta a Flask -->
           <button
             type="button"
             (click)="cargarProductos()"
-            class="mt-5 rounded-lg bg-terracota px-6 py-3 font-semibold text-white hover:bg-nogal"
+            class="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#A65A2E] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4B2E1F] sm:mt-5 sm:px-6 sm:py-3 sm:text-sm"
           >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
             Intentar nuevamente
           </button>
         </div>
       }
 
-      <!-- ======================================
-           ESTADO 3: CATÁLOGO VACÍO
-      ====================================== -->
-
       @else if (productos().length === 0) {
-        <div class="rounded-xl bg-white p-10 text-center shadow-sm">
-          <h3 class="text-xl font-semibold text-nogal">No hay productos disponibles</h3>
-
-          <p class="mt-3 text-gray-600">
+        <div class="rounded-2xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/40 p-8 text-center sm:p-12">
+          <h3 class="text-lg font-bold text-[#4B2E1F] sm:text-xl">No hay productos disponibles</h3>
+          <p class="mt-2 text-xs text-[#4B2E1F]/75 sm:text-sm">
             Próximamente tendremos nuevos artículos de madera para ti.
           </p>
         </div>
       }
 
-      <!-- ======================================
-           ESTADO 4: PRODUCTOS DESDE MYSQL
-      ====================================== -->
-
       @else {
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Recorrer productos registrados -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
           @for (producto of productos(); track producto.id_producto) {
             <article
-              [id]="'producto-' + producto.id_producto" class="tarjeta-producto flex flex-col overflow-hidden bg-white"
+              [id]="'producto-' + producto.id_producto"
+              class="group flex flex-col overflow-hidden rounded-2xl border border-[#4B2E1F]/15 bg-white shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[#A65A2E]/50 hover:shadow-2xl sm:rounded-3xl"
             >
-              <!-- Fotografía ambientada del producto, alojada en frontend/public/productos -->
               @if (imagenProducto(producto.nombre, 'ambiente'); as foto) {
-                <img
-                  [src]="foto"
-                  [alt]="'Fotografía demostrativa artesanal de ' + producto.nombre"
-                  class="h-56 w-full bg-[#F9E9D5] object-cover"
-                  loading="lazy"
-                  width="560"
-                  height="400"
-                />
+                <div class="relative h-52 overflow-hidden bg-[#F9E9D5] sm:h-60">
+                  <img
+                    [src]="foto"
+                    [alt]="'Fotografía demostrativa artesanal de ' + producto.nombre"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    width="560"
+                    height="400"
+                  />
+                  <span class="absolute top-3 left-3 rounded-full bg-[#4B2E1F]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#F9E9D5] backdrop-blur-xs sm:px-3 sm:py-1 sm:text-[11px]">
+                    {{ producto.sku }}
+                  </span>
+                </div>
               } @else {
-                <!-- Nombre visible si el producto no tiene fotografía asignada -->
-                <div class="flex h-56 items-center justify-center bg-[#F9E9D5] px-6 text-center">
-                  <span class="font-brand text-xl font-semibold text-nogal">
+                <div class="relative flex h-52 items-center justify-center bg-[#F9E9D5] px-6 text-center sm:h-60">
+                  <span class="absolute top-3 left-3 rounded-full bg-[#4B2E1F]/85 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#F9E9D5] sm:px-3 sm:py-1 sm:text-[11px]">
+                    {{ producto.sku }}
+                  </span>
+                  <span class="text-lg font-extrabold text-[#4B2E1F] sm:text-xl">
                     {{ producto.nombre }}
                   </span>
                 </div>
               }
 
-              <!-- ==================================
-                   INFORMACIÓN DEL PRODUCTO
-              ================================== -->
+              <div class="flex flex-1 flex-col p-4 sm:p-6">
+                <div class="mb-2 flex items-start justify-between gap-2">
+                  <h3 tabindex="-1" class="text-lg font-extrabold text-[#4B2E1F] transition-colors group-hover:text-[#A65A2E] sm:text-xl">
+                    {{ producto.nombre }}
+                  </h3>
+                  <p class="shrink-0 text-lg font-black text-[#A65A2E] sm:text-xl">
+                    {{ formatearPrecio(producto.precio_lista) }}
+                  </p>
+                </div>
 
-              <div class="flex flex-1 flex-col p-6">
-                <!-- SKU -->
-                <p class="mb-2 text-xs uppercase tracking-wide text-gray-500">
-                  Código: {{ producto.sku }}
-                </p>
-
-                <!-- Nombre -->
-                <h3 tabindex="-1" class="mb-3 font-brand text-xl font-semibold text-nogal">
-                  {{ producto.nombre }}
-                </h3>
-
-                <!-- Descripción -->
-                <p class="mb-5 min-h-12 text-sm text-gray-600">
+                <p class="mb-4 text-xs leading-relaxed text-[#4B2E1F]/75 sm:mb-5 sm:min-h-12 sm:text-sm">
                   {{ producto.descripcion || 'Artículo artesanal de madera.' }}
                 </p>
 
-                <!-- Precio de catálogo -->
-                <p class="mb-4 text-2xl font-bold text-terracota">
-                  {{ formatearPrecio(producto.precio_lista) }}
-                </p>
-
-                <!-- ==================================
-                     PERSONALIZACIÓN
-                ================================== -->
-
                 @if (producto.permite_grabado) {
-                  <div class="rounded-md bg-crema px-3 py-2">
-                    <p class="text-sm text-nogal">Personalización con grabado disponible</p>
-
-                    <p class="mt-1 text-xs text-gray-600">
-                      Hasta
-                      {{ producto.max_caracteres_grabado }}
-                      caracteres.
+                  <div class="rounded-xl border border-[#718063]/30 bg-[#718063]/10 px-3.5 py-2.5 sm:rounded-2xl sm:px-4 sm:py-3">
+                    <p class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#4B2E1F]">
+                      <svg class="h-4 w-4 shrink-0 text-[#718063]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                      </svg>
+                      Personalización con grabado
+                    </p>
+                    <p class="mt-0.5 text-[11px] text-[#4B2E1F]/75 sm:text-xs">
+                      Hasta {{ producto.max_caracteres_grabado }} caracteres incluidos.
                     </p>
                   </div>
                 } @else {
-                  <div class="rounded-md bg-gray-100 px-3 py-2">
-                    <p class="text-sm text-gray-600">Producto sin grabado personalizado.</p>
+                  <div class="rounded-xl bg-[#F9E9D5]/60 px-3.5 py-2.5 sm:rounded-2xl sm:px-4 sm:py-3">
+                    <p class="text-[11px] font-medium text-[#4B2E1F]/70 sm:text-xs">Pieza lista sin grabado personalizado.</p>
                   </div>
                 }
 
-                <!-- ==================================
-                     ACCIÓN COMERCIAL
-                ================================== -->
-
-                <div class="mt-auto pt-6">
-                  <!--
-                    Abre la pantalla de carrito,
-                    donde se selecciona el producto,
-                    cantidad y grabado.
-
-                    Todavía no agrega automáticamente
-                    este artículo específico.
-                  -->
-
+                <div class="mt-auto pt-4 sm:pt-5">
                   <a
                     routerLink="/cliente/carrito"
-                    class="flex w-full items-center justify-center rounded-lg bg-terracota px-5 py-3 font-semibold text-white transition-colors hover:bg-nogal"
+                    class="group/btn flex w-full items-center justify-center gap-2 rounded-xl bg-[#4B2E1F] px-4 py-3 text-xs font-bold text-[#F9E9D5] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#A65A2E] hover:text-white hover:shadow-md sm:rounded-2xl sm:px-5 sm:py-3.5 sm:text-sm"
                   >
-                    {{ producto.permite_grabado ? 'Comprar / Personalizar' : 'Comprar producto' }}
+                    <span>{{ producto.permite_grabado ? 'Comprar / Personalizar' : 'Comprar producto' }}</span>
+                    <svg class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
                   </a>
                 </div>
               </div>
@@ -389,45 +633,179 @@
         </div>
       }
     </section>
-    <section id="nosotros" class="nosotros" aria-labelledby="titulo-nosotros">
-      <div class="overflow-hidden">
-        <img src="/productos/portallaves.png" alt="Detalle de un portallaves de madera" width="540" height="380" loading="lazy" class="h-full max-h-[28rem] w-full object-cover" />
-      </div>
-      <div class="nosotros-texto">
-        <p class="rotulo">Sobre nosotros</p>
-        <h2 id="titulo-nosotros" tabindex="-1" class="font-brand">Del taller a tu casa</h2>
-        <p>En Toco Madera trabajamos piezas de madera para el uso diario y para regalar. Preparamos la madera, damos forma a cada artículo y lijamos la superficie antes de aplicar el acabado.</p>
-        <p>Cuando la pieza admite grabado, incorporamos tu texto durante la fabricación. Cada veta y acabado forma parte del carácter artesanal del producto.</p>
-        <button type="button" class="accion accion-secundaria" (click)="irAlCatalogo()">Volver al catálogo</button>
+
+    <section
+      id="nosotros"
+      aria-labelledby="titulo-nosotros"
+      class="relative overflow-hidden rounded-3xl bg-[#4B2E1F] p-5 text-[#F9E9D5] shadow-[0_28px_60px_-15px_rgba(75,46,31,0.45)] sm:rounded-[2.5rem] sm:p-10 lg:p-12"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#A65A2E]/30 blur-3xl sm:h-80 sm:w-80"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#718063]/30 blur-3xl sm:h-80 sm:w-80"></div>
+
+      <div class="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="space-y-4 text-center sm:space-y-6 lg:col-span-5 lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#F9E9D5]/20 bg-[#F9E9D5]/10 px-3.5 py-1 text-[11px] font-bold tracking-wider uppercase text-[#F9E9D5] sm:px-4 sm:py-1.5 sm:text-xs">
+            <svg class="h-4 w-4 text-[#A65A2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            Nuestra esencia
+          </span>
+
+          <h2 id="titulo-nosotros" tabindex="-1" class="text-3xl font-black leading-tight text-white sm:text-5xl">
+            Raíces que se transforman en recuerdos
+          </h2>
+
+          <p class="text-sm leading-relaxed text-[#F9E9D5]/85 sm:text-base">
+            En <strong class="font-extrabold text-white">Toco Madera</strong> combinamos el oficio tradicional de la carpintería en León con la precisión del grabado láser para crear objetos cotidianos llenos de significado.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-2 pt-1 lg:justify-start">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#A65A2E] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm sm:px-4 sm:py-2 sm:text-xs">
+              <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              Hecho con dedicación
+            </span>
+
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#718063] px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm sm:px-4 sm:py-2 sm:text-xs">
+              <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+              Madera seleccionada
+            </span>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="button"
+              (click)="irAlCatalogo()"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F9E9D5] px-6 py-3 text-xs font-extrabold text-[#4B2E1F] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#A65A2E] hover:text-white sm:w-auto sm:py-3.5 sm:text-sm"
+            >
+              Ver piezas disponibles
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-7">
+          <div class="group rounded-2xl border border-white/10 bg-[#A65A2E] p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 sm:rounded-[2rem] sm:rounded-tl-xl sm:p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs transition-transform duration-300 group-hover:rotate-6 sm:mb-4 sm:h-12 sm:w-12 sm:rounded-2xl">
+              <svg class="h-5 w-5 text-[#F9E9D5] sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold sm:text-xl">Carpintería local</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#F9E9D5]/90 sm:mt-2 sm:text-sm">
+              Cada tabla, rodillo o detalle pasa por manos artesanas en nuestro taller de León, cuidando proporciones y suavidad al tacto.
+            </p>
+          </div>
+
+          <div class="group rounded-2xl border border-white/10 bg-[#718063] p-5 text-white shadow-lg transition-all duration-300 hover:-translate-y-1 sm:translate-y-4 sm:rounded-[2rem] sm:rounded-tr-xl sm:p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs transition-transform duration-300 group-hover:-rotate-6 sm:mb-4 sm:h-12 sm:w-12 sm:rounded-2xl">
+              <svg class="h-5 w-5 text-[#F9E9D5] sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold sm:text-xl">Grabado con identidad</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#F9E9D5]/95 sm:mt-2 sm:text-sm">
+              Inmortaliza dedicatorias, iniciales o fechas especiales con acabados nítidos que resisten el paso del tiempo.
+            </p>
+          </div>
+
+          <div class="group rounded-2xl bg-[#F9E9D5] p-5 text-[#4B2E1F] shadow-lg transition-all duration-300 hover:-translate-y-1 sm:rounded-[2rem] sm:rounded-bl-xl sm:p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#4B2E1F]/10 text-[#4B2E1F] transition-transform duration-300 group-hover:scale-110 sm:mb-4 sm:h-12 sm:w-12 sm:rounded-2xl">
+              <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold sm:text-xl">Regalos con sentido</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B2E1F]/80 sm:mt-2 sm:text-sm">
+              Diseñamos piezas pensadas para acompañar momentos familiares, celebraciones y detalles memorables en el hogar.
+            </p>
+          </div>
+
+          <div class="group rounded-2xl border border-[#F9E9D5]/20 bg-[#fffaf3]/10 p-5 text-[#F9E9D5] backdrop-blur-xs transition-all duration-300 hover:-translate-y-1 sm:translate-y-4 sm:rounded-[2rem] sm:rounded-br-xl sm:p-6">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#A65A2E] text-white transition-transform duration-300 group-hover:scale-110 sm:mb-4 sm:h-12 sm:w-12 sm:rounded-2xl">
+              <svg class="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white sm:text-xl">Cercanía y confianza</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#F9E9D5]/85 sm:mt-2 sm:text-sm">
+              Seguimiento claro desde tu pedido en línea hasta la entrega personalizada en León, Guanajuato.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="pie-tienda border-t-4 border-[#83916d] bg-[#38251c] text-[#f8eee0]" [class.pie-con-aviso]="notificaciones.mensajes().length > 0">
-    <div class="mx-auto grid max-w-7xl gap-7 px-4 py-6 sm:px-6 sm:py-10 md:grid-cols-[1.3fr_1fr_1fr] md:py-14">
-      <div>
-        <app-identidad-toco-madera />
-        <p class="mt-2 text-sm text-[#c9d3b5]">{{ eslogan }}</p>
-        <p class="mt-2 max-w-[35ch] text-sm">Artículos de madera y grabados personalizados elaborados en nuestro taller.</p>
+  <footer class="relative z-10 mt-8 border-t border-[#4B2E1F]/15 bg-[#fffaf3]/95 backdrop-blur-md sm:mt-12">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div class="flex flex-col items-center justify-between gap-5 md:flex-row">
+        <div class="flex flex-col items-center gap-1.5 text-center md:items-start md:text-left">
+          <app-identidad-toco-madera class="text-[#4B2E1F] transition-transform duration-300 hover:scale-[1.02]" />
+          <p class="text-xs font-medium text-[#4B2E1F]/75">
+            Frases que vienen de raíz y se guardan en el corazón · León, Guanajuato.
+          </p>
+        </div>
+
+        <nav aria-label="Enlaces del pie de página" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3">
+          <button
+            type="button"
+            (click)="irAlCatalogo()"
+            class="group inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F9E9D5] hover:text-[#A65A2E] focus:outline-none focus:ring-2 focus:ring-[#A65A2E]/40"
+          >
+            <svg class="h-3.5 w-3.5 text-[#A65A2E] transition-transform duration-200 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            Catálogo
+          </button>
+
+          <a
+            routerLink="/cliente/carrito"
+            class="group inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F9E9D5] hover:text-[#A65A2E]"
+          >
+            <svg class="h-3.5 w-3.5 text-[#718063] transition-transform duration-200 group-hover:-rotate-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            Carrito
+          </a>
+
+          <a
+            href="#nosotros"
+            class="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F9E9D5] hover:text-[#718063]"
+          >
+            <svg class="h-3.5 w-3.5 text-[#A65A2E]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" />
+            </svg>
+            Nosotros
+          </a>
+
+          <a
+            href="#contenido-tienda"
+            aria-label="Volver arriba"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#4B2E1F]/15 bg-[#F9E9D5]/70 text-[#4B2E1F] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4B2E1F] hover:text-[#F9E9D5]"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </a>
+        </nav>
       </div>
-      <nav aria-label="Navegación al pie de la tienda">
-        <h2 class="mb-2 font-bold text-[#c9d3b5]">Explora la tienda</h2>
-        <ul>
-          <li><button type="button" (click)="irAlCatalogo()">Catálogo</button></li>
-          <li><a href="#nosotros">Sobre nosotros</a></li>
-          <li><a routerLink="/cliente/carrito">Mi carrito</a></li>
-          <li><a href="#instalacion-toco-madera">Instalar Toco Madera</a></li>
-          @if (auth.esCliente()) {
-            <li><a routerLink="/cliente/mi-cuenta">Mi cuenta</a></li>
-            <li><a routerLink="/cliente/mis-pedidos">Mis pedidos</a></li>
-          }
-        </ul>
-      </nav>
-      <div>
-        <h2 class="mb-2 font-bold text-[#c9d3b5]">Taller y entrega</h2>
-        <p>León, Guanajuato, México.</p>
+
+      <div class="mt-5 flex flex-col items-center justify-between gap-2 border-t border-[#4B2E1F]/10 pt-4 text-center text-[11px] text-[#4B2E1F]/65 sm:flex-row sm:text-xs">
+        <div class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-[#718063]"></span>
+          <span>Hecho artesanalmente en León, Gto.</span>
+        </div>
+        <p>© 2026 Toco Madera. Todos los derechos reservados.</p>
       </div>
     </div>
-    <div class="border-t border-white/20 p-4 text-center text-xs">© {{ nombreEmpresa }} · Taller de grabado artesanal</div>
   </footer>
 </div>

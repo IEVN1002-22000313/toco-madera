@@ -2,11 +2,16 @@ import { etiquetaPedido } from '../../core/utils/etiquetas-pedido';
 import { mensajeNotificable } from '../../core/services/notificaciones';
 import { mensajeError } from '../../core/utils/mensajes';
 import { formatearDinero } from '../../core/utils/dinero';
-/** Etapa 3.20.2 — UI ADMIN. No guarda secretos ni decide permisos en el navegador. */
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AdminPedidosService, PedidoRevision, DetalleRevision } from '../../core/services/admin-pedidos';
+
+export interface ConfirmacionDecision {
+  decision: 'APROBADO' | 'RECHAZADO';
+  folio: string;
+  motivo: string;
+}
 
 @Component({
   selector: 'app-pedidos-admin',
@@ -27,6 +32,7 @@ export class PedidosAdmin implements OnInit {
   readonly mensaje = mensajeNotificable('exito');
   readonly filtro = signal('TODOS');
   readonly motivo = signal('');
+  readonly confirmacionPendiente = signal<ConfirmacionDecision | null>(null);
 
   ngOnInit(): void { this.cargar(); }
   cargar(): void {
@@ -37,7 +43,7 @@ export class PedidosAdmin implements OnInit {
     });
   }
   seleccionar(id: number): void {
-    this.error.set(''); this.mensaje.set(''); this.detalle.set(null); this.motivo.set('');
+    this.error.set(''); this.mensaje.set(''); this.detalle.set(null); this.motivo.set(''); this.confirmacionPendiente.set(null);
     this.api.detalle(id).subscribe({
       next: r => this.detalle.set(r),
       error: (e: HttpErrorResponse) => this.error.set(this.errorHttp(e))
@@ -52,21 +58,43 @@ export class PedidosAdmin implements OnInit {
   puedeDecidir(p: PedidoRevision): boolean { return p.autorizacion === 'POR_REVISAR' && p.estado === 'CONFIRMADO'; }
   decidir(decision: 'APROBADO' | 'RECHAZADO'): void {
     const d = this.detalle(); if (!d || this.guardando() || !this.puedeDecidir(d.pedido)) return;
-    if (decision === 'RECHAZADO' && this.motivo().trim().length < 5) {
+    const motivoLimpio = this.motivo().trim();
+    if (decision === 'RECHAZADO' && motivoLimpio.length < 5) {
       this.error.set('Para rechazar escribe un motivo de al menos 5 caracteres.'); return;
     }
+    this.error.set('');
+    this.confirmacionPendiente.set({
+      decision,
+      folio: d.pedido.folio,
+      motivo: motivoLimpio,
+    });
+  }
+  cancelarConfirmacion(): void {
+    if (!this.guardando()) {
+      this.confirmacionPendiente.set(null);
+    }
+  }
+  confirmarDecision(): void {
+    const pend = this.confirmacionPendiente();
+    const d = this.detalle();
+    if (!pend || !d || this.guardando() || !this.puedeDecidir(d.pedido)) return;
     // No marcar éxito antes de que Flask confirme su transacción.
-    const texto = decision === 'APROBADO' ? 'AUTORIZAR' : 'RECHAZAR';
-    if (!window.confirm(`${texto} el pedido ${d.pedido.folio}? Esta decisión quedará registrada en el pedido.`)) return;
     this.guardando.set(true); this.error.set(''); this.mensaje.set('');
     const id = d.pedido.id_pedido;
-    this.api.decidir(id, decision, this.motivo().trim()).subscribe({
+    const { decision, motivo } = pend;
+    this.api.decidir(id, decision, motivo).subscribe({
       next: r => {
-        this.guardando.set(false); this.mensaje.set(decision === 'APROBADO' ? 'Pedido autorizado para fabricación.' : 'Pedido rechazado para fabricación.');
+        this.guardando.set(false);
+        this.confirmacionPendiente.set(null);
+        this.mensaje.set(decision === 'APROBADO' ? 'Pedido autorizado para fabricación.' : 'Pedido rechazado para fabricación.');
         this.detalle.set(null); this.cargar();
         this.api.detalle(id).subscribe({ next: x => this.detalle.set(x) });
       },
-      error: (e: HttpErrorResponse) => { this.guardando.set(false); this.error.set(this.errorHttp(e)); }
+      error: (e: HttpErrorResponse) => {
+        this.guardando.set(false);
+        this.confirmacionPendiente.set(null);
+        this.error.set(this.errorHttp(e));
+      }
     });
   }
   readonly dinero = formatearDinero;

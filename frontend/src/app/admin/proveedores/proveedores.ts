@@ -1,23 +1,5 @@
 import { mensajeNotificable } from '../../core/services/notificaciones';
 import { mensajeError } from '../../core/utils/mensajes';
-/**
- * ======================================================
- * TOCO MADERA - GESTIÓN ADMINISTRATIVA DE PROVEEDORES
- * Archivo: admin/proveedores/proveedores.ts
- * ETAPA 3.16
- * ======================================================
- *
- * Funciones:
- * - Consultar todos los proveedores de MySQL.
- * - Buscar por nombre, contacto y correo.
- * - Filtrar por estado.
- * - Registrar y editar proveedores.
- * - Activar o desactivar proveedores.
- * - Proteger operaciones mediante JWT.
- * - Mostrar mensajes de error y confirmación.
- * ======================================================
- */
-
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -33,6 +15,16 @@ import {
 } from '../../core/services/admin-proveedores';
 
 import { Auth } from '../../core/services/auth';
+
+function textoAmigable(texto: string | undefined, respaldo: string): string {
+  if (!texto) return respaldo;
+  const limpio = texto.trim();
+  if (!limpio) return respaldo;
+  if (/\b(sql|mysql|pymysql|sqlalchemy|mariadb|sqlite|postgres|integrityerror|operationalerror|programmingerror|databaseerror|deadlock|foreign key|unique|constraint|duplicate entry|errno|sqlstate|traceback)\b/i.test(limpio)) {
+    return respaldo;
+  }
+  return limpio;
+}
 
 @Component({
   selector: 'app-proveedores-admin',
@@ -291,14 +283,18 @@ export class ProveedoresAdmin implements OnInit {
       id === null ? this.api.registrarProveedor(datos) : this.api.editarProveedor(id, datos);
 
     operacion.subscribe({
-      next: (respuesta) => {
+      next: () => {
         this.guardando.set(false);
         this.mostrarFormulario.set(false);
         this.editandoId.set(null);
 
-        this.mensaje.set(id === null ? 'Proveedor registrado correctamente.' : 'Los cambios se guardaron correctamente.');
+        this.mensaje.set(
+          id === null
+            ? 'Proveedor registrado correctamente.'
+            : 'Los cambios del proveedor se guardaron correctamente.',
+        );
 
-        // Recuperar el estado real desde MySQL.
+        // Actualizar el listado con la información vigente.
         this.cargarProveedores();
 
         window.scrollTo({
@@ -316,8 +312,9 @@ export class ProveedoresAdmin implements OnInit {
           return;
         }
 
+        const respaldo = 'No fue posible guardar el proveedor. Revisa los datos e inténtalo de nuevo.';
         this.errorFormulario.set(
-          mensajeError(error, 'No fue posible guardar el proveedor.'),
+          textoAmigable(mensajeError(error, respaldo), respaldo),
         );
       },
     });
@@ -360,11 +357,15 @@ export class ProveedoresAdmin implements OnInit {
     const nuevoEstado = !proveedor.activo;
 
     this.api.cambiarEstado(proveedor.id_proveedor, nuevoEstado).subscribe({
-      next: (respuesta) => {
+      next: () => {
         this.guardando.set(false);
         this.proveedorPendiente.set(null);
 
-        this.mensaje.set(nuevoEstado ? 'Proveedor activado correctamente.' : 'Proveedor desactivado correctamente.');
+        this.mensaje.set(
+          nuevoEstado
+            ? 'Proveedor activado correctamente.'
+            : 'Proveedor desactivado correctamente.',
+        );
         this.cargarProveedores();
       },
 
@@ -400,7 +401,7 @@ export class ProveedoresAdmin implements OnInit {
       return;
     }
 
-    this.error.set(mensajeError(error, mensajePredeterminado));
+    this.error.set(textoAmigable(mensajeError(error, mensajePredeterminado), mensajePredeterminado));
   }
 
   // ====================================================
